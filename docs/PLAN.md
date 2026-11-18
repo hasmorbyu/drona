@@ -1,0 +1,31 @@
+# DRONA Phased Implementation Plan — v1.0
+
+CURRENT STATE: PLANNING COMPLETE FOR HANDOFF; **PHASE 1 ONLY AUTHORISED**. No code has been written or runtime verified by the planning assistant. Agent must inspect its actual environment and report findings.
+
+## Phase 1 — Simulation foundation: AUTHORISED
+Dependencies: original source docs read, architecture contracts agreed. Work: environment diagnostic, native PX4/Lyrical/Jetty compatibility attempt with bounded fail decision, isolated 24.04/Jazzy/Harmonic/PX4 fallback, Gazebo+PX4 stock x500 smoke, configurable generic guarded quadrotor, test chamber and straight corridor, simulated LiDAR/camera/optical flow/downrange interfaces, operator-controlled flight safety tests, QGC connectivity, robust startup/cleanup and pinned versions. Acceptance: documented actual Gazebo physics/PX4 telemetry, takeoff hover move yaw land, sensor feeds with clock/frame/timestamps; repeatable documented tests, no accidental truth leakage; operator test only. Do NOT add SLAM, A*, V7, Frontier, camera inference, missions or fancy dashboard. Conclude test/visual inspection/fix/commit/report/STOP.
+
+## Phase 2 — GPS-denied localisation & mapping: NOT AUTHORISED
+Dependencies: Phase 1 verified. Integrate PX4 EKF2 + simulated PMW3901 and downrange, stable continuous odom; LiDAR ROS transforms, SLAM Toolbox online 2D grid and map alignment. Test no GNSS or Gazebo pose leakage and mapping across M01/M02/M03/M06/M08. Exit requires measured map/pose quality, drift and recovery; report actual accuracy thresholds and limitations; STOP.
+
+## Phase 3 — Shared safe navigation: NOT AUTHORISED
+Dependencies: Phase 2 verified. A* clearance planner, trajectory guidance, timing/velocity safety, bounded-altitude operation, mission authority interface, known route test commands in developer mode, replanning/failsafe. Test blocked corridors, bad transforms, loss of odom and stop behavior on several worlds. STOP.
+
+## Phase 4 — Dual exploration: NOT AUTHORISED
+Dependencies: Phase 3 stable shared contracts. Independent Frontier and V7 implementations, V7 graph and controller tests, frozen ExplorerGoal interfaces, maze discovery, cycles, backtracking, reachable unknown consistency. Run M01-M15 as applicable plus seeded random trials, report parity and failure rates. A and B specialists may work concurrently on disjoint files; lead integrates and validation specialist benchmarks. STOP.
+
+## Phase 5 — Full rescue mission and GCS: NOT AUTHORISED
+Dependencies: Phase 4 tested. Survivor camera detection + geometric grid localisation, candidate/dedup, live map/video/survivor single GCS view, mission time/battery reserve, exit and failsafe state machine, local mission history and recording. End-to-end multiple-maze tests; stop.
+
+## Phase 6 — Evaluation and hardware readiness: NOT AUTHORISED
+Dependencies: Phase 5 verified. Automated paired evaluation incl fresh holdout, multiple noise/obstacle profiles, credible aggregate statistics, replay/results, Pi 5 CPU/RAM/thermal and video-link feasibility, flight envelope and physical interface gaps. No actual flying/flashing without separate user approval. Final cross-phase regression and deployment report; stop.
+
+## Per-phase procedure and report template
+At start lead rechecks whether multiple agents reduce elapsed time; enumerate agents, interface and file ownership, independent tasks, join points, tests. Lead can delegate via supported subagents/worktrees; otherwise sequential. Maintain one owner per file. End phase with: files changed; exact commands/build versions; automated test counts/pass/fail; Gazebo/PX4/screenshot/UX evidence; measured performance; deviations; outstanding risks; target next-phase dependencies; commit hash (if possible); explicit approval request. No phase acceptance based on compilation alone.
+
+## Phase 1 execution start — 2026-11-19
+Audit found specification-only directory without Git. Lead initialized local Git; no existing implementation or merge conflicts. All eight docs and three sources read (DOCX body XML extracted; embedded electronics drawing requires visual review). Host Ubuntu 26.04.1, ROS Lyrical, Gazebo Sim 10.5.0; native integration not yet proven.
+
+Execution: (1) preserve baseline; publish interfaces/phase1.md; (2) concurrently probe native PX4 and isolated fallback (infra owner), create guarded vehicle/basic worlds (simulation owner), create independent static/runtime acceptance harness (validation owner); (3) lead integrates only compatible artifacts, runs actual tests, records blocked gates; (4) checkpoint and stop at Phase 1. Ownership is disjoint directories, equivalent isolated patches; lead exclusively edits shared docs/interfaces/root and Git.
+
+Risks: unsupported native PX4 host, GCC 15/Python 3.14 compatibility, missing toolchain/container, available ~5.5 GiB memory, graphics rendering, optical-flow fidelity, false readiness from process launch. Acceptance contracts and technical stopping conditions are in interfaces/phase1.md. No Phase 2 work authorised. Tests: static SDF/geometry/security and negative harness checks; bounded actual stock/custom physics, sensor freshness/dynamic response, PX4 flight, QGC and lifecycle twice. Runtime omissions remain failed/blocked gates regardless of static tests.
