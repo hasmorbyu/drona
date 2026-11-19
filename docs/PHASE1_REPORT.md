@@ -2,7 +2,7 @@
 
 Report date: 19 November 2026. **Phase 1 acceptance passed. STOP: Phase 2 requires owner approval.**
 
-Implementation checkpoint: to be recorded after the tested tree is committed.
+Implementation checkpoint: `471307f432ae768546710b72ff300001d4e0e519`. The following report-only checkpoint records this identifier; tested code/configuration and evidence are in the implementation checkpoint.
 
 ## Delivered
 

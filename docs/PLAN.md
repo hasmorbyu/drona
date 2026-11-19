@@ -44,3 +44,5 @@ Specialists used disjoint-directory patches in the shared checkout; no simultane
 ## Phase 1 completion
 
 Native PX4/Gazebo/ROS state and real stock/custom flights passed. Generic normal flights05/06, airborne abort07, production sensor streams, and loopback-only combined stack passed with independent physical evidence. Final make check:39 tests pass plus syntax checks. No host package/source-reference changes, firmware switch or hardware actions. Remaining limitations and Phase2 dependencies are explicit in docs/PHASE1_REPORT.md. Owner approval is required before progressing.
+
+Phase 1 implementation checkpoint: `471307f432ae768546710b72ff300001d4e0e519`. Subsequent report-only commit records the identifier; no functional changes follow acceptance.

@@ -56,3 +56,5 @@ PASS within the development scope documented in `docs/PHASE1_REPORT.md`. `make c
 Offline01 retains overall FAIL for missing permanent QGC recording, even though actual sensors and DDS state passed. The corrected collector snapshots only the temporary recording opened by the owned QGC process; offline02 then verifies fresh vehicle receipt without arming. File-path inspection rejects a live-link URI; offline harness rejects the host network. Full process and port cleanup was checked. Package inventory and immutable references remain byte-identical.
 
 Known limits: development GNSS, provisional vehicle/sensor fidelity, no contact logger/hardware certification, black QGC window screenshot, unvalidated GPS-denied fusion and optical transforms. Standalone physics RTF~0.99965; combined-stack RTF was not separately profiled. No Phase2+ code is implemented. STOP for owner approval.
+
+Phase 1 implementation checkpoint: `471307f432ae768546710b72ff300001d4e0e519`. Subsequent report-only commit records the identifier; no functional changes follow acceptance.
