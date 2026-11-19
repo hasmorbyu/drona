@@ -18,3 +18,15 @@ Single instance ports: PX4 GCS MAVLink UDP destination 14550, offboard API defau
 Native: check compiler/Python/build dependencies, configure and build pinned PX4 SITL against installed Jetty, then stock physics and ROS bridge; stop native on first reproducible hard incompatibility after one narrowly scoped local remediation (no host mutation), or missing unprovisionable prerequisite. Cap build concurrency to 2 for available memory. Fallback: isolated Ubuntu 24.04/Jazzy/Harmonic/PX4 only, no host ABI libraries. Establish unprivileged viable container/VM runtime first; failure to create supported isolation is a documented blocker, not firmware failure. Never infer ArduPilot eligibility from infrastructure unavailability.
 
 Pass requires live Gazebo/PX4 state, real flight sequence, QGC telemetry, all sensor semantics, two clean restarts, reproducible tests and visual evidence. Missing runtime prerequisites are BLOCKED, not PASS. Static tests are separate from runtime acceptance.
+
+## Bridge type clarification
+`interfaces/ros_gz_bridge.yaml` is a strictly one-way observations allowlist. Gazebo down-range is currently a one-ray `gz.msgs.LaserScan` bridged as `sensor_msgs/LaserScan`; no unsupported implicit Range conversion. Camera-frame optical conventions and calibrated extrinsics must be verified before Phase 2 use. This foundation publishes no TF or converted PX4 odometry.
+
+## PX4 sensor plugin compatibility amendment
+Approved after source inspection: PX4 optical-flow plugin requires native scoped Gazebo camera input `/world/<world>/model/drona_quad_0/link/flow_link/sensor/flow_camera/image` and emits `/world/<world>/model/drona_quad_0/link/flow_link/sensor/optical_flow/optical_flow`. Down-range input is `/world/<world>/model/drona_quad_0/link/lidar_sensor_link/sensor/lidar/scan`. ROS public names remain stable through explicit mappings. `ros_gz_bridge.yaml` selects test_chamber; `python3 interfaces/bridge_config.py --world straight_corridor --output .cache/corridor-bridge.yaml` produces the other allowlist. No truth topics permitted. Flow image alone remains insufficient; actual plugin data and quality/motion response must pass separately.
+
+## Down-range metadata correction
+Live Gazebo single-ray LaserScan returned NaN angle_step. Approved two-ray narrow cone [-0.0001,+0.0001] rad, same range limits/noise/rate, to preserve finite standard LaserScan metadata. PX4 consumes first range. This is a provisional small-FOV range surrogate, not calibrated hardware.
+
+## Development flight baseline boundary
+Both stock and generic Phase1 flight tests use genuine simulated GNSS measurements with provisional noise. This is explicitly development-only, never evidence of GPS-denied mission operation. Generic model GNSS remains PX4-internal and absent from the public ROS sensor bridge. No Gazebo pose is injected into flight logic. GPS-denied EKF2 fusion and SLAM remain Phase2 and unimplemented. Noise configuration must state native Gazebo units; output checks take precedence over misleading message-field names.

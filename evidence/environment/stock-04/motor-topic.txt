@@ -1,0 +1,8 @@
+Publishers [Address, Message Type]:
+  tcp://127.0.0.1:37855, gz.msgs.Actuators
+Subscribers [Address, Message Type]:
+  tcp://127.0.0.1:41007, gz.msgs.Actuators
+  tcp://127.0.0.1:41007, gz.msgs.Actuators
+  tcp://127.0.0.1:41007, gz.msgs.Actuators
+  tcp://127.0.0.1:41007, gz.msgs.Actuators
+  tcp://127.0.0.1:37855, gz.msgs.Actuators

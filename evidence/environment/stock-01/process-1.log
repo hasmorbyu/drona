@@ -1,0 +1,1 @@
+/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4: symbol lookup error: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4: undefined symbol: _ZN2gz9transport3v1520ISubscriptionHandler28CreateGenericZenohSubscriberESt10shared_ptrIN5zenoh7SessionEERKNS1_19FullyQualifiedTopicE

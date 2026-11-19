@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "/home/hasmorbyu/Projects/drona/infra/run_sim.py",
+    "--check",
+    "--px4-root",
+    "/tmp/tmpvwwegrui/missing-px4",
+    "--evidence",
+    "/home/hasmorbyu/Projects/drona/evidence/validation/missing-px4"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "PX4 executable absent: /tmp/tmpvwwegrui/missing-px4/build/px4_sitl_default/bin/px4\n"
+}

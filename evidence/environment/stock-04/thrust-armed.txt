@@ -1,0 +1,7 @@
+
+TOPIC: vehicle_thrust_setpoint
+ vehicle_thrust_setpoint
+    timestamp: 95416000 (0.000000 seconds ago)
+    timestamp_sample: 95416000 (0 us before timestamp)
+    xyz: [0.00000, 0.00000, -0.00100]
+

@@ -1,0 +1,19 @@
+{
+  "pass": false,
+  "scope": "Live PX4 DDS observations only; PX4 native NED/FRD units, no conversion or flight verdict",
+  "errors": [
+    "status: missing/stale/insufficient messages",
+    "odometry: missing/stale/insufficient messages",
+    "local_position: missing/stale/insufficient messages"
+  ],
+  "counts": {
+    "status": 0,
+    "odometry": 0,
+    "local_position": 0
+  },
+  "data": {
+    "status": [],
+    "odometry": [],
+    "local_position": []
+  }
+}

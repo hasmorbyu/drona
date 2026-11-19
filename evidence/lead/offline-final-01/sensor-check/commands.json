@@ -1,0 +1,33 @@
+{
+  "bridge": [
+    "ros2",
+    "run",
+    "ros_gz_bridge",
+    "parameter_bridge",
+    "--ros-args",
+    "-p",
+    "config_file:=/home/hasmorbyu/Projects/drona/evidence/lead/offline-final-01/sensor-check/observation-bridge.yaml",
+    "-p",
+    "use_sim_time:=true"
+  ],
+  "probe": [
+    "python3",
+    "/home/hasmorbyu/Projects/drona/tests/sensor_health.py",
+    "--duration",
+    "12.0",
+    "--output",
+    "/home/hasmorbyu/Projects/drona/evidence/lead/offline-final-01/sensor-check/health.json"
+  ],
+  "partition": "drona_phase1_20872",
+  "world": "test_chamber",
+  "qualification": "PRODUCTION WORLD SENSOR PROBE",
+  "ros_domain": 71,
+  "profile": "/home/hasmorbyu/Projects/drona/interfaces/fastdds-local.xml",
+  "probe_exit_code": 0,
+  "bridge_pid": 21566,
+  "source_sha256": {
+    "simulation/models/drona_quad/model.sdf": "a5eb06a8138d9ff5eb154f4b2a6813127b22d97f49e1b8a6967b279cd2b5e57d",
+    "simulation/worlds/test_chamber.sdf": "a2014421a3b59cee9570ee13ef3f51a54389c0190339de8600c90a1368756f93",
+    "interfaces/fastdds-local.xml": "f37929ac4209e9be1ba773b76270a88721a60294ad500e5d6d62a422dbb0ae4e"
+  }
+}

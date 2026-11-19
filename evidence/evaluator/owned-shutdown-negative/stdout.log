@@ -1,0 +1,31 @@
+{
+  "git_commit": "1c05ea68b66e5d519b47e6603b4e9e038e5364b5",
+  "world_source": "/home/hasmorbyu/Projects/drona/simulation/worlds/test_chamber.sdf",
+  "world_sha256": "a2014421a3b59cee9570ee13ef3f51a54389c0190339de8600c90a1368756f93",
+  "role": "EVALUATOR_ONLY; never navigation/control input",
+  "command": [
+    "gz",
+    "topic",
+    "-e",
+    "-t",
+    "/world/test_chamber/pose/info",
+    "--json-output",
+    "-d",
+    "20.0"
+  ],
+  "partition": "drona_phase1_evaluator_shutdown_empty",
+  "world": "test_chamber",
+  "model": "drona_quad_0",
+  "utc_finished": "2026-11-19T04:58:50.529663+00:00",
+  "wall_duration_s": 0.9585986699999012,
+  "subprocess_exit_code": -15,
+  "json_bytes_read": 0,
+  "samples": 0,
+  "errors": [],
+  "status": "INTERRUPTED",
+  "motion_metrics": {
+    "available": false,
+    "reason": "fewer than two model samples"
+  },
+  "stderr": ""
+}

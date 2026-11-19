@@ -1,0 +1,30 @@
+time_usec: 379520000
+integration_time_us: 40000
+
+time_usec: 379560000
+integration_time_us: 40000
+
+time_usec: 379600000
+integration_time_us: 40000
+
+time_usec: 379640000
+integration_time_us: 40000
+
+time_usec: 379680000
+integration_time_us: 40000
+
+time_usec: 379720000
+integration_time_us: 40000
+
+time_usec: 379760000
+integration_time_us: 40000
+
+time_usec: 379800000
+integration_time_us: 40000
+
+time_usec: 379840000
+integration_time_us: 40000
+
+time_usec: 379880000
+integration_time_us: 40000
+

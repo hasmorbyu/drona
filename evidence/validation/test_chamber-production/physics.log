@@ -1,0 +1,28 @@
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="imu_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2322]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="air_pressure_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2370]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="magnetometer_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2376]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2382]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="camera"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2415]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="lidar_sensor_link"]/sensor[@name="lidar"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2741]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="flow_link"]/sensor[@name="flow_camera"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2791]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="flow_link"]/sensor[@name="optical_flow"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2810]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="imu_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2322]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="air_pressure_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2370]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="magnetometer_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2376]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2382]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="camera"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2415]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="lidar_sensor_link"]/sensor[@name="lidar"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2741]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="flow_link"]/sensor[@name="flow_camera"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2791]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="flow_link"]/sensor[@name="optical_flow"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2810]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+libEGL warning: pci id for fd 53: 10de:25ad, driver (null)
+
+pci id for fd 55: 10de:25ad, driver (null)
+pci id for fd 56: 10de:25ad, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 53: 10de:25ad, driver (null)
+
+pci id for fd 55: 10de:25ad, driver (null)
+pci id for fd 56: 10de:25ad, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 53: 10de:25ad, driver (null)
+

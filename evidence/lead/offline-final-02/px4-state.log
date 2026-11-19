@@ -1,0 +1,1 @@
+{"pass": true, "scope": "Live PX4 DDS observations only; PX4 native NED/FRD units, no conversion or flight verdict", "errors": [], "counts": {"status": 12, "odometry": 598, "local_position": 298}}

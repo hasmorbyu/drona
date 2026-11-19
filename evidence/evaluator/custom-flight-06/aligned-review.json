@@ -1,0 +1,121 @@
+{
+  "scope": "Custom guarded quadrotor GNSS-assisted Phase1 development flight; evaluator-only after-flight review",
+  "pass": true,
+  "source_sha256": {
+    "evidence/environment/custom-flight-06/mavlink.jsonl": "faae25f1c87c0ad8918fb009092375c352098ee7a9662850f6df5bf25b8f90a1",
+    "evidence/evaluator/custom-flight-06/trajectory.jsonl": "5171b9ee234d38bada5ddf3d4390288c7e4d4af326e350eca6308fe7b18f9769",
+    "evidence/environment/custom-06/launch.json": "1c1be5a3a49e2fceb76f81a51b5dbbe6ab4c13c9c5c3f8ac6078c4395fb4d4ca",
+    "evidence/evaluator/custom-flight-06/summary.json": "1028ae337b2c13dc75bed41e7998bfc162471836495361dae952c00697b26d3e"
+  },
+  "partition": "drona_phase1_17244",
+  "clock_method": "Direct PX4 time_boot_ms/1000 and Gazebo sim_s; no fitted offset or spatial-frame substitution",
+  "phases": {
+    "connect": {
+      "sim_boot_start_s": 2.588,
+      "sim_boot_end_s": 20.788,
+      "px4_samples": 512,
+      "physics_samples": 0,
+      "px4_mean_rise_from_ground_m": -0.008679634644479694
+    },
+    "prestream": {
+      "sim_boot_start_s": 20.836,
+      "sim_boot_end_s": 26.084,
+      "px4_samples": 106,
+      "physics_samples": 0,
+      "px4_mean_rise_from_ground_m": -9.819189486661172e-19
+    },
+    "takeoff_hover": {
+      "sim_boot_start_s": 26.132,
+      "sim_boot_end_s": 50.884,
+      "px4_samples": 496,
+      "physics_samples": 210,
+      "px4_mean_rise_from_ground_m": 0.5569846897342934,
+      "gazebo_mean_rise_from_ground_m": 0.5889733663455355,
+      "gazebo_axis_excursion_m": [
+        0.25040921451772313,
+        0.10048487692759914,
+        1.1688522206024936
+      ],
+      "gazebo_yaw_start_end_rad": [
+        1.844589542736037e-21,
+        -0.047578784933774994
+      ]
+    },
+    "hover_hold": {
+      "sim_boot_start_s": 50.932,
+      "sim_boot_end_s": 55.884,
+      "px4_samples": 100,
+      "physics_samples": 48,
+      "px4_mean_rise_from_ground_m": 1.205312352887583,
+      "gazebo_mean_rise_from_ground_m": 1.1773372990127025,
+      "gazebo_axis_excursion_m": [
+        0.043960116724977946,
+        0.03115577881827928,
+        0.024865622546383248
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -0.047585322672946864,
+        -0.04431584736504378
+      ]
+    },
+    "translate": {
+      "sim_boot_start_s": 55.94,
+      "sim_boot_end_s": 60.94,
+      "px4_samples": 101,
+      "physics_samples": 49,
+      "px4_mean_rise_from_ground_m": 1.20398026142863,
+      "gazebo_mean_rise_from_ground_m": 1.213710635471955,
+      "gazebo_axis_excursion_m": [
+        0.026281152342923393,
+        0.42991789085760357,
+        0.04672878474163533
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -0.043970853980385166,
+        -0.06445550703673937
+      ]
+    },
+    "yaw": {
+      "sim_boot_start_s": 60.988,
+      "sim_boot_end_s": 65.884,
+      "px4_samples": 99,
+      "physics_samples": 47,
+      "px4_mean_rise_from_ground_m": 1.2104822234038497,
+      "gazebo_mean_rise_from_ground_m": 1.2298909249466805,
+      "gazebo_axis_excursion_m": [
+        0.07968025601365357,
+        0.04647509986725196,
+        0.04039399068577976
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -0.06549930526378406,
+        -0.5146143729184366
+      ]
+    },
+    "land": {
+      "sim_boot_start_s": 65.932,
+      "sim_boot_end_s": 80.836,
+      "px4_samples": 299,
+      "physics_samples": 145,
+      "px4_mean_rise_from_ground_m": 0.0920054387945792,
+      "gazebo_mean_rise_from_ground_m": 0.19570491739088777,
+      "gazebo_axis_excursion_m": [
+        0.07068464257939613,
+        0.035355792903588645,
+        1.2328994089647844
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -0.5141358641886261,
+        -0.512278063772552
+      ]
+    }
+  },
+  "first_physics_sample_sim_s": 29.253,
+  "first_model_ground_z_m": 0.07499999996965219,
+  "final_model_z_m": 0.07499993888984333,
+  "limits": [
+    "Observer captured grounded spool-up through landed/disarmed; no pose data entered controls.",
+    "No collision/contact logger was sampled; no collision-free certification inferred.",
+    "Development GNSS baseline only; GPS-denied estimation/mapping remain Phase2."
+  ]
+}

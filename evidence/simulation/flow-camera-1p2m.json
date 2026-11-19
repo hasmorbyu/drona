@@ -1,0 +1,37 @@
+{
+  "header": {
+    "stamp": {
+      "sec": "379",
+      "nsec": 400000000
+    },
+    "data": [
+      {
+        "key": "frame_id",
+        "value": [
+          "optical_flow_link"
+        ]
+      },
+      {
+        "key": "seq",
+        "value": [
+          "18968"
+        ]
+      }
+    ]
+  },
+  "width": 64,
+  "height": 64,
+  "step": 192,
+  "pixelFormatType": "RGB_INT8",
+  "topic": "/world/sensor_fixture/model/drona_quad_0/link/flow_link/sensor/flow_camera/image",
+  "capture_command": [
+    "gz",
+    "topic",
+    "-e",
+    "-t",
+    "/world/sensor_fixture/model/drona_quad_0/link/flow_link/sensor/flow_camera/image",
+    "-n",
+    "1",
+    "--json-output"
+  ]
+}

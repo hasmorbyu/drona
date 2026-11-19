@@ -1,0 +1,137 @@
+{
+  "navsat": {
+    "samples": 30,
+    "first": {
+      "header": {
+        "stamp": {
+          "sec": "1",
+          "nsec": 446000000
+        },
+        "data": [
+          {
+            "key": "seq",
+            "value": [
+              "0"
+            ]
+          }
+        ]
+      },
+      "latitudeDeg": 47.39797150477832,
+      "longitudeDeg": 8.546163044705713,
+      "altitude": 0.2115245104094421,
+      "velocityEast": -0.020867733180794438,
+      "velocityNorth": 0.05362733085652717,
+      "velocityUp": -0.07386774017633943,
+      "frameId": "base_link"
+    },
+    "last": {
+      "header": {
+        "stamp": {
+          "sec": "2",
+          "nsec": 376000000
+        },
+        "data": [
+          {
+            "key": "seq",
+            "value": [
+              "29"
+            ]
+          }
+        ]
+      },
+      "latitudeDeg": 47.39797064283891,
+      "longitudeDeg": 8.54616234839511,
+      "altitude": 0.08970385102545085,
+      "velocityEast": -0.004630221001715838,
+      "velocityNorth": 0.01554116685142066,
+      "velocityUp": -0.016864215056109636,
+      "frameId": "base_link"
+    },
+    "latitudeDeg": {
+      "min": 47.397969138016606,
+      "max": 47.39797210860167,
+      "stddev": 8.501586360323482e-07
+    },
+    "longitudeDeg": {
+      "min": 8.54616225833413,
+      "max": 8.546166737050486,
+      "stddev": 1.028404425614006e-06
+    },
+    "altitude": {
+      "min": -0.13207091469718857,
+      "max": 0.27055970849756206,
+      "stddev": 0.11336168009154894
+    }
+  },
+  "magnetometer": {
+    "samples": 30,
+    "first": {
+      "header": {
+        "stamp": {
+          "sec": "2",
+          "nsec": 487000000
+        },
+        "data": [
+          {
+            "key": "frame_id",
+            "value": [
+              "base_link"
+            ]
+          },
+          {
+            "key": "seq",
+            "value": [
+              "0"
+            ]
+          }
+        ]
+      },
+      "fieldTesla": {
+        "x": 0.2162404022197144,
+        "y": 0.00961801221101372,
+        "z": 0.4293313531517943
+      }
+    },
+    "last": {
+      "header": {
+        "stamp": {
+          "sec": "3",
+          "nsec": 60000000
+        },
+        "data": [
+          {
+            "key": "frame_id",
+            "value": [
+              "base_link"
+            ]
+          },
+          {
+            "key": "seq",
+            "value": [
+              "29"
+            ]
+          }
+        ]
+      },
+      "fieldTesla": {
+        "x": 0.21608638499924868,
+        "y": 0.00965072029282138,
+        "z": 0.4293467883976023
+      }
+    },
+    "fieldTesla_named_native_gauss": {
+      "x": {
+        "mean": 0.21615951208579715,
+        "stddev": 0.00010708736023993413
+      },
+      "y": {
+        "mean": 0.009684025649132493,
+        "stddev": 7.46945800778487e-05
+      },
+      "z": {
+        "mean": 0.42929741639946817,
+        "stddev": 9.192214560542887e-05
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+usage: offline_probe.py [-h] --output OUTPUT
+offline_probe.py: error: offline probe requires isolated namespace with only loopback and no routes

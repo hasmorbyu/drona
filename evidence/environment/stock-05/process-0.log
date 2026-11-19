@@ -1,0 +1,165 @@
+(2026-11-19 04:55:35.899) [info] [gz.cc:407] Gazebo Sim Server v10.5.0
+(2026-11-19 04:55:35.913) [info] [ServerPrivate.cc:697] Loading SDF world file[/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/gz/worlds/default.sdf].
+(2026-11-19 04:55:37.901) [info] [SystemManager.cc:54] Serving entity system service on [/entity/system/add]
+(2026-11-19 04:55:37.902) [info] [SimulationRunner.cc:347] Serving world controls on [/world/default/control], [/world/default/control/state] and [/world/default/playback/control]
+(2026-11-19 04:55:37.902) [info] [SimulationRunner.cc:373] Serving GUI information on [/world/default/gui/info]
+(2026-11-19 04:55:37.902) [info] [SimulationRunner.cc:376] World [default] initialized with [default_physics] physics profile.
+(2026-11-19 04:55:37.902) [info] [SimulationRunner.cc:383] Serving world SDF generation service on [/world/default/generate_world_sdf]
+(2026-11-19 04:55:37.902) [info] [ServerPrivate.cc:357] Serving world names on [/gazebo/worlds]
+(2026-11-19 04:55:37.902) [info] [ServerPrivate.cc:370] Resource path add service on [/gazebo/resource_paths/add].
+(2026-11-19 04:55:37.902) [info] [ServerPrivate.cc:383] Resource path get service on [/gazebo/resource_paths/get].
+(2026-11-19 04:55:37.902) [info] [ServerPrivate.cc:398] Resource path resolve service on [/gazebo/resource_paths/resolve].
+(2026-11-19 04:55:37.902) [info] [ServerPrivate.cc:412] Resource paths published on [/gazebo/resource_paths].
+(2026-11-19 04:55:37.902) [info] [ServerPrivate.cc:425] Server control service on [/server_control].
+(2026-11-19 04:55:37.902) [info] [SimulationRunner.cc:868] Found no publishers on /stats, adding root stats topic
+(2026-11-19 04:55:37.902) [info] [SimulationRunner.cc:902] Found no publishers on /clock, adding root clock topic
+(2026-11-19 04:55:37.939) [info] [LevelManager.cc:646] Loaded level [default]
+(2026-11-19 04:55:37.940) [debug] [ServerConfig.cc:962] Loading (13) plugins from file [/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/modules/simulation/gz_bridge/server.config]
+(2026-11-19 04:55:37.940) [info] [SimulationRunner.cc:1898] No systems loaded from SDF, loading defaults
+(2026-11-19 04:55:38.029) [debug] [Physics.cc:1053] Loaded [gz::physics::dartsim::Plugin] from library [/opt/ros/lyrical/opt/gz_physics_vendor/lib/gz-physics-9/engine-plugins/libgz-physics-dartsim-plugin.so]
+(2026-11-19 04:55:38.029) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::Physics] for entity [1]
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:751] Create service on [/world/default/create_multiple] (async)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:753] Create service on [/world/default/create_multiple/blocking] (blocking)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:751] Remove service on [/world/default/remove] (async)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:753] Remove service on [/world/default/remove/blocking] (blocking)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:751] Pose service on [/world/default/set_pose] (async)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:753] Pose service on [/world/default/set_pose/blocking] (blocking)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:751] Pose service on [/world/default/set_pose_vector] (async)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:753] Pose service on [/world/default/set_pose_vector/blocking] (blocking)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:751] Light configuration service on [/world/default/light_config] (async)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:753] Light configuration service on [/world/default/light_config/blocking] (blocking)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:751] Physics service on [/world/default/set_physics] (async)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:753] Physics service on [/world/default/set_physics/blocking] (blocking)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:751] SphericalCoordinates service on [/world/default/set_spherical_coordinates] (async)
+(2026-11-19 04:55:38.031) [info] [UserCommands.cc:753] SphericalCoordinates service on [/world/default/set_spherical_coordinates/blocking] (blocking)
+(2026-11-19 04:55:38.032) [info] [UserCommands.cc:751] Enable collision service on [/world/default/enable_collision] (async)
+(2026-11-19 04:55:38.032) [info] [UserCommands.cc:753] Enable collision service on [/world/default/enable_collision/blocking] (blocking)
+(2026-11-19 04:55:38.032) [info] [UserCommands.cc:751] Disable collision service on [/world/default/disable_collision] (async)
+(2026-11-19 04:55:38.032) [info] [UserCommands.cc:753] Disable collision service on [/world/default/disable_collision/blocking] (blocking)
+(2026-11-19 04:55:38.032) [info] [UserCommands.cc:751] Material service on [/world/default/visual_config] (async)
+(2026-11-19 04:55:38.032) [info] [UserCommands.cc:753] Material service on [/world/default/visual_config/blocking] (blocking)
+(2026-11-19 04:55:38.032) [info] [UserCommands.cc:751] Material service on [/world/default/wheel_slip] (async)
+(2026-11-19 04:55:38.032) [info] [UserCommands.cc:753] Material service on [/world/default/wheel_slip/blocking] (blocking)
+(2026-11-19 04:55:38.032) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::UserCommands] for entity [1]
+(2026-11-19 04:55:38.032) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::SceneBroadcaster] for entity [1]
+(2026-11-19 04:55:38.033) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::Contact] for entity [1]
+(2026-11-19 04:55:38.034) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::Imu] for entity [1]
+(2026-11-19 04:55:38.038) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::AirPressure] for entity [1]
+(2026-11-19 04:55:38.039) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::AirSpeed] for entity [1]
+(2026-11-19 04:55:38.040) [info] [ApplyLinkWrench.cc:209] Listening to instantaneous wrench commands in [/world/default/wrench]
+(2026-11-19 04:55:38.040) [info] [ApplyLinkWrench.cc:220] Listening to persistent wrench commands in [/world/default/wrench/persistent]
+(2026-11-19 04:55:38.040) [info] [ApplyLinkWrench.cc:231] Listening to wrench clear commands in [/world/default/wrench/clear]
+(2026-11-19 04:55:38.040) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::ApplyLinkWrench] for entity [1]
+(2026-11-19 04:55:38.041) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::NavSat] for entity [1]
+(2026-11-19 04:55:38.041) [debug] [Magnetometer.cc:261] Magnetometer: using param [use_units_gauss: 1].
+(2026-11-19 04:55:38.041) [debug] [Magnetometer.cc:269] Magnetometer: using param [use_earth_frame_ned: 1].
+(2026-11-19 04:55:38.041) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::Magnetometer] for entity [1]
+(2026-11-19 04:55:38.046) [debug] [Sensors.cc:697] Configuring Sensors system
+(2026-11-19 04:55:38.046) [debug] [Sensors.cc:557] SensorsPrivate::Run
+(2026-11-19 04:55:38.046) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::Sensors] for entity [1]
+(2026-11-19 04:55:38.047) [debug] [Sensors.cc:532] SensorsPrivate::RenderThread started
+(2026-11-19 04:55:38.047) [debug] [Sensors.cc:337] Waiting for init
+(2026-11-19 04:55:38.056) [debug] [SystemManager.cc:80] Loaded system [custom::OpticalFlowSystem] for entity [1]
+(2026-11-19 04:55:38.063) [debug] [GstCameraSystem.cpp:110] GstCameraSystem configured for world [default]
+(2026-11-19 04:55:38.063) [debug] [GstCameraSystem.cpp:130] GstCameraSystem parameters:
+  UDP Host: 127.0.0.1
+  UDP Port: 5600
+  Use RTMP: false
+  RTMP Location: 
+  Use CUDA: true
+(2026-11-19 04:55:38.063) [debug] [SystemManager.cc:80] Loaded system [custom::GstCameraSystem] for entity [1]
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:655] Creating PostUpdate worker threads: 11
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (0)
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (1)
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (2)
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (3)
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (4)
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (5)
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (6)
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (7)
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (8)
+(2026-11-19 04:55:38.063) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (9)
+(2026-11-19 04:55:38.065) [debug] [SimulationFeatures.cc:93] Simulation timestep set to: 0.004
+(2026-11-19 04:55:38.066) [info] [SceneBroadcaster.cc:654] Serving scene information on [/world/default/scene/info]
+(2026-11-19 04:55:38.066) [info] [SceneBroadcaster.cc:663] Serving graph information on [/world/default/scene/graph]
+(2026-11-19 04:55:38.066) [info] [SceneBroadcaster.cc:674] Serving full state on [/world/default/state]
+(2026-11-19 04:55:38.066) [info] [SceneBroadcaster.cc:683] Serving full state (async) on [/world/default/state_async]
+(2026-11-19 04:55:38.066) [info] [SceneBroadcaster.cc:691] Publishing scene information on [/world/default/scene/info]
+(2026-11-19 04:55:38.066) [info] [SceneBroadcaster.cc:700] Publishing entity deletions on [/world/default/scene/deletion]
+(2026-11-19 04:55:38.066) [info] [SceneBroadcaster.cc:709] Publishing state changes on [/world/default/state]
+(2026-11-19 04:55:38.066) [info] [SceneBroadcaster.cc:720] Publishing pose messages on [/world/default/pose/info]
+(2026-11-19 04:55:38.067) [info] [SceneBroadcaster.cc:731] Publishing dynamic pose messages on [/world/default/dynamic_pose/info]
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="x500_base"]/link[@name="base_link"]/sensor[@name="air_pressure_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/gz/models/x500_base/model.sdf:L219]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="x500_base"]/link[@name="base_link"]/sensor[@name="magnetometer_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/gz/models/x500_base/model.sdf:L233]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="x500_base"]/link[@name="base_link"]/sensor[@name="imu_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/gz/models/x500_base/model.sdf:L259]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="x500_base"]/link[@name="base_link"]/sensor[@name="navsat_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/gz/models/x500_base/model.sdf:L311]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+(2026-11-19 04:55:39.028) [warning] [SdfEntityCreator.cc:949] Gazebo does not support Ogre material scripts. See https://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials for details.
+(2026-11-19 04:55:39.028) [warning] [SdfEntityCreator.cc:965] Using an internal gazebo.material to parse Gazebo/DarkGrey
+(2026-11-19 04:55:39.028) [warning] [SdfEntityCreator.cc:949] Gazebo does not support Ogre material scripts. See https://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials for details.
+(2026-11-19 04:55:39.028) [warning] [SdfEntityCreator.cc:965] Using an internal gazebo.material to parse Gazebo/DarkGrey
+(2026-11-19 04:55:39.028) [warning] [SdfEntityCreator.cc:949] Gazebo does not support Ogre material scripts. See https://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials for details.
+(2026-11-19 04:55:39.028) [warning] [SdfEntityCreator.cc:965] Using an internal gazebo.material to parse Gazebo/DarkGrey
+(2026-11-19 04:55:39.028) [warning] [SdfEntityCreator.cc:949] Gazebo does not support Ogre material scripts. See https://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials for details.
+(2026-11-19 04:55:39.028) [warning] [SdfEntityCreator.cc:965] Using an internal gazebo.material to parse Gazebo/DarkGrey
+(2026-11-19 04:55:39.029) [warning] [MulticopterMotorModel.cc:257] No robotNamespace set using entity name.
+(2026-11-19 04:55:39.029) [warning] [MulticopterMotorModel.cc:295] <motorNumber> is deprecated, please use <actuator_number>.
+(2026-11-19 04:55:39.029) [debug] [MulticopterMotorModel.cc:386] Listening to topic: x500_0/command/motor_speed
+(2026-11-19 04:55:39.029) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::MulticopterMotorModel] for entity [10]
+(2026-11-19 04:55:39.030) [warning] [MulticopterMotorModel.cc:257] No robotNamespace set using entity name.
+(2026-11-19 04:55:39.030) [warning] [MulticopterMotorModel.cc:295] <motorNumber> is deprecated, please use <actuator_number>.
+(2026-11-19 04:55:39.030) [debug] [MulticopterMotorModel.cc:386] Listening to topic: x500_0/command/motor_speed
+(2026-11-19 04:55:39.030) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::MulticopterMotorModel] for entity [10]
+(2026-11-19 04:55:39.030) [warning] [MulticopterMotorModel.cc:257] No robotNamespace set using entity name.
+(2026-11-19 04:55:39.030) [warning] [MulticopterMotorModel.cc:295] <motorNumber> is deprecated, please use <actuator_number>.
+(2026-11-19 04:55:39.030) [debug] [MulticopterMotorModel.cc:386] Listening to topic: x500_0/command/motor_speed
+(2026-11-19 04:55:39.030) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::MulticopterMotorModel] for entity [10]
+(2026-11-19 04:55:39.030) [warning] [MulticopterMotorModel.cc:257] No robotNamespace set using entity name.
+(2026-11-19 04:55:39.030) [warning] [MulticopterMotorModel.cc:295] <motorNumber> is deprecated, please use <actuator_number>.
+(2026-11-19 04:55:39.030) [debug] [MulticopterMotorModel.cc:386] Listening to topic: x500_0/command/motor_speed
+(2026-11-19 04:55:39.030) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::MulticopterMotorModel] for entity [10]
+(2026-11-19 04:55:39.030) [debug] [UserCommands.cc:1107] Created entity [10] named [x500_0]
+(2026-11-19 04:55:39.032) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-19 04:55:39.032) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-19 04:55:39.032) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-19 04:55:39.032) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-19 04:55:39.032) [debug] [ImuSensor.cc:150] IMU data for [x500_0::base_link::imu_sensor] advertised on [world/default/model/x500_0/link/base_link/sensor/imu_sensor/imu]
+(2026-11-19 04:55:39.032) [debug] [AirPressureSensor.cc:126] Air pressure for [x500_0::base_link::air_pressure_sensor] advertised on [world/default/model/x500_0/link/base_link/sensor/air_pressure_sensor/air_pressure]
+(2026-11-19 04:55:39.032) [debug] [MagnetometerSensor.cc:117] Magnetometer data for [x500_0::base_link::magnetometer_sensor] advertised on [world/default/model/x500_0/link/base_link/sensor/magnetometer_sensor/magnetometer]
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (8)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (9)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (2)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (5)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (7)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (6)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (4)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (1)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (3)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (0)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:655] Creating PostUpdate worker threads: 11
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (0)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (1)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (2)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (3)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (4)
+(2026-11-19 04:55:39.032) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (5)
+(2026-11-19 04:55:39.033) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (6)
+(2026-11-19 04:55:39.033) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (7)
+(2026-11-19 04:55:39.033) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (8)
+(2026-11-19 04:55:39.033) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (9)
+(2026-11-19 04:59:48.266) [debug] [SignalHandler.cc:278] Received signal[15].
+(2026-11-19 04:59:48.266) [debug] [ServerPrivate.cc:129] Server received signal[15]
+(2026-11-19 04:59:48.266) [debug] [Sensors.cc:565] SensorsPrivate::Stop
+(2026-11-19 04:59:48.266) [debug] [Sensors.cc:391] Rendering Thread initialized
+(2026-11-19 04:59:48.266) [debug] [Sensors.cc:551] SensorsPrivate::RenderThread stopped
+(2026-11-19 04:59:48.270) [debug] [sim_main.cc:584] Shutting down gz-sim-server
+(2026-11-19 04:59:48.273) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (4)
+(2026-11-19 04:59:48.273) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (9)
+(2026-11-19 04:59:48.273) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (0)
+(2026-11-19 04:59:48.273) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (8)
+(2026-11-19 04:59:48.273) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (2)
+(2026-11-19 04:59:48.273) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (1)
+(2026-11-19 04:59:48.273) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (5)
+(2026-11-19 04:59:48.273) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (3)
+(2026-11-19 04:59:48.273) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (6)
+(2026-11-19 04:59:48.274) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (7)
+(2026-11-19 04:59:48.280) [debug] [Sensors.cc:565] SensorsPrivate::Stop

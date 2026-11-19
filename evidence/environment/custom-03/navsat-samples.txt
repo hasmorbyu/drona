@@ -1,0 +1,36 @@
+header {
+  stamp {
+    sec: 35
+    nsec: 79000000
+  }
+  data {
+    key: "seq"
+    value: "1045"
+  }
+}
+latitude_deg: 47.463913092151458
+longitude_deg: 8.42684345406125
+altitude: 0.13899878925734072
+velocity_east: -0.0013235873634886044
+velocity_north: 0.00659901135941257
+velocity_up: 0.028674029283752352
+frame_id: "base_link"
+
+header {
+  stamp {
+    sec: 35
+    nsec: 112000000
+  }
+  data {
+    key: "seq"
+    value: "1046"
+  }
+}
+latitude_deg: 47.528072206863619
+longitude_deg: 8.5412483243338
+altitude: 0.20926871049991086
+velocity_east: -0.027983518425574797
+velocity_north: -0.020438185539255607
+velocity_up: 0.032735292300283637
+frame_id: "base_link"
+

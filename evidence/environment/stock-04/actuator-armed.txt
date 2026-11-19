@@ -1,0 +1,8 @@
+
+TOPIC: actuator_motors
+ actuator_motors
+    timestamp: 95424000 (0.000000 seconds ago)
+    timestamp_sample: 95424000 (0 us before timestamp)
+    control: [0.00162, 0.00149, 0.00051, 0.00038, nan, nan, nan, nan, nan, nan, nan, nan]
+    reversible_flags: 0
+

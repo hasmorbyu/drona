@@ -1,0 +1,40 @@
+diff --git a/src/modules/simulation/gz_bridge/GZBridge.hpp b/src/modules/simulation/gz_bridge/GZBridge.hpp
+index 9f90f4d..9ab37d4 100644
+--- a/src/modules/simulation/gz_bridge/GZBridge.hpp
++++ b/src/modules/simulation/gz_bridge/GZBridge.hpp
+@@ -174,7 +174,7 @@ private:
+ 	const std::string _world_name;
+ 	const std::string _model_name;
+ 
+-	float _temperature{288.15};  // 15 degrees
++	float _temperature{15.0f};  // Celsius: PX4 sensor_baro and sensor_mag temperature units
+ 
+ 	bool _realtime_clock_set{false};
+ 	gz::transport::Node _node;
+diff --git a/src/modules/simulation/gz_plugins/optical_flow/OpticalFlowSensor.cpp b/src/modules/simulation/gz_plugins/optical_flow/OpticalFlowSensor.cpp
+index 4c0dac7..f349dbf 100644
+--- a/src/modules/simulation/gz_plugins/optical_flow/OpticalFlowSensor.cpp
++++ b/src/modules/simulation/gz_plugins/optical_flow/OpticalFlowSensor.cpp
+@@ -31,6 +31,7 @@
+  *
+  ****************************************************************************/
+ 
++#include <cmath>
+ #include <gz/common/Console.hh>
+ #include <gz/msgs/Utility.hh>
+ #include <gz/sensors/Util.hh>
+@@ -151,6 +152,14 @@ bool OpticalFlowSensor::Update(const std::chrono::steady_clock::duration &_now)
+ 	int quality = _optical_flow->calcFlow(_last_image_gray.data, _last_image_timestamp,
+ 					      _integration_time_us, flow_x, flow_y);
+ 
++	// calcFlow uses -1 as a no-result/rate-limiter sentinel, not sensor quality.
++	// Never let an invalid sample reach the uint8 PX4 quality conversion.
++	if (quality < 0 || quality > 255 || _integration_time_us == 0 ||
++	    !std::isfinite(flow_x) || !std::isfinite(flow_y)) {
++		_new_image_available = false;
++		return true;
++	}
++
+ 	msg.set_integrated_x(flow_x);
+ 	msg.set_integrated_y(flow_y);
+ 	msg.set_integration_time_us(_integration_time_us);

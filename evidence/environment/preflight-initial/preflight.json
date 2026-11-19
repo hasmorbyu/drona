@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED",
+  "errors": [
+    "PX4 executable absent: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4"
+  ],
+  "world": "test_chamber",
+  "px4": "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+  "ports": [
+    14550,
+    14540,
+    8888
+  ]
+}

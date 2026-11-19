@@ -1,0 +1,26 @@
+{
+  "role": "EVALUATOR_ONLY; never navigation/control input",
+  "command": [
+    "gz",
+    "topic",
+    "-e",
+    "-t",
+    "/world/default/pose/info",
+    "--json-output"
+  ],
+  "partition": "drona_phase1_96920",
+  "world": "default",
+  "model": "x500_0",
+  "utc_finished": "2026-11-18T22:59:42.870531+00:00",
+  "wall_duration_s": 100.00832957199964,
+  "subprocess_exit_code": 0,
+  "json_bytes_read": 0,
+  "samples": 0,
+  "errors": [],
+  "status": "UNAVAILABLE_OR_INVALID",
+  "motion_metrics": {
+    "available": false,
+    "reason": "fewer than two model samples"
+  },
+  "stderr": ""
+}

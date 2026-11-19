@@ -1,0 +1,26 @@
+{
+  "commands": [
+    [
+      "gz",
+      "sim",
+      "-r",
+      "-s",
+      "-v",
+      "4",
+      "/home/hasmorbyu/Projects/drona/simulation/worlds/test_chamber.sdf",
+      "--headless-rendering"
+    ],
+    [
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+      "-d",
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/etc"
+    ]
+  ],
+  "pids": [
+    110494,
+    110495
+  ],
+  "partition": "drona_phase1_110492",
+  "ros_domain": 71,
+  "warning": "Processes started only; no integration gate passed"
+}

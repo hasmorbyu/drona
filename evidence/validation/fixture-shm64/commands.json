@@ -1,0 +1,28 @@
+{
+  "bridge": [
+    "ros2",
+    "run",
+    "ros_gz_bridge",
+    "parameter_bridge",
+    "--ros-args",
+    "-p",
+    "config_file:=/home/hasmorbyu/Projects/drona/evidence/validation/fixture-shm64/observation-bridge.yaml",
+    "-p",
+    "use_sim_time:=true"
+  ],
+  "probe": [
+    "python3",
+    "/home/hasmorbyu/Projects/drona/tests/sensor_health.py",
+    "--duration",
+    "12.0",
+    "--output",
+    "/home/hasmorbyu/Projects/drona/evidence/validation/fixture-shm64/health.json"
+  ],
+  "partition": "drona_phase1_sensorfixture_validation",
+  "world": "sensor_fixture",
+  "qualification": "STATIC SENSOR CALIBRATION ONLY",
+  "ros_domain": 71,
+  "profile": "/home/hasmorbyu/Projects/drona/interfaces/fastdds-local.xml",
+  "probe_exit_code": 0,
+  "bridge_pid": 109839
+}

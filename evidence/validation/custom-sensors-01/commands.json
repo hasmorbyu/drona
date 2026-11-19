@@ -1,0 +1,25 @@
+{
+  "bridge": [
+    "ros2",
+    "run",
+    "ros_gz_bridge",
+    "parameter_bridge",
+    "--ros-args",
+    "-p",
+    "config_file:=/home/hasmorbyu/Projects/drona/interfaces/ros_gz_bridge.yaml",
+    "-p",
+    "use_sim_time:=true"
+  ],
+  "probe": [
+    "python3",
+    "/home/hasmorbyu/Projects/drona/tests/sensor_health.py",
+    "--duration",
+    "8",
+    "--output",
+    "/home/hasmorbyu/Projects/drona/evidence/validation/custom-sensors-01/health.json"
+  ],
+  "partition": "drona_phase1_simulation",
+  "ros_domain": 71,
+  "probe_exit_code": 1,
+  "bridge_pid": 102643
+}

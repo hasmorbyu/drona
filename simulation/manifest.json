@@ -1,0 +1,77 @@
+{
+  "generator_version": "0.1.0",
+  "config_sha256": "ba1e743d08f3aa2993d435ebacf984e34904ba662160314c96d22fc63e79f61c",
+  "model": "drona_quad",
+  "instance": "drona_quad_0",
+  "profile": {
+    "mass_kg": 1.5,
+    "guarded_width_m": 0.35,
+    "rotor_radius_m": 0.065,
+    "motor_constant": 8.54858e-06,
+    "max_rotor_rad_s": 1000.0,
+    "lidar_rate_hz": 10.0,
+    "lidar_samples": 720,
+    "lidar_stddev_m": 0.02,
+    "camera_width": 1280,
+    "camera_height": 720,
+    "camera_rate_hz": 15.0,
+    "flow_camera_width": 64,
+    "flow_camera_height": 64,
+    "flow_camera_rate_hz": 50.0,
+    "range_stddev_m": 0.01,
+    "seed": 71,
+    "baro_stddev_pa": 3.0,
+    "gnss_velocity_stddev_m_s": 0.05,
+    "magnetic_field_x_tesla": 6e-06,
+    "magnetic_field_y_tesla": 2.3e-05,
+    "magnetic_field_z_tesla": -4.2e-05,
+    "mag_stddev_native_gauss": 0.0001,
+    "gnss_horizontal_stddev_deg": 9e-07,
+    "gnss_vertical_stddev_m": 0.1
+  },
+  "spawn_xyz_m": [
+    0,
+    0,
+    0.075
+  ],
+  "launch_square_m": 0.6096,
+  "rotor_positions_flu_m": [
+    [
+      0.09499999999999999,
+      -0.09499999999999999,
+      0.04
+    ],
+    [
+      -0.09499999999999999,
+      0.09499999999999999,
+      0.04
+    ],
+    [
+      0.09499999999999999,
+      0.09499999999999999,
+      0.04
+    ],
+    [
+      -0.09499999999999999,
+      -0.09499999999999999,
+      0.04
+    ]
+  ],
+  "world_clear_size_m": {
+    "test_chamber": [
+      4,
+      4,
+      2.4384
+    ],
+    "straight_corridor": [
+      6,
+      1,
+      2.4384
+    ]
+  },
+  "optical_flow_status": "Upstream PX4 v1.17 image-based OpticalFlowSystem; runtime quality and motion response require verification",
+  "down_range_model": "two-ray narrow cone +/-0.0001 rad; finite LaserScan angular metadata",
+  "ceiling": "solid collision proxy for protective net; no compliant material model",
+  "development_gnss": "Noisy simulated NavSat for Phase 1 flight baseline only; not competition/GPS-denied acceptance",
+  "purpose": "Phase 1 development component tests, not competition mission worlds"
+}

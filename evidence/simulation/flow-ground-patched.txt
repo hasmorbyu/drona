@@ -1,0 +1,36 @@
+time_usec: 323480000
+integration_time_us: 40000
+
+time_usec: 323520000
+integration_time_us: 40000
+
+time_usec: 323560000
+integration_time_us: 40000
+
+time_usec: 323600000
+integration_time_us: 40000
+
+time_usec: 323640000
+integration_time_us: 40000
+
+time_usec: 323680000
+integration_time_us: 40000
+
+time_usec: 323720000
+integration_time_us: 40000
+
+time_usec: 323760000
+integration_time_us: 40000
+
+time_usec: 323800000
+integration_time_us: 40000
+
+time_usec: 323840000
+integration_time_us: 40000
+
+time_usec: 323880000
+integration_time_us: 40000
+
+time_usec: 323920000
+integration_time_us: 40000
+

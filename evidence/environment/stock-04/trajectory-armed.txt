@@ -1,0 +1,10 @@
+
+TOPIC: trajectory_setpoint
+ trajectory_setpoint
+    timestamp: 95344000 (0.060000 seconds ago)
+    position: [0.00496, 0.03255, -0.01056]
+    velocity: [0.00000, 0.00000, 0.69875]
+    acceleration: [0.00000, 0.00000, -0.15688]
+    jerk: [0.00000, 0.00000, -9.80665]
+    yaw: nan
+    yawspeed: 0.00000

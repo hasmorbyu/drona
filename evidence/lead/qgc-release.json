@@ -1,0 +1,42 @@
+{
+  "tag": "v5.1.5",
+  "url": "https://github.com/mavlink/qgroundcontrol/releases/tag/v5.1.5",
+  "assets": [
+    {
+      "name": "QGroundControl-aarch64.AppImage",
+      "browser_download_url": "https://github.com/mavlink/qgroundcontrol/releases/download/v5.1.5/QGroundControl-aarch64.AppImage",
+      "size": 183118344,
+      "digest": "sha256:ddd92fe3a1cd1c1c21a3028052e9f9b4d4a68cb80689552d3f34727ed2c91e03"
+    },
+    {
+      "name": "QGroundControl-installer-AMD64.exe",
+      "browser_download_url": "https://github.com/mavlink/qgroundcontrol/releases/download/v5.1.5/QGroundControl-installer-AMD64.exe",
+      "size": 135445404,
+      "digest": "sha256:5c3435932446461f5bee5b6d2fe9ef977ca9b471eeb894e26e6b9209f09d0374"
+    },
+    {
+      "name": "QGroundControl-installer-ARM64.exe",
+      "browser_download_url": "https://github.com/mavlink/qgroundcontrol/releases/download/v5.1.5/QGroundControl-installer-ARM64.exe",
+      "size": 105151192,
+      "digest": "sha256:81fe3e380bea9e1c50ea556c6465f78a0410b23cf3e5e85043e8d2feddcf6d39"
+    },
+    {
+      "name": "QGroundControl-x86_64.AppImage",
+      "browser_download_url": "https://github.com/mavlink/qgroundcontrol/releases/download/v5.1.5/QGroundControl-x86_64.AppImage",
+      "size": 195332600,
+      "digest": "sha256:9a47e4cf269d9e4f897f582f6b19aa7ebf1e9e67c9d68a532a45b541354bc344"
+    },
+    {
+      "name": "QGroundControl.apk",
+      "browser_download_url": "https://github.com/mavlink/qgroundcontrol/releases/download/v5.1.5/QGroundControl.apk",
+      "size": 168879728,
+      "digest": "sha256:ae823a5993567573c3d56c23dc660cfc7bf5b93940679801f5f9d8f8751b927e"
+    },
+    {
+      "name": "QGroundControl.dmg",
+      "browser_download_url": "https://github.com/mavlink/qgroundcontrol/releases/download/v5.1.5/QGroundControl.dmg",
+      "size": 269563218,
+      "digest": "sha256:3af1c44ee5f5c9a3357e28293dee1b7da4da7d9ac278ad09a3fa963f737bcaa8"
+    }
+  ]
+}

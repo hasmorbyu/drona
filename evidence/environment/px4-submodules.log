@@ -1,0 +1,144 @@
+Submodule 'Tools/flightgear_bridge' (https://github.com/PX4/PX4-FlightGear-Bridge.git) registered for path 'Tools/simulation/flightgear/flightgear_bridge'
+Submodule 'Tools/simulation/gazebo-classic/sitl_gazebo-classic' (https://github.com/PX4/PX4-SITL_gazebo-classic.git) registered for path 'Tools/simulation/gazebo-classic/sitl_gazebo-classic'
+Submodule 'Tools/simulation/gz' (https://github.com/PX4/PX4-gazebo-models.git) registered for path 'Tools/simulation/gz'
+Submodule 'Tools/simulation/jmavsim/jMAVSim' (https://github.com/PX4/jMAVSim.git) registered for path 'Tools/simulation/jmavsim/jMAVSim'
+Submodule 'Tools/simulation/jsbsim/jsbsim_bridge' (https://github.com/PX4/px4-jsbsim-bridge.git) registered for path 'Tools/simulation/jsbsim/jsbsim_bridge'
+Submodule 'boards/modalai/voxl2/libfc-sensor-api' (https://gitlab.com/voxl-public/voxl-sdk/core-libs/libfc-sensor-api.git) registered for path 'boards/modalai/voxl2/libfc-sensor-api'
+Submodule 'platforms/nuttx/NuttX/apps' (https://github.com/PX4/NuttX-apps.git) registered for path 'platforms/nuttx/NuttX/apps'
+Submodule 'platforms/nuttx/NuttX/nuttx' (https://github.com/PX4/NuttX.git) registered for path 'platforms/nuttx/NuttX/nuttx'
+Submodule 'src/drivers/actuators/vertiq_io/iq-module-communication-cpp' (https://github.com/PX4/iq-module-communication-cpp.git) registered for path 'src/drivers/actuators/vertiq_io/iq-module-communication-cpp'
+Submodule 'src/drivers/cyphal/legacy_data_types' (https://github.com/PX4/public_regulated_data_types.git) registered for path 'src/drivers/cyphal/legacy_data_types'
+Submodule 'src/drivers/cyphal/libcanard' (https://github.com/opencyphal/libcanard.git) registered for path 'src/drivers/cyphal/libcanard'
+Submodule 'src/drivers/cyphal/public_regulated_data_types' (https://github.com/opencyphal/public_regulated_data_types.git) registered for path 'src/drivers/cyphal/public_regulated_data_types'
+Submodule 'src/drivers/gps/devices' (https://github.com/PX4/PX4-GPSDrivers.git) registered for path 'src/drivers/gps/devices'
+Submodule 'src/drivers/ins/microstrain/mip_sdk' (https://github.com/PX4/LORD-MicroStrain_mip_sdk.git) registered for path 'src/drivers/ins/microstrain/mip_sdk'
+Submodule 'src/drivers/ins/sbgecom/sbgECom' (https://github.com/PX4/sbgECom.git) registered for path 'src/drivers/ins/sbgecom/sbgECom'
+Submodule 'src/drivers/uavcan/libdronecan/dsdl' (https://github.com/PX4/DSDL.git) registered for path 'src/drivers/uavcan/libdronecan/dsdl'
+Submodule 'src/drivers/uavcan/libdronecan/libuavcan/dsdl_compiler/pydronecan' (https://github.com/dronecan/pydronecan) registered for path 'src/drivers/uavcan/libdronecan/libuavcan/dsdl_compiler/pydronecan'
+Submodule 'src/lib/cdrstream/cyclonedds' (https://github.com/px4/cyclonedds) registered for path 'src/lib/cdrstream/cyclonedds'
+Submodule 'src/lib/cdrstream/rosidl' (https://github.com/px4/rosidl) registered for path 'src/lib/cdrstream/rosidl'
+Submodule 'src/lib/crypto/libtomcrypt' (https://github.com/PX4/libtomcrypt.git) registered for path 'src/lib/crypto/libtomcrypt'
+Submodule 'src/lib/crypto/libtommath' (https://github.com/PX4/libtommath.git) registered for path 'src/lib/crypto/libtommath'
+Submodule 'src/lib/crypto/monocypher' (https://github.com/PX4/Monocypher.git) registered for path 'src/lib/crypto/monocypher'
+Submodule 'src/lib/events/libevents' (https://github.com/mavlink/libevents.git) registered for path 'src/lib/events/libevents'
+Submodule 'src/lib/heatshrink/heatshrink' (https://github.com/PX4/heatshrink.git) registered for path 'src/lib/heatshrink/heatshrink'
+Submodule 'src/lib/tensorflow_lite_micro/tflite_micro' (https://github.com/PX4/tflite-micro.git) registered for path 'src/lib/tensorflow_lite_micro/tflite_micro'
+Submodule 'src/modules/mavlink/mavlink' (https://github.com/mavlink/mavlink.git) registered for path 'src/modules/mavlink/mavlink'
+Submodule 'src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client' (https://github.com/PX4/Micro-XRCE-DDS-Client.git) registered for path 'src/modules/uxrce_dds_client/Micro-XRCE-DDS-Client'
+Submodule 'src/modules/zenoh/zenoh-pico' (https://github.com/px4/zenoh-pico) registered for path 'src/modules/zenoh/zenoh-pico'
+Submodule 'test/fuzztest' (https://github.com/google/fuzztest.git) registered for path 'test/fuzztest'
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/flightgear/flightgear_bridge'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/gazebo-classic/sitl_gazebo-classic'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/gz'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/jmavsim/jMAVSim'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/jsbsim/jsbsim_bridge'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/boards/modalai/voxl2/libfc-sensor-api'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/platforms/nuttx/NuttX/apps'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/platforms/nuttx/NuttX/nuttx'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/drivers/actuators/vertiq_io/iq-module-communication-cpp'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/drivers/cyphal/legacy_data_types'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/drivers/cyphal/libcanard'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/drivers/cyphal/public_regulated_data_types'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/drivers/ins/microstrain/mip_sdk'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/drivers/ins/sbgecom/sbgECom'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/drivers/uavcan/libdronecan/dsdl'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/drivers/uavcan/libdronecan/libuavcan/dsdl_compiler/pydronecan'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/lib/cdrstream/cyclonedds'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/lib/cdrstream/rosidl'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/lib/crypto/libtomcrypt'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/lib/crypto/libtommath'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/lib/crypto/monocypher'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/lib/tensorflow_lite_micro/tflite_micro'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/modules/zenoh/zenoh-pico'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/test/fuzztest'...
+Submodule path 'Tools/simulation/flightgear/flightgear_bridge': checked out 'f47ce7b5fbbb3aa43d33d2be1f6cd3746b13d5bf'
+Submodule 'models/FlightGear-Rascal' (https://github.com/ThunderFly-aerospace/FlightGear-Rascal.git) registered for path 'Tools/simulation/flightgear/flightgear_bridge/models/Rascal'
+Submodule 'models/FlightGear-TF-G1' (https://github.com/ThunderFly-aerospace/FlightGear-TF-G1.git) registered for path 'Tools/simulation/flightgear/flightgear_bridge/models/TF-G1'
+Submodule 'models/FlightGear-TF-G2' (https://github.com/ThunderFly-aerospace/FlightGear-TF-G2.git) registered for path 'Tools/simulation/flightgear/flightgear_bridge/models/TF-G2'
+Submodule 'models/FlightGear-TF-R1' (https://github.com/ThunderFly-aerospace/FlightGear-TF-R1.git) registered for path 'Tools/simulation/flightgear/flightgear_bridge/models/TF-R1'
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/flightgear/flightgear_bridge/models/Rascal'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/flightgear/flightgear_bridge/models/TF-G1'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/flightgear/flightgear_bridge/models/TF-G2'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/flightgear/flightgear_bridge/models/TF-R1'...
+From https://github.com/ThunderFly-aerospace/FlightGear-Rascal
+ * branch            cbdb2fc7dd44331da1dcd04a891ed7f8c27b1ef0 -> FETCH_HEAD
+Submodule path 'Tools/simulation/flightgear/flightgear_bridge/models/Rascal': checked out 'cbdb2fc7dd44331da1dcd04a891ed7f8c27b1ef0'
+Submodule path 'Tools/simulation/flightgear/flightgear_bridge/models/TF-G1': checked out 'fdb6dd685f55097230c0eb29aa7e9f5b8d0abf1e'
+From https://github.com/ThunderFly-aerospace/FlightGear-TF-G2
+ * branch            99529413531106836f4303c5389928a4fef04b05 -> FETCH_HEAD
+Submodule path 'Tools/simulation/flightgear/flightgear_bridge/models/TF-G2': checked out '99529413531106836f4303c5389928a4fef04b05'
+Submodule path 'Tools/simulation/flightgear/flightgear_bridge/models/TF-R1': checked out '158e429a0110589b1e2adfe868e166271470e144'
+From https://github.com/PX4/PX4-SITL_gazebo-classic
+ * branch            6697ab169ceab512dc706acea63df4c882662c60 -> FETCH_HEAD
+Submodule path 'Tools/simulation/gazebo-classic/sitl_gazebo-classic': checked out '6697ab169ceab512dc706acea63df4c882662c60'
+Submodule 'external/OpticalFlow' (https://github.com/PX4/OpticalFlow.git) registered for path 'Tools/simulation/gazebo-classic/sitl_gazebo-classic/external/OpticalFlow'
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/gazebo-classic/sitl_gazebo-classic/external/OpticalFlow'...
+From https://github.com/PX4/OpticalFlow
+ * branch            28ef45c1fcb532b2bfd54c16b059c6a545143b2f -> FETCH_HEAD
+Submodule path 'Tools/simulation/gazebo-classic/sitl_gazebo-classic/external/OpticalFlow': checked out '28ef45c1fcb532b2bfd54c16b059c6a545143b2f'
+Submodule 'external/klt_feature_tracker' (https://github.com/ethz-ait/klt_feature_tracker.git) registered for path 'Tools/simulation/gazebo-classic/sitl_gazebo-classic/external/OpticalFlow/external/klt_feature_tracker'
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/gazebo-classic/sitl_gazebo-classic/external/OpticalFlow/external/klt_feature_tracker'...
+Submodule path 'Tools/simulation/gazebo-classic/sitl_gazebo-classic/external/OpticalFlow/external/klt_feature_tracker': checked out '9b5b567ae77f93d1ef4d36151529ba2506a46e7a'
+Submodule path 'Tools/simulation/gz': checked out 'b6127f4ec20de867e215fb5f78ae88b80f371909'
+From https://github.com/PX4/jMAVSim
+ * branch            66b764ada522893c05224950aa6268c809f8e48a -> FETCH_HEAD
+Submodule path 'Tools/simulation/jmavsim/jMAVSim': checked out '66b764ada522893c05224950aa6268c809f8e48a'
+Submodule 'jMAVlib' (https://github.com/PX4/jMAVlib.git) registered for path 'Tools/simulation/jmavsim/jMAVSim/jMAVlib'
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/jmavsim/jMAVSim/jMAVlib'...
+Submodule path 'Tools/simulation/jmavsim/jMAVSim/jMAVlib': checked out 'c08380767b21938391bec676a43b36b837af9ba4'
+Submodule path 'Tools/simulation/jsbsim/jsbsim_bridge': checked out 'f37ec259bd7a43565fe0ff4722465b7a303200f6'
+Submodule 'models/ATI-Resolution' (https://github.com/FGMEMBERS/ATI-Resolution.git) registered for path 'Tools/simulation/jsbsim/jsbsim_bridge/models/ATI-Resolution'
+Submodule 'models/Rascal' (https://github.com/Auterion/FlightGear-Rascal.git) registered for path 'Tools/simulation/jsbsim/jsbsim_bridge/models/Rascal'
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/jsbsim/jsbsim_bridge/models/ATI-Resolution'...
+Cloning into '/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/jsbsim/jsbsim_bridge/models/Rascal'...
+Submodule path 'Tools/simulation/jsbsim/jsbsim_bridge/models/ATI-Resolution': checked out '40571cd808a204f4062128daeb6bb6db8c134c48'
+From https://github.com/Auterion/FlightGear-Rascal
+ * branch            d0d1db1961549e557885002cf9c3cff40cc27be2 -> FETCH_HEAD
+Submodule path 'Tools/simulation/jsbsim/jsbsim_bridge/models/Rascal': checked out 'd0d1db1961549e557885002cf9c3cff40cc27be2'
+From https://gitlab.com/voxl-public/voxl-sdk/core-libs/libfc-sensor-api
+ * branch            85151aaf6ba8b24ce82b387e088452c63f7e2096 -> FETCH_HEAD
+Submodule path 'boards/modalai/voxl2/libfc-sensor-api': checked out '85151aaf6ba8b24ce82b387e088452c63f7e2096'
+Submodule path 'platforms/nuttx/NuttX/apps': checked out 'e37940d8535f603a16b8f6f21c21edaf584218aa'
+From https://github.com/PX4/NuttX
+ * branch              fb2fadf6f599c1406f052db013efd00a2518e72c -> FETCH_HEAD
+Submodule path 'platforms/nuttx/NuttX/nuttx': checked out 'fb2fadf6f599c1406f052db013efd00a2518e72c'
+From https://github.com/PX4/iq-module-communication-cpp
+ * branch            c488af4e8807de80739aa48efd2ea51614dd8195 -> FETCH_HEAD
+Submodule path 'src/drivers/actuators/vertiq_io/iq-module-communication-cpp': checked out 'c488af4e8807de80739aa48efd2ea51614dd8195'
+From https://github.com/PX4/public_regulated_data_types
+ * branch            36a01e428b110ff84c8babe5b65667b5e3037d5e -> FETCH_HEAD
+Submodule path 'src/drivers/cyphal/legacy_data_types': checked out '36a01e428b110ff84c8babe5b65667b5e3037d5e'
+From https://github.com/opencyphal/libcanard
+ * branch            5c69d451ab0787a81dcb615692d707f2a286f5e5 -> FETCH_HEAD
+Submodule path 'src/drivers/cyphal/libcanard': checked out '5c69d451ab0787a81dcb615692d707f2a286f5e5'
+From https://github.com/opencyphal/public_regulated_data_types
+ * branch            d0bd6516dac8ff61287fe49a9f2c75e7d4dc1b8e -> FETCH_HEAD
+Submodule path 'src/drivers/cyphal/public_regulated_data_types': checked out 'd0bd6516dac8ff61287fe49a9f2c75e7d4dc1b8e'
+From https://github.com/PX4/LORD-MicroStrain_mip_sdk
+ * branch            35596994b60ba89fe02f71ce5127baa5e7ff2bbf -> FETCH_HEAD
+Submodule path 'src/drivers/ins/microstrain/mip_sdk': checked out '35596994b60ba89fe02f71ce5127baa5e7ff2bbf'
+Submodule path 'src/drivers/ins/sbgecom/sbgECom': checked out '80b121c7714083cc4868c0fdb8c41623c7ef9c93'
+Submodule path 'src/drivers/uavcan/libdronecan/dsdl': checked out '993be80a62ec957c01fb41115b83663959a49f46'
+From https://github.com/dronecan/pydronecan
+ * branch            19fdf2e5b383243ccdb1094edae0603cf11469e8 -> FETCH_HEAD
+Submodule path 'src/drivers/uavcan/libdronecan/libuavcan/dsdl_compiler/pydronecan': checked out '19fdf2e5b383243ccdb1094edae0603cf11469e8'
+From https://github.com/px4/cyclonedds
+ * branch            314887ca403c2fb0a0316add22672102936ed36c -> FETCH_HEAD
+Submodule path 'src/lib/cdrstream/cyclonedds': checked out '314887ca403c2fb0a0316add22672102936ed36c'
+From https://github.com/px4/rosidl
+ * branch            bf5682e4747843d1d5133b9a2b54ce6f12f166c7 -> FETCH_HEAD
+Submodule path 'src/lib/cdrstream/rosidl': checked out 'bf5682e4747843d1d5133b9a2b54ce6f12f166c7'
+From https://github.com/PX4/libtomcrypt
+ * branch            673f5ce29015a9bba3c96792920a10601b5b0718 -> FETCH_HEAD
+Submodule path 'src/lib/crypto/libtomcrypt': checked out '673f5ce29015a9bba3c96792920a10601b5b0718'
+From https://github.com/PX4/libtommath
+ * branch            fd73d7630b9d3ed5a79d613ff680a549e9780de7 -> FETCH_HEAD
+Submodule path 'src/lib/crypto/libtommath': checked out 'fd73d7630b9d3ed5a79d613ff680a549e9780de7'
+Submodule path 'src/lib/crypto/monocypher': checked out 'baca5d31259c598540e4d1284bc8d8f793abf83a'
+Submodule path 'src/lib/tensorflow_lite_micro/tflite_micro': checked out '3c0b1e3091e4ea423e1bf9da89d41d09517eb0c9'
+From https://github.com/px4/zenoh-pico
+ * branch            6ec4dc1995f185330e4f6faa8c719eb86f180deb -> FETCH_HEAD
+Submodule path 'src/modules/zenoh/zenoh-pico': checked out '6ec4dc1995f185330e4f6faa8c719eb86f180deb'
+From https://github.com/google/fuzztest
+ * branch            1e47f9d7437de5c3ee4cb0ac860d5ec875478059 -> FETCH_HEAD
+Submodule path 'test/fuzztest': checked out '1e47f9d7437de5c3ee4cb0ac860d5ec875478059'

@@ -1,0 +1,20 @@
+
+TOPIC: vehicle_control_mode
+ vehicle_control_mode
+    timestamp: 81452000 (0.252000 seconds ago)
+    flag_armed: True
+    flag_multicopter_position_control_enabled: True
+    flag_control_manual_enabled: False
+    flag_control_auto_enabled: False
+    flag_control_offboard_enabled: True
+    flag_control_position_enabled: True
+    flag_control_velocity_enabled: True
+    flag_control_altitude_enabled: True
+    flag_control_climb_rate_enabled: True
+    flag_control_acceleration_enabled: True
+    flag_control_attitude_enabled: True
+    flag_control_rates_enabled: True
+    flag_control_allocation_enabled: True
+    flag_control_termination_enabled: False
+    source_id: 0
+

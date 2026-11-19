@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED",
+  "errors": [
+    "PX4 executable absent: /tmp/tmpa0a2y2lt/missing-px4/build/px4_sitl_default/bin/px4",
+    "UDP 14540 unavailable: [Errno 98] Address already in use"
+  ],
+  "world": "test_chamber",
+  "px4": "/tmp/tmpa0a2y2lt/missing-px4/build/px4_sitl_default/bin/px4",
+  "ports": [
+    14550,
+    14540,
+    8888
+  ]
+}

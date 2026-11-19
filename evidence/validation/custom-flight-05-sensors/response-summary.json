@@ -1,0 +1,22 @@
+{
+  "scope": "Actual custom flight observations; evaluator-only range-vs-physics postflight comparison, never a flight input",
+  "method": "Pair native downward first ray with nearest evaluator model-origin sample within75ms; geometric sensor offset is-0.045m and floor collider topz=0. No fitted spatial/time offset. Roll/pitch and 10Hz pose sampling add uncertainty.",
+  "range_samples": 3774,
+  "paired_range_pose_samples": 3773,
+  "range_min_m": 0.02,
+  "range_max_m": 1.3291934728622437,
+  "range_minus_geometric_height_mean_m": 0.0003674390083709823,
+  "range_minus_geometric_height_rmse_m": 0.009235155030056848,
+  "flow_samples": 3113,
+  "flow_positive_quality_samples": 802,
+  "flow_quality_min_max": [
+    0,
+    230
+  ],
+  "flow_invalid_samples": 0,
+  "flow_integration_us_min_max": [
+    40000,
+    40000
+  ],
+  "limits": "This demonstrates real signal production and range response, not calibrated PMW3901 fidelity or GPS-denied EKF fusion. Zero-quality flow is retained as unusable; GNSS development baseline was separate."
+}

@@ -1,0 +1,14 @@
+QGroundControl AppImage: Forcing xcb platform (Wayland support incomplete)
+API.QGCApplication: Qt lib localization for "C" is not present
+API.QGCApplication: Error loading source localization for "C"
+API.QGCApplication: Error loading json localization for "C"
+     0.196 Using Qt multimedia with FFmpeg version 7.1.3 LGPL version 2.1 or later - qt.multimedia.ffmpeg - (unknown:0)
+     0.196 Using Qt multimedia with FFmpeg version 7.1.3 LGPL version 2.1 or later - qt.multimedia.ffmpeg - (unknown:0)
+     2.554 Warning: Member enabled of the object QQuickPinchArea overrides a member of the base object. Consider renaming it or adding final or override specifier - qt.qml.propertyCache.append - (unknown:0)
+     2.554 Warning: Member enabled of the object QQuickPinchArea overrides a member of the base object. Consider renaming it or adding final or override specifier - qt.qml.propertyCache.append - (unknown:0)
+     5.586 Warning: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID") - qt.qpa.services - (unknown:0)
+     5.587 Warning: Failed to register with host portal QDBusError("org.freedesktop.portal.Error.Failed", "Could not register app ID: Connection already associated with an application ID") - qt.qpa.services - (unknown:0)
+     5.587 Critical: Unable to start the client: "org.freedesktop.DBus.Error.AccessDenied" "Geolocation disabled for UID 1000" - qt.positioning.geoclue2 - (unknown:0)
+     5.587 Critical: Unable to start the client: "org.freedesktop.DBus.Error.AccessDenied" "Geolocation disabled for UID 1000" - qt.positioning.geoclue2 - (unknown:0)
+     5.587 Warning: void QGCPositionManager::_positionError(QGeoPositionInfoSource::Error) Positioning error: QGeoPositionInfoSource::AccessError - PositionManager.QGCPositionManager - (QGCPositionManager::_positionError:171)
+     5.587 Warning: void QGCPositionManager::_positionError(QGeoPositionInfoSource::Error) Positioning error: QGeoPositionInfoSource::AccessError - PositionManager.QGCPositionManager - (QGCPositionManager::_positionError:171)

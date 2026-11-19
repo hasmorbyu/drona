@@ -1,0 +1,51 @@
+{
+  ".cache/qgc/sessions/Telemetry/2026-11-19 04-34-09.tlog": {
+    "sha256": "9e544efe193f2ab3ba9d28dc42c86ce47f1be6bb790b8ab578d7082e2ab46ea2",
+    "counts": {
+      "BATTERY_STATUS": 13,
+      "CURRENT_MODE": 13,
+      "UNKNOWN_290": 26,
+      "UNKNOWN_291": 26,
+      "EXTENDED_SYS_STATE": 26,
+      "OPEN_DRONE_ID_LOCATION": 26,
+      "SYS_STATUS": 26,
+      "UNKNOWN_8": 26,
+      "SERVO_OUTPUT_RAW": 499,
+      "STATUSTEXT": 10,
+      "HEARTBEAT": 77,
+      "COMMAND_LONG": 35,
+      "AUTOPILOT_VERSION": 1,
+      "COMMAND_ACK": 35,
+      "AVAILABLE_MODES": 26,
+      "UNKNOWN_397": 1,
+      "FILE_TRANSFER_PROTOCOL": 404,
+      "MISSION_CURRENT": 26,
+      "UNKNOWN_380": 13,
+      "UNKNOWN_411": 9,
+      "UNKNOWN_410": 16,
+      "PARAM_REQUEST_READ": 1,
+      "PARAM_VALUE": 997,
+      "PARAM_REQUEST_LIST": 1,
+      "SYSTEM_TIME": 4,
+      "MISSION_REQUEST_LIST": 3,
+      "MISSION_COUNT": 3,
+      "MISSION_ACK": 3,
+      "PING": 6
+    },
+    "systems": {
+      "1/1": 2120,
+      "0/0": 117,
+      "255/190": 115
+    },
+    "first_vehicle_heartbeat": {
+      "mavpackettype": "HEARTBEAT",
+      "type": 2,
+      "autopilot": 12,
+      "base_mode": 29,
+      "custom_mode": 50593792,
+      "system_status": 0,
+      "mavlink_version": 3
+    },
+    "vehicle_heartbeat_count": 25
+  }
+}

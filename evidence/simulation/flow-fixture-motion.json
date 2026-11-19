@@ -1,0 +1,126 @@
+{
+  "scope": "Static sensor fixture; actual rendered floor texture moved. Not aircraft flight.",
+  "steps": [
+    {
+      "x_m": 0.01,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.02,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.03,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.04,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.05,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.06,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.07,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.08,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.09,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.1,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.11,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.12,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.13,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.14,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.15,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.16,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.17,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.18,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.19,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.2,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.21,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.22,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.23,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.24,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.25,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.26,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.27,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.28,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.29,
+      "result": "data: true"
+    },
+    {
+      "x_m": 0.3,
+      "result": "data: true"
+    }
+  ],
+  "collector_exit": 0
+}

@@ -1,0 +1,36 @@
+{
+  "header": {
+    "stamp": {
+      "nsec": 620000000
+    },
+    "data": [
+      {
+        "key": "frame_id",
+        "value": [
+          "evaluator_camera"
+        ]
+      },
+      {
+        "key": "seq",
+        "value": [
+          "0"
+        ]
+      }
+    ]
+  },
+  "width": 1280,
+  "height": 720,
+  "step": 3840,
+  "pixelFormatType": "RGB_INT8",
+  "topic": "/evaluation/overview",
+  "capture_command": [
+    "gz",
+    "topic",
+    "-e",
+    "-t",
+    "/evaluation/overview",
+    "-n",
+    "1",
+    "--json-output"
+  ]
+}

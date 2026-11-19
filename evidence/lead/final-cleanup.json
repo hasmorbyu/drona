@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "udp_ports_free": {
+    "14540": true,
+    "14550": true,
+    "8888": true,
+    "18570": true
+  },
+  "launcher_lock_free": true
+}

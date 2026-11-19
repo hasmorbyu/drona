@@ -1,0 +1,49 @@
+test_allowlist_types_frames_and_oneway (test_bridge_contract.BridgeContract.test_allowlist_types_frames_and_oneway) ... ERROR
+test_duplicate_missing_observation_rejected (test_bridge_contract.BridgeContract.test_duplicate_missing_observation_rejected) ... ok
+test_reverse_control_direction_rejected (test_bridge_contract.BridgeContract.test_reverse_control_direction_rejected) ... ok
+test_truth_remap_rejected (test_bridge_contract.BridgeContract.test_truth_remap_rejected) ... ok
+test_truth_topic_rejected (test_bridge_contract.BridgeContract.test_truth_topic_rejected) ... ok
+test_invalid_profiles_rejected_before_emitting_assets (test_generator.GeneratorChecks.test_invalid_profiles_rejected_before_emitting_assets) ... ok
+test_repeat_generation_matches_checked_in_assets (test_generator.GeneratorChecks.test_repeat_generation_matches_checked_in_assets) ... ok
+test_bad_limits (test_sensor_health.SensorChecks.test_bad_limits) ... ok
+test_freshness_and_clock_required (test_sensor_health.SensorChecks.test_freshness_and_clock_required) ... ok
+test_missing_sensor_fails (test_sensor_health.SensorChecks.test_missing_sensor_fails) ... ok
+test_missing_wrong_frame (test_sensor_health.SensorChecks.test_missing_wrong_frame) ... ok
+test_no_useful_ranges (test_sensor_health.SensorChecks.test_no_useful_ranges) ... ok
+test_reject_bad_mixed_ranges (test_sensor_health.SensorChecks.test_reject_bad_mixed_ranges) ... ok
+test_reject_stride_and_encoding (test_sensor_health.SensorChecks.test_reject_stride_and_encoding) ... ok
+test_reject_truncated_image (test_sensor_health.SensorChecks.test_reject_truncated_image) ... ok
+test_timestamp_reset_and_stall_fail (test_sensor_health.SensorChecks.test_timestamp_reset_and_stall_fail) ... ok
+test_valid_image (test_sensor_health.SensorChecks.test_valid_image) ... ok
+test_valid_scan (test_sensor_health.SensorChecks.test_valid_scan) ... ok
+test_guarded_geometry_fits_launch_area (test_simulation.SimulationGeometry.test_guarded_geometry_fits_launch_area) ... ok
+test_model_has_real_dynamics (test_simulation.SimulationGeometry.test_model_has_real_dynamics) ... ok
+test_sdf_native_parser (test_simulation.SimulationGeometry.test_sdf_native_parser) ... ok
+test_sensor_topics_frames_rates (test_simulation.SimulationGeometry.test_sensor_topics_frames_rates) ... FAIL
+test_world_clearance_from_real_colliders (test_simulation.SimulationGeometry.test_world_clearance_from_real_colliders) ... ok
+test_worlds_and_spawn (test_simulation.SimulationGeometry.test_worlds_and_spawn) ... ok
+
+======================================================================
+ERROR: test_allowlist_types_frames_and_oneway (test_bridge_contract.BridgeContract.test_allowlist_types_frames_and_oneway)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hasmorbyu/Projects/drona/tests/test_bridge_contract.py", line 39, in test_allowlist_types_frames_and_oneway
+    self.assertTrue(check_bridge(self.entries()))
+                    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/hasmorbyu/Projects/drona/tests/test_bridge_contract.py", line 30, in check_bridge
+    raise ValueError('bridge violates observation type/direction/frame contract')
+ValueError: bridge violates observation type/direction/frame contract
+
+======================================================================
+FAIL: test_sensor_topics_frames_rates (test_simulation.SimulationGeometry.test_sensor_topics_frames_rates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hasmorbyu/Projects/drona/tests/test_simulation.py", line 104, in test_sensor_topics_frames_rates
+    self.assertEqual(sensor.findtext('topic'), topic)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != '/drona/sensors/lidar'
+
+----------------------------------------------------------------------
+Ran 24 tests in 3.351s
+
+FAILED (failures=1, errors=1)

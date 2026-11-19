@@ -1,0 +1,36 @@
+header {
+  stamp {
+    sec: 35
+    nsec: 940000000
+  }
+  data {
+    key: "frame_id"
+    value: "rangefinder_link"
+  }
+  data {
+    key: "seq"
+    value: "0"
+  }
+}
+frame: "rangefinder_link"
+world_pose {
+  position {
+  }
+  orientation {
+    y: 0.70710678125906257
+    w: 0.70710678111403247
+  }
+}
+angle_min: -0.0001
+angle_max: 0.0001
+angle_step: 0.0002
+range_min: 0.02
+range_max: 6
+count: 2
+vertical_angle_step: nan
+vertical_count: 1
+ranges: 0.027042519301176071
+ranges: 0.041801691055297852
+intensities: 0
+intensities: 0
+

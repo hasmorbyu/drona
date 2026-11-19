@@ -1,0 +1,42 @@
+{
+  "VehicleStatus": {
+    "px4_path": ".cache/PX4-Autopilot/msg/versioned/VehicleStatus.msg",
+    "matching_bytes": true,
+    "matching_fields": true
+  },
+  "VehicleOdometry": {
+    "px4_path": ".cache/PX4-Autopilot/msg/versioned/VehicleOdometry.msg",
+    "matching_bytes": true,
+    "matching_fields": true
+  },
+  "VehicleLocalPosition": {
+    "px4_path": ".cache/PX4-Autopilot/msg/versioned/VehicleLocalPosition.msg",
+    "matching_bytes": true,
+    "matching_fields": true
+  },
+  "SensorOpticalFlow": {
+    "px4_path": ".cache/PX4-Autopilot/msg/SensorOpticalFlow.msg",
+    "matching_bytes": true,
+    "matching_fields": true
+  },
+  "DistanceSensor": {
+    "px4_path": ".cache/PX4-Autopilot/msg/DistanceSensor.msg",
+    "matching_bytes": true,
+    "matching_fields": true
+  },
+  "VehicleCommand": {
+    "px4_path": ".cache/PX4-Autopilot/msg/versioned/VehicleCommand.msg",
+    "matching_bytes": true,
+    "matching_fields": true
+  },
+  "TrajectorySetpoint": {
+    "px4_path": ".cache/PX4-Autopilot/msg/versioned/TrajectorySetpoint.msg",
+    "matching_bytes": true,
+    "matching_fields": true
+  },
+  "OffboardControlMode": {
+    "px4_path": ".cache/PX4-Autopilot/msg/OffboardControlMode.msg",
+    "matching_bytes": true,
+    "matching_fields": true
+  }
+}

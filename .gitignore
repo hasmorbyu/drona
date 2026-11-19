@@ -4,3 +4,5 @@ __pycache__/
 build/
 .venv/
 *.ulg
+# PX4 runtime storage and large flight binaries remain local; text evidence is versioned.
+evidence/**/dataman

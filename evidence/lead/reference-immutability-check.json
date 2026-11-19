@@ -1,0 +1,8 @@
+{
+  "pass": true,
+  "sources": {
+    "reference/Nidar_Airmouse_Project_Req.txt": true,
+    "reference/mapping.docx": true,
+    "reference/sensors.docx": true
+  }
+}

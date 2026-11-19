@@ -1,0 +1,24 @@
+{
+  "commands": [
+    [
+      "gz",
+      "sim",
+      "-r",
+      "-s",
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/Tools/simulation/gz/worlds/default.sdf",
+      "--headless-rendering"
+    ],
+    [
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+      "-d",
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/etc"
+    ]
+  ],
+  "pids": [
+    96928,
+    96929
+  ],
+  "partition": "drona_phase1_96920",
+  "ros_domain": 71,
+  "warning": "Processes started only; no integration gate passed"
+}

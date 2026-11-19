@@ -1,0 +1,20 @@
+Cloning into '.cache/PX4-Autopilot'...
+warning: refs/tags/v1.17.0 a5eb12d2ab591251faa009f76b2685b8cc64405d is not a commit!
+Note: switching to 'd6f12ad1c4f70ad3230afd7d86e971421e02fef4'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files:  43% (5738/13221)Updating files:  44% (5818/13221)Updating files:  45% (5950/13221)Updating files:  46% (6082/13221)Updating files:  47% (6214/13221)Updating files:  48% (6347/13221)Updating files:  49% (6479/13221)Updating files:  50% (6611/13221)Updating files:  51% (6743/13221)Updating files:  52% (6875/13221)Updating files:  53% (7008/13221)Updating files:  54% (7140/13221)Updating files:  55% (7272/13221)Updating files:  56% (7404/13221)Updating files:  57% (7536/13221)Updating files:  58% (7669/13221)Updating files:  59% (7801/13221)Updating files:  60% (7933/13221)Updating files:  61% (8065/13221)Updating files:  62% (8198/13221)Updating files:  63% (8330/13221)Updating files:  64% (8462/13221)Updating files:  65% (8594/13221)Updating files:  66% (8726/13221)Updating files:  67% (8859/13221)Updating files:  68% (8991/13221)Updating files:  69% (9123/13221)Updating files:  70% (9255/13221)Updating files:  71% (9387/13221)Updating files:  72% (9520/13221)Updating files:  73% (9652/13221)Updating files:  74% (9784/13221)Updating files:  75% (9916/13221)Updating files:  76% (10048/13221)Updating files:  77% (10181/13221)Updating files:  78% (10313/13221)Updating files:  79% (10445/13221)Updating files:  80% (10577/13221)Updating files:  81% (10710/13221)Updating files:  82% (10842/13221)Updating files:  83% (10974/13221)Updating files:  84% (11106/13221)Updating files:  85% (11238/13221)Updating files:  86% (11371/13221)Updating files:  87% (11503/13221)Updating files:  88% (11635/13221)Updating files:  89% (11767/13221)Updating files:  90% (11899/13221)Updating files:  91% (12032/13221)Updating files:  92% (12164/13221)Updating files:  93% (12296/13221)Updating files:  94% (12428/13221)Updating files:  95% (12560/13221)Updating files:  96% (12693/13221)Updating files:  97% (12825/13221)Updating files:  98% (12957/13221)Updating files:  99% (13089/13221)Updating files: 100% (13221/13221)Updating files: 100% (13221/13221), done.

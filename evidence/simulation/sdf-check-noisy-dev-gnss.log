@@ -1,0 +1,1 @@
+[1;31mError [Utils.cc:176][0m Tried to use callback in sdf::findFile(), but the callback is empty.  Did you call sdf::setFindCallback()?Error Code 14: [/sdf/world[@name="test_chamber"]/include[0]/uri:/home/hasmorbyu/Projects/drona/simulation/worlds/test_chamber.sdf:L1815]: Msg: Unable to find uri[model://drona_quad]

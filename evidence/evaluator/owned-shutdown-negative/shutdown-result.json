@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python3",
+    "tests/evaluate_physics.py",
+    "--partition",
+    "drona_phase1_evaluator_shutdown_empty",
+    "--world",
+    "test_chamber",
+    "--model",
+    "drona_quad_0",
+    "--duration",
+    "20",
+    "--output",
+    "evidence/evaluator/owned-shutdown-negative"
+  ],
+  "parent_exit_code": 1,
+  "summary_status": "INTERRUPTED",
+  "owned_children": [
+    16940
+  ],
+  "children_remaining": [],
+  "pass": true
+}

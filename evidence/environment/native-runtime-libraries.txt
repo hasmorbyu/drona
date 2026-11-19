@@ -1,0 +1,3 @@
+	libgz-transport.so.15 => /opt/ros/lyrical/opt/gz_transport_vendor/lib/libgz-transport.so.15 (0x000076ded7ba5000)
+	libgz-msgs.so.12 => /opt/ros/lyrical/opt/gz_msgs_vendor/lib/libgz-msgs.so.12 (0x000076ded7200000)
+	libgz-utils.so.4 => /opt/ros/lyrical/opt/gz_utils_vendor/lib/libgz-utils.so.4 (0x000076ded7b2a000)

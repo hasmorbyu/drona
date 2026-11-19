@@ -1,0 +1,149 @@
+{
+  "review": "Aligned independent physics and PX4 flight sequence",
+  "pass": true,
+  "source_sha256": {
+    "evidence/environment/stock-flight-06/mavlink.jsonl": "2ca3718813c6caf022f6965d274fcaa586d07299a9d105d4ffa1560ae2d58aeb",
+    "evidence/evaluator/stock-flight-06/trajectory.jsonl": "3da61af63fb7fd88f24b69c80ee419cf41e48874fae61247a72eb76281188fcd",
+    "evidence/environment/stock-06/launch.json": "7ba69074631788284c428e497cb5111ac067efdc91b6d875d717306300def256",
+    "evidence/evaluator/stock-flight-06/summary.json": "14fa233afc138c98c311de784cf7229cee5b0a22e896f6814889a387456554fb"
+  },
+  "partition": "drona_phase1_109188",
+  "clock_method": "Compare PX4 LOCAL_POSITION_NED time_boot_ms/1000 to Gazebo pose sim_s without fitted time offset. They share PX4 lockstep simulation clock. Relative vertical displacement uses independent grounded baselines; no absolute navigation-frame translation is assumed. NED and ENU yaw signs are intentionally not equated.",
+  "phases": {
+    "connect": {
+      "sim_boot_start_s": 28.344,
+      "sim_boot_end_s": 46.816,
+      "px4_samples": 520,
+      "physics_samples": 171,
+      "px4_mean_rise_from_ground_m": -0.005164993461957947,
+      "gazebo_mean_rise_from_ground_m": 0.0,
+      "gazebo_axis_excursion_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -8.223845447847575e-18,
+        -8.223845447847575e-18
+      ]
+    },
+    "prestream": {
+      "sim_boot_start_s": 46.864,
+      "sim_boot_end_s": 52.16,
+      "px4_samples": 107,
+      "physics_samples": 49,
+      "px4_mean_rise_from_ground_m": -2.65882850523548e-18,
+      "gazebo_mean_rise_from_ground_m": 0.0,
+      "gazebo_axis_excursion_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -8.223845447847575e-18,
+        -8.223845447847575e-18
+      ]
+    },
+    "takeoff_hover": {
+      "sim_boot_start_s": 52.216,
+      "sim_boot_end_s": 77.16,
+      "px4_samples": 500,
+      "physics_samples": 228,
+      "px4_mean_rise_from_ground_m": 0.32924482910404695,
+      "gazebo_mean_rise_from_ground_m": 0.3247144390289778,
+      "gazebo_axis_excursion_m": [
+        0.1672799420995005,
+        0.04914717728347258,
+        1.2056899639685812
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -8.223845447847575e-18,
+        0.006022425531416011
+      ]
+    },
+    "hover_hold": {
+      "sim_boot_start_s": 77.216,
+      "sim_boot_end_s": 82.216,
+      "px4_samples": 101,
+      "physics_samples": 45,
+      "px4_mean_rise_from_ground_m": 1.197112588051776,
+      "gazebo_mean_rise_from_ground_m": 1.224256357522807,
+      "gazebo_axis_excursion_m": [
+        0.022964271289638828,
+        0.024687641216158338,
+        0.030142446903012488
+      ],
+      "gazebo_yaw_start_end_rad": [
+        0.0059525293913421295,
+        0.006651448556312496
+      ]
+    },
+    "translate": {
+      "sim_boot_start_s": 82.264,
+      "sim_boot_end_s": 87.264,
+      "px4_samples": 101,
+      "physics_samples": 45,
+      "px4_mean_rise_from_ground_m": 1.1952903760969225,
+      "gazebo_mean_rise_from_ground_m": 1.1879742023171083,
+      "gazebo_axis_excursion_m": [
+        0.05976899725853013,
+        0.4568037510569445,
+        0.0324362015585713
+      ],
+      "gazebo_yaw_start_end_rad": [
+        0.006786961303276715,
+        -0.004657232629754559
+      ]
+    },
+    "yaw": {
+      "sim_boot_start_s": 87.312,
+      "sim_boot_end_s": 92.264,
+      "px4_samples": 100,
+      "physics_samples": 45,
+      "px4_mean_rise_from_ground_m": 1.1895849207795668,
+      "gazebo_mean_rise_from_ground_m": 1.2050135522002239,
+      "gazebo_axis_excursion_m": [
+        0.0700956417199859,
+        0.050380068326404015,
+        0.03389439300383201
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -0.006026990656850995,
+        -0.49739910989841046
+      ]
+    },
+    "land": {
+      "sim_boot_start_s": 92.312,
+      "sim_boot_end_s": 107.264,
+      "px4_samples": 300,
+      "physics_samples": 135,
+      "px4_mean_rise_from_ground_m": 0.17045374733775945,
+      "gazebo_mean_rise_from_ground_m": 0.19846241408700005,
+      "gazebo_axis_excursion_m": [
+        0.051798142687026545,
+        0.022649887153652015,
+        1.2161201212206183
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -0.4981694122486186,
+        -0.49674350778226706
+      ]
+    }
+  },
+  "armed_px4_heartbeat_observed": true,
+  "final_px4_heartbeat_disarmed": true,
+  "explicit_flight_result": [
+    {
+      "wall_elapsed": 78.94786334799937,
+      "phase": "land",
+      "result": "PASS_PX4_FLIGHT_SEQUENCE",
+      "limitations": "No truth comparison or sensor acceptance inferred"
+    }
+  ],
+  "limits": [
+    "Stock GNSS-assisted development vehicle only; custom guarded quad flight remains separate.",
+    "No collision/contact logger was sampled; no collision-free certification inferred.",
+    "This reviewer reads evaluator-only truth after the flight; no model poses entered flight control.",
+    "Hover is independently observed over the five-second hover_hold phase; it is not inferred only from the evaluator generic 1.5-second candidate."
+  ]
+}

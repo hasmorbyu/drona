@@ -1,0 +1,114 @@
+{
+  "scope": "Custom guarded quadrotor GNSS-assisted Phase1 development flight; evaluator-only after-flight review",
+  "pass": true,
+  "clock_method": "Direct PX4 time_boot_ms/1000 and Gazebo sim_s; no fitted offset or spatial-frame substitution",
+  "phases": {
+    "connect": {
+      "sim_boot_start_s": 9.368,
+      "sim_boot_end_s": 27.768,
+      "px4_samples": 518,
+      "physics_samples": 0,
+      "px4_mean_rise_from_ground_m": -0.027480153497919445
+    },
+    "prestream": {
+      "sim_boot_start_s": 27.816,
+      "sim_boot_end_s": 33.112,
+      "px4_samples": 107,
+      "physics_samples": 0,
+      "px4_mean_rise_from_ground_m": 5.447355961945861e-18
+    },
+    "takeoff_hover": {
+      "sim_boot_start_s": 33.168,
+      "sim_boot_end_s": 58.112,
+      "px4_samples": 500,
+      "physics_samples": 189,
+      "px4_mean_rise_from_ground_m": 0.548707790263206,
+      "gazebo_mean_rise_from_ground_m": 0.7165681162862075,
+      "gazebo_axis_excursion_m": [
+        0.07387062693421413,
+        0.11843272059922451,
+        1.2743293072936064
+      ],
+      "gazebo_yaw_start_end_rad": [
+        1.844589542736037e-21,
+        -0.005375191717436572
+      ]
+    },
+    "hover_hold": {
+      "sim_boot_start_s": 58.168,
+      "sim_boot_end_s": 63.168,
+      "px4_samples": 101,
+      "physics_samples": 49,
+      "px4_mean_rise_from_ground_m": 1.2030624322647676,
+      "gazebo_mean_rise_from_ground_m": 1.198448006855063,
+      "gazebo_axis_excursion_m": [
+        0.05179113905515991,
+        0.036085876178383505,
+        0.0759465575311229
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -0.005542648610685074,
+        -0.007649169765425208
+      ]
+    },
+    "translate": {
+      "sim_boot_start_s": 63.216,
+      "sim_boot_end_s": 68.216,
+      "px4_samples": 101,
+      "physics_samples": 49,
+      "px4_mean_rise_from_ground_m": 1.1935773149851105,
+      "gazebo_mean_rise_from_ground_m": 1.173500258612355,
+      "gazebo_axis_excursion_m": [
+        0.03777840253233931,
+        0.3643122839715076,
+        0.033393715809513225
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -0.0077080791715781445,
+        -0.029096686548226686
+      ]
+    },
+    "yaw": {
+      "sim_boot_start_s": 68.264,
+      "sim_boot_end_s": 73.216,
+      "px4_samples": 100,
+      "physics_samples": 48,
+      "px4_mean_rise_from_ground_m": 1.1937864517497125,
+      "gazebo_mean_rise_from_ground_m": 1.1950904133893325,
+      "gazebo_axis_excursion_m": [
+        0.19127192917343608,
+        0.0460975387167048,
+        0.04052478465681464
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -0.036578029668229865,
+        -0.500085956744439
+      ]
+    },
+    "land": {
+      "sim_boot_start_s": 73.264,
+      "sim_boot_end_s": 88.168,
+      "px4_samples": 299,
+      "physics_samples": 145,
+      "px4_mean_rise_from_ground_m": 0.034845050786584716,
+      "gazebo_mean_rise_from_ground_m": 0.18943188202731784,
+      "gazebo_axis_excursion_m": [
+        0.09685869765960986,
+        0.05536119412748469,
+        1.1909369299735353
+      ],
+      "gazebo_yaw_start_end_rad": [
+        -0.49870655427177724,
+        -0.5041143319772436
+      ]
+    }
+  },
+  "first_physics_sample_sim_s": 38.796,
+  "first_model_ground_z_m": 0.07499999996965219,
+  "final_model_z_m": 0.07499986591060709,
+  "limitations": [
+    "Observer began during grounded takeoff spool-up; connect/prestream phases not captured in physics trajectory.",
+    "No collision/contact logger was sampled; no collision-free certification inferred.",
+    "Simulator poses were not control inputs."
+  ]
+}

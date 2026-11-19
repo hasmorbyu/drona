@@ -1,0 +1,34 @@
+{
+  "physics": [
+    "gz",
+    "sim",
+    "-r",
+    "-s",
+    "--seed",
+    "71",
+    "--headless-rendering",
+    "/home/hasmorbyu/Projects/drona/simulation/worlds/straight_corridor.sdf"
+  ],
+  "probe": [
+    "python3",
+    "tests/run_sensor_probe.py",
+    "--partition",
+    "drona_phase1_validation_final_corridor",
+    "--world",
+    "straight_corridor",
+    "--ros-domain",
+    "73",
+    "--duration",
+    "12",
+    "--output",
+    "/home/hasmorbyu/Projects/drona/evidence/validation/final-corridor/sensor-probe"
+  ],
+  "partition": "drona_phase1_validation_final_corridor",
+  "ros_domain": 73,
+  "probe_exit_code": 0,
+  "physics_pid": 17657,
+  "source_sha256": {
+    "simulation/worlds/straight_corridor.sdf": "d419bad271f5e6625534d3b354bdd9be7dad193157cda0d868e898887920b433",
+    "simulation/models/drona_quad/model.sdf": "a5eb06a8138d9ff5eb154f4b2a6813127b22d97f49e1b8a6967b279cd2b5e57d"
+  }
+}

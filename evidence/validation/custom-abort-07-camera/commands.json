@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python3",
+    "simulation/capture_image.py",
+    "--topic",
+    "/drona/sensors/camera",
+    "--output",
+    "evidence/validation/custom-abort-07-camera/flight-camera.png"
+  ],
+  "partition": "drona_phase1_19578",
+  "hover_ready": {
+    "signal": "SIGINT",
+    "child_pid": 20087,
+    "wall_elapsed_s": 49.19451045200003,
+    "estimated_rise_m": 1.1752126850187778,
+    "last_phase": "hover_hold"
+  },
+  "exit_code": 0,
+  "scope": "Actual forwardcamera subscription during PX4 airborne abort test; no sensorfixture or pose control"
+}

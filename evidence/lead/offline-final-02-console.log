@@ -1,0 +1,87 @@
+{
+  "scope": "Offline loopback-only stack observations; NO FLIGHT TEST",
+  "pass": true,
+  "checks": {
+    "sensors": {
+      "command": [
+        "/usr/bin/python3",
+        "tests/run_sensor_probe.py",
+        "--world",
+        "test_chamber",
+        "--partition",
+        "drona_phase1_22457",
+        "--duration",
+        "12",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/lead/offline-final-02/sensor-check"
+      ],
+      "exit_code": 0
+    },
+    "px4-state": {
+      "command": [
+        "bash",
+        "-c",
+        "source .cache/ros_ws/install/local_setup.bash; exec python3 interfaces/observe_px4.py --duration 8 --output \"$1\"",
+        "drona-observer",
+        "/home/hasmorbyu/Projects/drona/evidence/lead/offline-final-02/px4-state.json"
+      ],
+      "exit_code": 0
+    },
+    "components_alive": {
+      "pass": true
+    },
+    "qgc-receipt": {
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/px4-venv/bin/python",
+        "interfaces/inspect_qgc_log.py",
+        "--input",
+        "/home/hasmorbyu/Projects/drona/evidence/lead/offline-final-02/qgc-session.tlog",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/lead/offline-final-02/qgc-receipt.json"
+      ],
+      "exit_code": 0
+    }
+  },
+  "processes": [
+    {
+      "name": "launcher",
+      "pid": 22457,
+      "command": [
+        "/usr/bin/python3",
+        "infra/run_sim.py",
+        "--world",
+        "test_chamber",
+        "--headless",
+        "--duration",
+        "100",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/lead/offline-final-02/runtime"
+      ],
+      "exit_code": 130
+    },
+    {
+      "name": "dds-agent",
+      "pid": 22482,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/dds/agent-build/MicroXRCEAgent",
+        "udp4",
+        "-p",
+        "8888"
+      ],
+      "exit_code": -2
+    },
+    {
+      "name": "qgc",
+      "pid": 22483,
+      "command": [
+        "/usr/bin/python3",
+        "infra/qgc_sim.py",
+        "--duration",
+        "85",
+        "--log",
+        "/home/hasmorbyu/Projects/drona/evidence/lead/offline-final-02/qgc-runtime.log"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

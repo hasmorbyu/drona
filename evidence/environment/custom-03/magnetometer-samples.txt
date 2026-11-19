@@ -1,0 +1,60 @@
+header {
+  stamp {
+    sec: 20
+    nsec: 40000000
+  }
+  data {
+    key: "frame_id"
+    value: "base_link"
+  }
+  data {
+    key: "seq"
+    value: "972"
+  }
+}
+field_tesla {
+  x: 0.21614396959154983
+  y: 0.00967869163670013
+  z: 0.42930045255250837
+}
+
+header {
+  stamp {
+    sec: 20
+    nsec: 60000000
+  }
+  data {
+    key: "frame_id"
+    value: "base_link"
+  }
+  data {
+    key: "seq"
+    value: "973"
+  }
+}
+field_tesla {
+  x: 0.21614473949789662
+  y: 0.0096778466057616374
+  z: 0.42930070097798534
+}
+
+header {
+  stamp {
+    sec: 20
+    nsec: 80000000
+  }
+  data {
+    key: "frame_id"
+    value: "base_link"
+  }
+  data {
+    key: "seq"
+    value: "974"
+  }
+}
+field_tesla {
+  x: 0.21614438991081103
+  y: 0.0096785266384917818
+  z: 0.42930023180405452
+}
+

@@ -1,0 +1,75 @@
+{
+  "note": "Retained local binary ULogs ignored by Git; text telemetry/summaries versioned.",
+  "logs": [
+    {
+      "path": "evidence/environment/custom-01/log/2026-11-18/23_33_54.ulg",
+      "bytes": 31053638,
+      "sha256": "9233e8994cf2ff2f8cf5e46d2724a930a07e9f6e37f3dbfd4452b003d2c091d0"
+    },
+    {
+      "path": "evidence/environment/custom-02/log/2026-11-19/04_52_26.ulg",
+      "bytes": 2141097,
+      "sha256": "a1e3a1a637e45732707116e7938dcd48a644a390ba0035866192d3d92abdbe66"
+    },
+    {
+      "path": "evidence/environment/custom-03/log/2026-11-19/04_53_39.ulg",
+      "bytes": 20499064,
+      "sha256": "b6e25fc3f74b69bbb3eda91ddd74be7cf91ba5217c67e217a9ddfc47577feedf"
+    },
+    {
+      "path": "evidence/environment/custom-04/log/2026-11-19/04_55_11.ulg",
+      "bytes": 39233810,
+      "sha256": "5a634332337934a4e4a8b0671d30e2ca0df33b0afd14d04efa66970bc9938377"
+    },
+    {
+      "path": "evidence/environment/custom-05/log/2026-11-19/04_57_33.ulg",
+      "bytes": 27080297,
+      "sha256": "3ab526e1be4514f415b607c24e9da48ddf48abfe2c5bbd7a6de3aadbaa555fac"
+    },
+    {
+      "path": "evidence/environment/custom-06/log/2026-11-19/05_00_27.ulg",
+      "bytes": 24238179,
+      "sha256": "76cd39e99f0e181487c77baabcc63154e116afb16c8f56856da1edc150ce4fb3"
+    },
+    {
+      "path": "evidence/environment/custom-07/log/2026-11-19/05_03_55.ulg",
+      "bytes": 23599021,
+      "sha256": "adc6f6ba4c025069b4f5d247cbbbc59ec718499a178f31356a4d163c4d0672ca"
+    },
+    {
+      "path": "evidence/environment/stock-02/log/2026-11-18/22_56_16.ulg",
+      "bytes": 2152200,
+      "sha256": "7c59b5849570b8d997ed7e82631cda01070c2e2d89a670b228adaf1478d2f697"
+    },
+    {
+      "path": "evidence/environment/stock-03/log/2026-11-18/23_03_32.ulg",
+      "bytes": 36966946,
+      "sha256": "9061661946d252fd8c4cde7c6b4ed04e705718ed195a576d19ecb29d058ad845"
+    },
+    {
+      "path": "evidence/environment/stock-04/log/2026-11-18/23_15_43.ulg",
+      "bytes": 27140163,
+      "sha256": "fc85402181a36b528bf50ad02430529466b1430ec1b437ec439b2eda4db86f09"
+    },
+    {
+      "path": "evidence/environment/stock-05/log/2026-11-18/23_25_40.ulg",
+      "bytes": 21540814,
+      "sha256": "4413b5297fee0142f04f2840e6f58f6db4ac7a6830e6557b1fa7ddab399b4dbc"
+    },
+    {
+      "path": "evidence/environment/stock-06/log/2026-11-18/23_30_13.ulg",
+      "bytes": 29598346,
+      "sha256": "726cf8eaf0fb343abbe0ad269a190114b3f4a5275ec7f6c5c5396b64487bb435"
+    },
+    {
+      "path": "evidence/lead/offline-final-01/runtime/log/2026-11-19/05_06_33.ulg",
+      "bytes": 10029811,
+      "sha256": "ddb0196a9b33ca01a8b17ac5a5da629c09491427ef5e96927f5f70a75370f160"
+    },
+    {
+      "path": "evidence/lead/offline-final-02/runtime/log/2026-11-19/05_08_43.ulg",
+      "bytes": 9994445,
+      "sha256": "6cdcd7c85e305f66c0ddb6e4c7ee3c7f16d80a5282a7c809e788a564f8aa4bdb"
+    }
+  ]
+}

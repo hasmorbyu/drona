@@ -1,6 +1,6 @@
 # DRONA Phased Implementation Plan — v1.0
 
-CURRENT STATE: PLANNING COMPLETE FOR HANDOFF; **PHASE 1 ONLY AUTHORISED**. No code has been written or runtime verified by the planning assistant. Agent must inspect its actual environment and report findings.
+CURRENT STATE (19 November 2026): **PHASE 1 IMPLEMENTED AND VERIFIED; STOPPED FOR OWNER REVIEW. PHASE 2 NOT AUTHORISED.** See docs/PHASE1_REPORT.md for actual runtime evidence, test outcomes, deviations and dependencies.
 
 ## Phase 1 — Simulation foundation: AUTHORISED
 Dependencies: original source docs read, architecture contracts agreed. Work: environment diagnostic, native PX4/Lyrical/Jetty compatibility attempt with bounded fail decision, isolated 24.04/Jazzy/Harmonic/PX4 fallback, Gazebo+PX4 stock x500 smoke, configurable generic guarded quadrotor, test chamber and straight corridor, simulated LiDAR/camera/optical flow/downrange interfaces, operator-controlled flight safety tests, QGC connectivity, robust startup/cleanup and pinned versions. Acceptance: documented actual Gazebo physics/PX4 telemetry, takeoff hover move yaw land, sensor feeds with clock/frame/timestamps; repeatable documented tests, no accidental truth leakage; operator test only. Do NOT add SLAM, A*, V7, Frontier, camera inference, missions or fancy dashboard. Conclude test/visual inspection/fix/commit/report/STOP.
@@ -29,3 +29,18 @@ Audit found specification-only directory without Git. Lead initialized local Git
 Execution: (1) preserve baseline; publish interfaces/phase1.md; (2) concurrently probe native PX4 and isolated fallback (infra owner), create guarded vehicle/basic worlds (simulation owner), create independent static/runtime acceptance harness (validation owner); (3) lead integrates only compatible artifacts, runs actual tests, records blocked gates; (4) checkpoint and stop at Phase 1. Ownership is disjoint directories, equivalent isolated patches; lead exclusively edits shared docs/interfaces/root and Git.
 
 Risks: unsupported native PX4 host, GCC 15/Python 3.14 compatibility, missing toolchain/container, available ~5.5 GiB memory, graphics rendering, optical-flow fidelity, false readiness from process launch. Acceptance contracts and technical stopping conditions are in interfaces/phase1.md. No Phase 2 work authorised. Tests: static SDF/geometry/security and negative harness checks; bounded actual stock/custom physics, sensor freshness/dynamic response, PX4 flight, QGC and lifecycle twice. Runtime omissions remain failed/blocked gates regardless of static tests.
+
+## Phase 1 controlled ownership used
+
+| Role | Actual specialists | Mutable ownership |
+|---|---|---|
+| Lead / integration | root | interfaces/, root files, authoritative docs, Git; reserved infra provisioning for DDS/QGC and offline orchestration |
+| Environment / PX4 | environment, then px4_finish | remaining infra/, PX4 patches, evidence/environment/ |
+| Gazebo / vehicle | simulation, then simulation_finish | simulation/, evidence/simulation/ |
+| Independent validation | validation, then validation_finish | tests/, evidence/validation/, evaluator-only evidence/evaluator/ |
+
+Specialists used disjoint-directory patches in the shared checkout; no simultaneous edits to shared files. Lead approved scoped sensor topics and native-unit corrections before integration. Tests/physical evidence were reviewed independently of flight control. No later-phase specialist or subsystem was started.
+
+## Phase 1 completion
+
+Native PX4/Gazebo/ROS state and real stock/custom flights passed. Generic normal flights05/06, airborne abort07, production sensor streams, and loopback-only combined stack passed with independent physical evidence. Final make check:39 tests pass plus syntax checks. No host package/source-reference changes, firmware switch or hardware actions. Remaining limitations and Phase2 dependencies are explicit in docs/PHASE1_REPORT.md. Owner approval is required before progressing.

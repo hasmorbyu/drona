@@ -1,0 +1,1 @@
+{"exit_code":143,"issue":"Launcher received SIGTERM before bounded duration; default handler bypassed finally and owned child groups persisted. Explicitly terminated own launch.json groups107002 and107001. Launcher now handles SIGTERM through cleanup. Cause source not yet identified. No unrelated groups touched."}

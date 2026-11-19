@@ -1,0 +1,2 @@
+usage: inspect_qgc_log.py [-h] --input INPUT --output OUTPUT
+inspect_qgc_log.py: error: input must be an existing local telemetry file

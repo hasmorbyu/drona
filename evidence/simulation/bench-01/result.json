@@ -1,0 +1,1355 @@
+{
+  "scope": "STATIC evaluator-only rendered sensor calibration; NOT flight acceptance",
+  "flight_acceptance": false,
+  "partition": "drona_phase1_sensorbench_108502",
+  "server_command": [
+    "gz",
+    "sim",
+    "-s",
+    "-r",
+    "--seed",
+    "71",
+    "--headless-rendering",
+    "-v",
+    "3",
+    "/home/hasmorbyu/Projects/drona/evidence/simulation/bench-01/sensor-fixture.sdf"
+  ],
+  "range": {
+    "before_m": 1.1518956820170085,
+    "after_m": 0.8314485748608907,
+    "expected_change_m": 0.325,
+    "measured_change_m": 0.3204471071561178,
+    "pass": true,
+    "before": [
+      {
+        "header": {
+          "stamp": {
+            "nsec": 960000000
+          },
+          "data": [
+            {
+              "key": "frame_id",
+              "value": [
+                "rangefinder_link"
+              ]
+            },
+            {
+              "key": "seq",
+              "value": [
+                "0"
+              ]
+            }
+          ]
+        },
+        "frame": "rangefinder_link",
+        "worldPose": {
+          "position": {},
+          "orientation": {
+            "y": 0.7071067812590626,
+            "w": 0.7071067811140325
+          }
+        },
+        "angleMin": -0.0001,
+        "angleMax": 0.0001,
+        "angleStep": 0.0002,
+        "rangeMin": 0.02,
+        "rangeMax": 6,
+        "count": 2,
+        "verticalAngleStep": "NaN",
+        "verticalCount": 1,
+        "ranges": [
+          1.1521110534667969,
+          1.1668704748153687
+        ],
+        "intensities": [
+          0,
+          0
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": "1",
+            "nsec": 60000000
+          },
+          "data": [
+            {
+              "key": "frame_id",
+              "value": [
+                "rangefinder_link"
+              ]
+            },
+            {
+              "key": "seq",
+              "value": [
+                "1"
+              ]
+            }
+          ]
+        },
+        "frame": "rangefinder_link",
+        "worldPose": {
+          "position": {},
+          "orientation": {
+            "y": 0.7071067812590626,
+            "w": 0.7071067811140325
+          }
+        },
+        "angleMin": -0.0001,
+        "angleMax": 0.0001,
+        "angleStep": 0.0002,
+        "rangeMin": 0.02,
+        "rangeMax": 6,
+        "count": 2,
+        "verticalAngleStep": "NaN",
+        "verticalCount": 1,
+        "ranges": [
+          1.1432644128799438,
+          1.142043113708496
+        ],
+        "intensities": [
+          0,
+          0
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": "1",
+            "nsec": 160000000
+          },
+          "data": [
+            {
+              "key": "frame_id",
+              "value": [
+                "rangefinder_link"
+              ]
+            },
+            {
+              "key": "seq",
+              "value": [
+                "2"
+              ]
+            }
+          ]
+        },
+        "frame": "rangefinder_link",
+        "worldPose": {
+          "position": {},
+          "orientation": {
+            "y": 0.7071067812590626,
+            "w": 0.7071067811140325
+          }
+        },
+        "angleMin": -0.0001,
+        "angleMax": 0.0001,
+        "angleStep": 0.0002,
+        "rangeMin": 0.02,
+        "rangeMax": 6,
+        "count": 2,
+        "verticalAngleStep": "NaN",
+        "verticalCount": 1,
+        "ranges": [
+          1.1597375869750977,
+          1.1473474502563477
+        ],
+        "intensities": [
+          0,
+          0
+        ]
+      }
+    ],
+    "after": [
+      {
+        "header": {
+          "stamp": {
+            "sec": "1",
+            "nsec": 460000000
+          },
+          "data": [
+            {
+              "key": "frame_id",
+              "value": [
+                "rangefinder_link"
+              ]
+            },
+            {
+              "key": "seq",
+              "value": [
+                "3"
+              ]
+            }
+          ]
+        },
+        "frame": "rangefinder_link",
+        "worldPose": {
+          "position": {},
+          "orientation": {
+            "y": 0.7071067812590626,
+            "w": 0.7071067811140325
+          }
+        },
+        "angleMin": -0.0001,
+        "angleMax": 0.0001,
+        "angleStep": 0.0002,
+        "rangeMin": 0.02,
+        "rangeMax": 6,
+        "count": 2,
+        "verticalAngleStep": "NaN",
+        "verticalCount": 1,
+        "ranges": [
+          0.8437031507492065,
+          0.8258771896362305
+        ],
+        "intensities": [
+          0,
+          0
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": "1",
+            "nsec": 560000000
+          },
+          "data": [
+            {
+              "key": "frame_id",
+              "value": [
+                "rangefinder_link"
+              ]
+            },
+            {
+              "key": "seq",
+              "value": [
+                "4"
+              ]
+            }
+          ]
+        },
+        "frame": "rangefinder_link",
+        "worldPose": {
+          "position": {},
+          "orientation": {
+            "y": 0.7071067812590626,
+            "w": 0.7071067811140325
+          }
+        },
+        "angleMin": -0.0001,
+        "angleMax": 0.0001,
+        "angleStep": 0.0002,
+        "rangeMin": 0.02,
+        "rangeMax": 6,
+        "count": 2,
+        "verticalAngleStep": "NaN",
+        "verticalCount": 1,
+        "ranges": [
+          0.8407761454582214,
+          0.8152771592140198
+        ],
+        "intensities": [
+          0,
+          0
+        ]
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": "1",
+            "nsec": 660000000
+          },
+          "data": [
+            {
+              "key": "frame_id",
+              "value": [
+                "rangefinder_link"
+              ]
+            },
+            {
+              "key": "seq",
+              "value": [
+                "5"
+              ]
+            }
+          ]
+        },
+        "frame": "rangefinder_link",
+        "worldPose": {
+          "position": {},
+          "orientation": {
+            "y": 0.7071067812590626,
+            "w": 0.7071067811140325
+          }
+        },
+        "angleMin": -0.0001,
+        "angleMax": 0.0001,
+        "angleStep": 0.0002,
+        "rangeMin": 0.02,
+        "rangeMax": 6,
+        "count": 2,
+        "verticalAngleStep": "NaN",
+        "verticalCount": 1,
+        "ranges": [
+          0.8368135094642639,
+          0.8262442946434021
+        ],
+        "intensities": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "flow": {
+    "stationary": [
+      {
+        "timeUsec": "1960000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2000000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2040000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2080000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2120000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2160000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2200000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2240000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2280000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2320000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2360000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2400000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2440000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2480000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2520000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2560000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2600000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2640000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2680000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2720000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "2760000",
+        "integrationTimeUs": 40000
+      }
+    ],
+    "featureless": [
+      {
+        "timeUsec": "10200000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10240000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10280000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10320000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10360000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10400000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10440000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10480000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10520000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10560000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10600000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10640000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10680000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10720000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10760000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10800000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10840000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10880000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10920000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "10960000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "11000000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "11040000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "11080000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "11120000",
+        "integrationTimeUs": 40000
+      },
+      {
+        "timeUsec": "11160000",
+        "integrationTimeUs": 40000
+      }
+    ],
+    "moving_samples": 100,
+    "positive_motion_samples": 16,
+    "quality_range": [
+      0,
+      217
+    ],
+    "positive_samples": [
+      {
+        "timeUsec": "3000000",
+        "integrationTimeUs": 40000,
+        "integratedX": -8.8989611e-05,
+        "integratedY": -0.00693344092,
+        "quality": 89
+      },
+      {
+        "timeUsec": "3200000",
+        "integrationTimeUs": 40000,
+        "integratedX": 9.33078045e-05,
+        "integratedY": -0.00721472967,
+        "quality": 179
+      },
+      {
+        "timeUsec": "3440000",
+        "integrationTimeUs": 40000,
+        "integratedX": -9.59737372e-06,
+        "integratedY": -0.0127477488,
+        "quality": 179
+      },
+      {
+        "timeUsec": "3720000",
+        "integrationTimeUs": 40000,
+        "integratedX": -4.94046872e-05,
+        "integratedY": -0.00722335372,
+        "quality": 204
+      },
+      {
+        "timeUsec": "3960000",
+        "integrationTimeUs": 40000,
+        "integratedX": 3.64507578e-05,
+        "integratedY": -0.00747503899,
+        "quality": 166
+      },
+      {
+        "timeUsec": "4160000",
+        "integrationTimeUs": 40000,
+        "integratedX": 0.000115813637,
+        "integratedY": -0.0127768181,
+        "quality": 140
+      },
+      {
+        "timeUsec": "4640000",
+        "integrationTimeUs": 40000,
+        "integratedX": 7.8365636e-05,
+        "integratedY": -0.00729953591,
+        "quality": 191
+      },
+      {
+        "timeUsec": "4880000",
+        "integrationTimeUs": 40000,
+        "integratedX": -0.000194459179,
+        "integratedY": -0.017245207,
+        "quality": 166
+      },
+      {
+        "timeUsec": "5280000",
+        "integrationTimeUs": 40000,
+        "integratedX": 3.00068732e-05,
+        "integratedY": -0.00777810626,
+        "quality": 191
+      },
+      {
+        "timeUsec": "5520000",
+        "integrationTimeUs": 40000,
+        "integratedX": 2.00041304e-05,
+        "integratedY": -0.0130530652,
+        "quality": 172
+      },
+      {
+        "timeUsec": "5720000",
+        "integrationTimeUs": 40000,
+        "integratedX": -0.000145641447,
+        "integratedY": -0.00761733297,
+        "quality": 26
+      },
+      {
+        "timeUsec": "5960000",
+        "integrationTimeUs": 40000,
+        "integratedX": 4.11471265e-05,
+        "integratedY": -0.00606899243,
+        "quality": 191
+      },
+      {
+        "timeUsec": "6160000",
+        "integrationTimeUs": 40000,
+        "integratedX": -3.50153205e-05,
+        "integratedY": -0.0107873138,
+        "quality": 179
+      },
+      {
+        "timeUsec": "6400000",
+        "integrationTimeUs": 40000,
+        "integratedX": -8.09965786e-05,
+        "integratedY": -0.010246601,
+        "quality": 217
+      },
+      {
+        "timeUsec": "6600000",
+        "integrationTimeUs": 40000,
+        "integratedX": -0.000140157077,
+        "integratedY": -0.00653760321,
+        "quality": 153
+      },
+      {
+        "timeUsec": "6840000",
+        "integrationTimeUs": 40000,
+        "integratedX": -2.08330111e-05,
+        "integratedY": -0.0092335213,
+        "quality": 153
+      }
+    ],
+    "valid_records": true,
+    "pass": true
+  },
+  "pass": true,
+  "server_exit_code": 0,
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/hasmorbyu/Projects/drona/simulation/sensor_fixture.py",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/simulation/bench-01/sensor-fixture.sdf"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "protoc",
+        "-I",
+        "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/modules/simulation/gz_msgs",
+        "--descriptor_set_out=/home/hasmorbyu/Projects/drona/evidence/simulation/bench-01/opticalflow.desc",
+        "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/src/modules/simulation/gz_msgs/opticalflow.proto"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "topic",
+        "-e",
+        "-t",
+        "/clock",
+        "-n",
+        "1",
+        "--json-output"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/hasmorbyu/Projects/drona/simulation/capture_image.py",
+        "--topic",
+        "/evaluation/overview",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/simulation/bench-01/overview.png"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "/home/hasmorbyu/Projects/drona/simulation/capture_image.py",
+        "--topic",
+        "/world/sensor_fixture/model/drona_quad_0/link/flow_link/sensor/flow_camera/image",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/simulation/bench-01/flow-camera.png"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "topic",
+        "-e",
+        "-t",
+        "/world/sensor_fixture/model/drona_quad_0/link/lidar_sensor_link/sensor/lidar/scan",
+        "-n",
+        "1",
+        "--json-output"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "topic",
+        "-e",
+        "-t",
+        "/world/sensor_fixture/model/drona_quad_0/link/lidar_sensor_link/sensor/lidar/scan",
+        "-n",
+        "1",
+        "--json-output"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "topic",
+        "-e",
+        "-t",
+        "/world/sensor_fixture/model/drona_quad_0/link/lidar_sensor_link/sensor/lidar/scan",
+        "-n",
+        "1",
+        "--json-output"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"range_target\" position {x:0 y:0 z:0.3}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "topic",
+        "-e",
+        "-t",
+        "/world/sensor_fixture/model/drona_quad_0/link/lidar_sensor_link/sensor/lidar/scan",
+        "-n",
+        "1",
+        "--json-output"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "topic",
+        "-e",
+        "-t",
+        "/world/sensor_fixture/model/drona_quad_0/link/lidar_sensor_link/sensor/lidar/scan",
+        "-n",
+        "1",
+        "--json-output"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "topic",
+        "-e",
+        "-t",
+        "/world/sensor_fixture/model/drona_quad_0/link/lidar_sensor_link/sensor/lidar/scan",
+        "-n",
+        "1",
+        "--json-output"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"range_target\" position {x:1.5 y:0 z:0.3}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "topic",
+        "-e",
+        "-t",
+        "/world/sensor_fixture/model/drona_quad_0/link/flow_link/sensor/optical_flow/optical_flow",
+        "-n",
+        "20",
+        "--json-output"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.01 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.02 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.03 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.04 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.05 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.06 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.07 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.08 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.09 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.1 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.11 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.12 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.13 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.14 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.15 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.16 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.17 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.18 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.19 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.2 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.21 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.22 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.23 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.24 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.25 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.26 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.27 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.28 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.29 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0.3 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:20 y:0 z:0}"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "topic",
+        "-e",
+        "-t",
+        "/world/sensor_fixture/model/drona_quad_0/link/flow_link/sensor/optical_flow/optical_flow",
+        "-n",
+        "25",
+        "--json-output"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "gz",
+        "service",
+        "-s",
+        "/world/sensor_fixture/set_pose",
+        "--reqtype",
+        "gz.msgs.Pose",
+        "--reptype",
+        "gz.msgs.Boolean",
+        "--timeout",
+        "2000",
+        "--req",
+        "name: \"floor_texture\" position {x:0 y:0 z:0}"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

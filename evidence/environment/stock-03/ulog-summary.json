@@ -1,0 +1,101 @@
+{
+  "ulog": "evidence/environment/stock-03/log/2026-11-18/23_03_32.ulg",
+  "sha256": "9061661946d252fd8c4cde7c6b4ed04e705718ed195a576d19ecb29d058ad845",
+  "note": "SITL telemetry only; independent evaluator required for physics acceptance",
+  "topics": {
+    "vehicle_local_position": {
+      "samples": 16088,
+      "start_us": 2376000,
+      "end_us": 131076000,
+      "x": {
+        "min": -0.03242575377225876,
+        "max": 0.05744137987494469
+      },
+      "y": {
+        "min": -0.02971608191728592,
+        "max": 0.053289469331502914
+      },
+      "z": {
+        "min": -0.06171858310699463,
+        "max": 0.022218987345695496
+      },
+      "vx": {
+        "min": -0.020716046914458275,
+        "max": 0.023829441517591476
+      },
+      "vy": {
+        "min": -0.02193470299243927,
+        "max": 0.02752312459051609
+      },
+      "vz": {
+        "min": -0.01431049033999443,
+        "max": 0.011193959042429924
+      }
+    },
+    "trajectory_setpoint": {
+      "samples": 641,
+      "start_us": 2376000,
+      "end_us": 130076000,
+      "position[2]": {
+        "min": -1.219868540763855,
+        "max": 1.4252623319625854
+      },
+      "yaw": {
+        "min": 0.0,
+        "max": 1.6763778924942017
+      }
+    },
+    "vehicle_thrust_setpoint": {
+      "samples": 6436,
+      "start_us": 2380000,
+      "end_us": 131060000,
+      "xyz[2]": {
+        "min": -0.6007965207099915,
+        "max": 0.0
+      }
+    },
+    "actuator_motors": {
+      "samples": 1288,
+      "start_us": 2380000,
+      "end_us": 130980000,
+      "control[0]": {
+        "min": 0.0,
+        "max": 0.43743017315864563
+      },
+      "control[1]": {
+        "min": 0.0,
+        "max": 0.4117264449596405
+      },
+      "control[2]": {
+        "min": 0.0,
+        "max": 1.0
+      },
+      "control[3]": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    "takeoff_status": {
+      "samples": 13,
+      "start_us": 3024000,
+      "end_us": 130076000,
+      "takeoff_state": {
+        "min": 1.0,
+        "max": 5.0
+      }
+    },
+    "vehicle_status": {
+      "samples": 264,
+      "start_us": 2016000,
+      "end_us": 130584000,
+      "arming_state": {
+        "min": 1.0,
+        "max": 2.0
+      },
+      "nav_state": {
+        "min": 4.0,
+        "max": 18.0
+      }
+    }
+  }
+}

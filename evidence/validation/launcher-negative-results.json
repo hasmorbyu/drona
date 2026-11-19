@@ -1,0 +1,12 @@
+[
+  {
+    "case": "missing-px4",
+    "pass_test": true,
+    "exit_code": 2
+  },
+  {
+    "case": "occupied-port",
+    "pass_test": true,
+    "exit_code": 2
+  }
+]

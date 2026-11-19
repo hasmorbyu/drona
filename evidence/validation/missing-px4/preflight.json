@@ -1,0 +1,13 @@
+{
+  "status": "BLOCKED",
+  "errors": [
+    "PX4 executable absent: /tmp/tmpvwwegrui/missing-px4/build/px4_sitl_default/bin/px4"
+  ],
+  "world": "test_chamber",
+  "px4": "/tmp/tmpvwwegrui/missing-px4/build/px4_sitl_default/bin/px4",
+  "ports": [
+    14550,
+    14540,
+    8888
+  ]
+}

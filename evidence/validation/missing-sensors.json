@@ -1,0 +1,64 @@
+{
+  "scope": "ROS sensor structure and freshness only; optical flow measurement NOT tested",
+  "pass": false,
+  "duration_wall_s": 2.005974102001346,
+  "clock_fresh": false,
+  "clock_errors": [],
+  "streams": {
+    "lidar": {
+      "pass": false,
+      "valid_messages": 0,
+      "errors": [],
+      "last_wall_age_s": null,
+      "last_sim_age_s": null,
+      "sim_duration_s": 0,
+      "observed_hz_sim": null,
+      "expected_frame": "lidar_link",
+      "kind": "scan"
+    },
+    "camera": {
+      "pass": false,
+      "valid_messages": 0,
+      "errors": [],
+      "last_wall_age_s": null,
+      "last_sim_age_s": null,
+      "sim_duration_s": 0,
+      "observed_hz_sim": null,
+      "expected_frame": "camera_link",
+      "kind": "image"
+    },
+    "camera_info": {
+      "pass": false,
+      "valid_messages": 0,
+      "errors": [],
+      "last_wall_age_s": null,
+      "last_sim_age_s": null,
+      "sim_duration_s": 0,
+      "observed_hz_sim": null,
+      "expected_frame": "camera_link",
+      "kind": "camera_info"
+    },
+    "down_range": {
+      "pass": false,
+      "valid_messages": 0,
+      "errors": [],
+      "last_wall_age_s": null,
+      "last_sim_age_s": null,
+      "sim_duration_s": 0,
+      "observed_hz_sim": null,
+      "expected_frame": "rangefinder_link",
+      "kind": "scan"
+    },
+    "flow_camera": {
+      "pass": false,
+      "valid_messages": 0,
+      "errors": [],
+      "last_wall_age_s": null,
+      "last_sim_age_s": null,
+      "sim_duration_s": 0,
+      "observed_hz_sim": null,
+      "expected_frame": "optical_flow_link",
+      "kind": "image"
+    }
+  }
+}

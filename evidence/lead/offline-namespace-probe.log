@@ -1,0 +1,2 @@
+uid=1000(hasmorbyu) gid=1000(hasmorbyu) groups=1000(hasmorbyu),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup),65534(nogroup)
+lo               UNKNOWN        127.0.0.1/8 ::1/128 

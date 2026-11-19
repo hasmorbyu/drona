@@ -49,3 +49,6 @@ Confirmed choices are authoritative; substitute versions/hardware defaults only 
 - `docs/TESTING.md`: test matrix, metrics, reproducible experiments, evidence and release gates.
 - `docs/DECISIONS.md`: decision history, confirmed/proposed/deferred and documented compatibility exceptions.
 - `reference/`: immutable original NIDAR brief, V7 algorithm document, original electronics document.
+
+## Implementation checkpoint update — 19 November 2026
+Phase1 foundation is implemented and verified on the experimentally tested native stack. Read docs/PHASE1_REPORT.md, docs/TESTING.md and docs/DECISIONS.md before resuming. The system is stopped for owner review; Phase2 is NOT authorised. Development flights use simulated GNSS; no GPS-denied autonomy or physical flight readiness is claimed.

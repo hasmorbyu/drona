@@ -1,0 +1,25 @@
+{
+  "physics": [
+    "gz",
+    "sim",
+    "-r",
+    "-s",
+    "--headless-rendering",
+    "/home/hasmorbyu/Projects/drona/simulation/worlds/straight_corridor.sdf"
+  ],
+  "probe": [
+    "python3",
+    "/home/hasmorbyu/Projects/drona/tests/run_sensor_probe.py",
+    "--partition",
+    "drona_phase1_validation_straight_corridor",
+    "--world",
+    "straight_corridor",
+    "--duration",
+    "12",
+    "--output",
+    "/home/hasmorbyu/Projects/drona/evidence/validation/straight_corridor-production/sensor-probe"
+  ],
+  "partition": "drona_phase1_validation_straight_corridor",
+  "probe_exit_code": 0,
+  "physics_pid": 112160
+}

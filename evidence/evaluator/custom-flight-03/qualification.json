@@ -1,0 +1,6 @@
+{
+  "status": "STOPPED_NO_FLIGHT",
+  "reason": "PX4 read-only preflight rejected constant-position estimator mode; no arm attempted. Native NavSat noise units under correction.",
+  "samples": 477,
+  "truth_role": "Evaluator only, no controls"
+}

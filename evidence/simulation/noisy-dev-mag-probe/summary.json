@@ -1,0 +1,24 @@
+{
+  "samples": 20,
+  "configured_world_field_tesla": [
+    6e-06,
+    2.3e-05,
+    -4.2e-05
+  ],
+  "configured_sensor_noise_native": 3e-07,
+  "actual_raw_topic_fieldTesla": {
+    "x": {
+      "mean": 0.21614432069996675,
+      "sample_stddev": 2.806565168702008e-07
+    },
+    "y": {
+      "mean": 0.009678369049875273,
+      "sample_stddev": 2.922217989833597e-07
+    },
+    "z": {
+      "mean": 0.4293004102437652,
+      "sample_stddev": 3.042221490903897e-07
+    }
+  },
+  "interpretation": "Installed gz-sim10.5 Magnetometer system emits legacy Gaussian-field magnitude despite protobuf fieldTesla name; rawvector ~0.48 corresponds Earth Gauss, not Tesla. World field is not reflected literally. Preserve existing PX4 legacy adapter; no unit/frame source fix justified. Noise must be selected in empirically observed native Gauss units."
+}

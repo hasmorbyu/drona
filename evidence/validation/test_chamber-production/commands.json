@@ -1,0 +1,25 @@
+{
+  "physics": [
+    "gz",
+    "sim",
+    "-r",
+    "-s",
+    "--headless-rendering",
+    "/home/hasmorbyu/Projects/drona/simulation/worlds/test_chamber.sdf"
+  ],
+  "probe": [
+    "python3",
+    "/home/hasmorbyu/Projects/drona/tests/run_sensor_probe.py",
+    "--partition",
+    "drona_phase1_validation_test_chamber",
+    "--world",
+    "test_chamber",
+    "--duration",
+    "12",
+    "--output",
+    "/home/hasmorbyu/Projects/drona/evidence/validation/test_chamber-production/sensor-probe"
+  ],
+  "partition": "drona_phase1_validation_test_chamber",
+  "probe_exit_code": 0,
+  "physics_pid": 111949
+}

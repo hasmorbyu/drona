@@ -1,0 +1,29 @@
+{
+  "pass": true,
+  "scope": "Controlled development probe interrupt; physics evaluation separate",
+  "command": [
+    "/home/hasmorbyu/Projects/drona/.cache/px4-venv/bin/python",
+    "/home/hasmorbyu/Projects/drona/infra/flight_probe.py",
+    "--execute-sitl-flight",
+    "--launch",
+    "evidence/environment/custom-07/launch.json",
+    "--output",
+    "evidence/environment/custom-abort-07/flight"
+  ],
+  "signal_event": {
+    "signal": "SIGINT",
+    "child_pid": 20087,
+    "wall_elapsed_s": 49.19451045200003,
+    "estimated_rise_m": 1.1752126850187778,
+    "last_phase": "hover_hold"
+  },
+  "child_exit_code": 130,
+  "final_result": {
+    "wall_elapsed": 66.77323414199986,
+    "phase": "operator_abort",
+    "result": "ABORT_LANDED",
+    "reason": "operator abort SIGINT",
+    "landing_disarm_verified": true
+  },
+  "wall_duration_s": 67.04138322300014
+}

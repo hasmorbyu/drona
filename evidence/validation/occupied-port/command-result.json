@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python3",
+    "/home/hasmorbyu/Projects/drona/infra/run_sim.py",
+    "--check",
+    "--px4-root",
+    "/tmp/tmpa0a2y2lt/missing-px4",
+    "--evidence",
+    "/home/hasmorbyu/Projects/drona/evidence/validation/occupied-port"
+  ],
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "PX4 executable absent: /tmp/tmpa0a2y2lt/missing-px4/build/px4_sitl_default/bin/px4\nUDP 14540 unavailable: [Errno 98] Address already in use\n"
+}

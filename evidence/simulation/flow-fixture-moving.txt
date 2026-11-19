@@ -1,0 +1,343 @@
+time_usec: 436600000
+integration_time_us: 40000
+
+time_usec: 436640000
+integration_time_us: 40000
+
+time_usec: 436680000
+integration_time_us: 40000
+
+time_usec: 436720000
+integration_time_us: 40000
+
+time_usec: 436760000
+integration_time_us: 40000
+
+time_usec: 436800000
+integration_time_us: 40000
+
+time_usec: 436840000
+integration_time_us: 40000
+
+time_usec: 436880000
+integration_time_us: 40000
+
+time_usec: 436920000
+integration_time_us: 40000
+
+time_usec: 436960000
+integration_time_us: 40000
+integrated_x: 5.27551929e-05
+integrated_y: -0.0070032021
+quality: 179
+
+time_usec: 437000000
+integration_time_us: 40000
+
+time_usec: 437040000
+integration_time_us: 40000
+
+time_usec: 437080000
+integration_time_us: 40000
+
+time_usec: 437120000
+integration_time_us: 40000
+
+time_usec: 437160000
+integration_time_us: 40000
+
+time_usec: 437200000
+integration_time_us: 40000
+integrated_x: 6.75214906e-05
+integrated_y: -0.0127290217
+quality: 140
+
+time_usec: 437240000
+integration_time_us: 40000
+
+time_usec: 437280000
+integration_time_us: 40000
+
+time_usec: 437320000
+integration_time_us: 40000
+
+time_usec: 437360000
+integration_time_us: 40000
+
+time_usec: 437400000
+integration_time_us: 40000
+
+time_usec: 437440000
+integration_time_us: 40000
+integrated_x: -5.03612064e-05
+integrated_y: -0.00728376117
+quality: 204
+
+time_usec: 437480000
+integration_time_us: 40000
+
+time_usec: 437520000
+integration_time_us: 40000
+
+time_usec: 437560000
+integration_time_us: 40000
+
+time_usec: 437600000
+integration_time_us: 40000
+
+time_usec: 437640000
+integration_time_us: 40000
+integrated_x: 2.52875543e-05
+integrated_y: -0.00743685523
+quality: 179
+
+time_usec: 437680000
+integration_time_us: 40000
+
+time_usec: 437720000
+integration_time_us: 40000
+
+time_usec: 437760000
+integration_time_us: 40000
+
+time_usec: 437800000
+integration_time_us: 40000
+
+time_usec: 437840000
+integration_time_us: 40000
+
+time_usec: 437880000
+integration_time_us: 40000
+
+time_usec: 437920000
+integration_time_us: 40000
+integrated_x: 0.000115813637
+integrated_y: -0.0127768181
+quality: 172
+
+time_usec: 437960000
+integration_time_us: 40000
+
+time_usec: 438000000
+integration_time_us: 40000
+
+time_usec: 438040000
+integration_time_us: 40000
+
+time_usec: 438080000
+integration_time_us: 40000
+
+time_usec: 438120000
+integration_time_us: 40000
+
+time_usec: 438160000
+integration_time_us: 40000
+
+time_usec: 438200000
+integration_time_us: 40000
+
+time_usec: 438240000
+integration_time_us: 40000
+
+time_usec: 438280000
+integration_time_us: 40000
+
+time_usec: 438320000
+integration_time_us: 40000
+
+time_usec: 438360000
+integration_time_us: 40000
+
+time_usec: 438400000
+integration_time_us: 40000
+
+time_usec: 438440000
+integration_time_us: 40000
+
+time_usec: 438480000
+integration_time_us: 40000
+
+time_usec: 438520000
+integration_time_us: 40000
+
+time_usec: 438560000
+integration_time_us: 40000
+
+time_usec: 438600000
+integration_time_us: 40000
+
+time_usec: 438640000
+integration_time_us: 40000
+integrated_x: -0.000102558035
+integrated_y: -0.0130008813
+quality: 166
+
+time_usec: 438680000
+integration_time_us: 40000
+
+time_usec: 438720000
+integration_time_us: 40000
+
+time_usec: 438760000
+integration_time_us: 40000
+
+time_usec: 438800000
+integration_time_us: 40000
+
+time_usec: 438840000
+integration_time_us: 40000
+integrated_x: -0.00019136793
+integrated_y: -0.00703069847
+quality: 166
+
+time_usec: 438880000
+integration_time_us: 40000
+
+time_usec: 438920000
+integration_time_us: 40000
+
+time_usec: 438960000
+integration_time_us: 40000
+
+time_usec: 439000000
+integration_time_us: 40000
+
+time_usec: 439040000
+integration_time_us: 40000
+
+time_usec: 439080000
+integration_time_us: 40000
+integrated_x: 6.83217149e-05
+integrated_y: -0.00782531
+quality: 140
+
+time_usec: 439120000
+integration_time_us: 40000
+
+time_usec: 439160000
+integration_time_us: 40000
+
+time_usec: 439200000
+integration_time_us: 40000
+
+time_usec: 439240000
+integration_time_us: 40000
+
+time_usec: 439280000
+integration_time_us: 40000
+
+time_usec: 439320000
+integration_time_us: 40000
+integrated_x: -2.95896716e-05
+integrated_y: -0.0126725696
+quality: 38
+
+time_usec: 439360000
+integration_time_us: 40000
+
+time_usec: 439400000
+integration_time_us: 40000
+
+time_usec: 439440000
+integration_time_us: 40000
+
+time_usec: 439480000
+integration_time_us: 40000
+
+time_usec: 439520000
+integration_time_us: 40000
+integrated_x: 1.3578031e-05
+integrated_y: -0.0075408835
+quality: 191
+
+time_usec: 439560000
+integration_time_us: 40000
+quality: 191
+
+time_usec: 439600000
+integration_time_us: 40000
+
+time_usec: 439640000
+integration_time_us: 40000
+
+time_usec: 439680000
+integration_time_us: 40000
+
+time_usec: 439720000
+integration_time_us: 40000
+
+time_usec: 439760000
+integration_time_us: 40000
+integrated_x: 1.9346131e-05
+integrated_y: -0.005598485
+quality: 26
+
+time_usec: 439800000
+integration_time_us: 40000
+
+time_usec: 439840000
+integration_time_us: 40000
+
+time_usec: 439880000
+integration_time_us: 40000
+
+time_usec: 439920000
+integration_time_us: 40000
+
+time_usec: 439960000
+integration_time_us: 40000
+
+time_usec: 440000000
+integration_time_us: 40000
+integrated_x: -5.00850874e-05
+integrated_y: -0.0105567304
+quality: 230
+
+time_usec: 440040000
+integration_time_us: 40000
+
+time_usec: 440080000
+integration_time_us: 40000
+
+time_usec: 440120000
+integration_time_us: 40000
+
+time_usec: 440160000
+integration_time_us: 40000
+
+time_usec: 440200000
+integration_time_us: 40000
+
+time_usec: 440240000
+integration_time_us: 40000
+integrated_x: -6.47715569e-05
+integrated_y: -0.0104756262
+quality: 204
+
+time_usec: 440280000
+integration_time_us: 40000
+
+time_usec: 440320000
+integration_time_us: 40000
+
+time_usec: 440360000
+integration_time_us: 40000
+
+time_usec: 440400000
+integration_time_us: 40000
+
+time_usec: 440440000
+integration_time_us: 40000
+integrated_x: -0.000140157077
+integrated_y: -0.00653760321
+quality: 153
+
+time_usec: 440480000
+integration_time_us: 40000
+
+time_usec: 440520000
+integration_time_us: 40000
+
+time_usec: 440560000
+integration_time_us: 40000
+

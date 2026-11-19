@@ -1,0 +1,14 @@
+time_usec: 18100000
+integration_time_us: 20000
+quality: -1
+
+time_usec: 18120000
+integration_time_us: 40000
+
+time_usec: 18140000
+integration_time_us: 20000
+quality: -1
+
+time_usec: 18160000
+integration_time_us: 40000
+
