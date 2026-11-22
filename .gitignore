@@ -6,3 +6,5 @@ build/
 *.ulg
 # PX4 runtime storage and large flight binaries remain local; text evidence is versioned.
 evidence/**/dataman
+evidence/**/etc
+evidence/**/test_data
