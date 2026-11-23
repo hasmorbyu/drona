@@ -1,0 +1,5 @@
+{"header":{"stamp":{"sec":"39","nsec":360000000},"data":[{"key":"frame_id","value":["base_link"]},{"key":"seq","value":["1966"]}]},"fieldTesla":{"x":-6.4936406777387358e-05,"y":-4.5900780637649416e-05,"z":-4.9547295707195586e-05}}
+{"header":{"stamp":{"sec":"39","nsec":380000000},"data":[{"key":"frame_id","value":["base_link"]},{"key":"seq","value":["1967"]}]},"fieldTesla":{"x":5.1353168387711592e-05,"y":0.00012566133739888604,"z":-7.0235680997280954e-05}}
+{"header":{"stamp":{"sec":"39","nsec":400000000},"data":[{"key":"frame_id","value":["base_link"]},{"key":"seq","value":["1968"]}]},"fieldTesla":{"x":0.00019651219266890547,"y":-6.9386918644044856e-05,"z":-0.00010114362254023813}}
+{"header":{"stamp":{"sec":"39","nsec":420000000},"data":[{"key":"frame_id","value":["base_link"]},{"key":"seq","value":["1969"]}]},"fieldTesla":{"x":-9.1148361496093749e-05,"y":1.4307267152258644e-05,"z":-0.0001946024133430446}}
+{"header":{"stamp":{"sec":"39","nsec":440000000},"data":[{"key":"frame_id","value":["base_link"]},{"key":"seq","value":["1970"]}]},"fieldTesla":{"x":2.7440246612502915e-05,"y":-8.8094191978474446e-05,"z":1.1552364256620906e-05}}

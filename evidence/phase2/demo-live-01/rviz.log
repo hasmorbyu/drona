@@ -1,0 +1,11 @@
+[ERROR] [1795409047.932778415] [rviz2]: Could not open file: /home/hasmorbyu/.rviz2/persistent_settings
+[INFO] [1795409049.137095552] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1795409049.137206137] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1795409049.176124324] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1795409049.455922984] [rviz2]: Trying to create a map of size 99 x 77 using 1 swatches
+[ERROR] [1795409049.512567258] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+rviz/glsl120/indexed_8bit_image.frag
+ GLSL link result : 
+active samplers with a different type refer to the same texture image unit
+[INFO] [1795409060.376011913] [rviz]: Message Filter dropping message: frame 'odom' at time 17.967 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[INFO] [1795409131.679706915] [rclcpp]: signal_handler(signum=15)

@@ -1,0 +1,40 @@
+{
+  "scope": "Evaluator-only Phase2 simulation accuracy; no hardware certification",
+  "run": "evidence/phase2/calibration-02",
+  "world": "m01_straight",
+  "world_sha256": "2c90a82eba2694b37e126a7661bc650146de2decce4257e88ea5d56f13d2fcb8",
+  "trajectory": {
+    "pairs": 1190,
+    "duration_sim_s": 69.952,
+    "initial_alignment_yaw_rad": 0.04484707508192948,
+    "initial_alignment_translation_m": [
+      0.00011675947888465381,
+      0.0001714360838665547
+    ],
+    "horizontal_rmse_m": 0.1997202149110265,
+    "horizontal_p95_m": 0.28101779069711774,
+    "horizontal_max_m": 0.2905610522835497,
+    "final_horizontal_error_m": 0.09437460652304282,
+    "xy_covariance_95percent_consistency_fraction": 1.0,
+    "heading_p95_rad": 0.04978942923050952
+  },
+  "map": {
+    "resolution_m": 0.05000000074505806,
+    "known_cells": 2506,
+    "occupied_cells": 361,
+    "occupied_iou_on_known_cells": 0.5452054794520548,
+    "truth_wall_observed_fraction_in_map_extent": 0.4666666666666667,
+    "occupied_wall_distance_p95_m": 0.05649131790082895,
+    "occupied_wall_distance_rmse_m": 0.023319893746188973,
+    "false_free_wall_cells": 4,
+    "alignment": "Fixed first observed pose and first ready map->odom; no fitting to walls/final trajectory"
+  },
+  "no_forbidden_aiding": true,
+  "flow_aided_flag_records": 81,
+  "checks": {
+    "runtime": false,
+    "no_forbidden_aiding": true
+  },
+  "pass": null,
+  "qualification": "CALIBRATION ONLY; no frozen accuracy gate supplied"
+}

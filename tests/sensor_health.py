@@ -100,7 +100,12 @@ def run(args):
     from sensor_msgs.msg import CameraInfo, Image, LaserScan
     rclpy.init()
     node = rclpy.create_node('drona_phase1_sensor_acceptance')
-    streams = {name: Stream(TOPICS[name][2], TOPICS[name][1]) for name in args.sensors}
+    topics = dict(TOPICS)
+    if getattr(args,'phase2_optical_frames',False):
+        topics.update(camera=('/drona/sensors/camera','image','camera_optical_frame'),
+                      camera_info=('/drona/sensors/camera_info','camera_info','camera_optical_frame'),
+                      flow_camera=('/drona/sensors/flow_camera','image','optical_flow_optical_frame'))
+    streams = {name: Stream(topics[name][2], topics[name][1]) for name in args.sensors}
     clock_state = {'value': None, 'wall': None, 'previous': None, 'errors': []}
     def on_clock(msg):
         value = msg.clock.sec + msg.clock.nanosec * 1e-9
@@ -111,7 +116,7 @@ def run(args):
     subscriptions = [node.create_subscription(Clock, '/clock', on_clock, qos_profile_sensor_data)]
     for name, stream in streams.items():
         typ = {'scan': LaserScan, 'image': Image, 'camera_info': CameraInfo}[stream.kind]
-        subscriptions.append(node.create_subscription(typ, TOPICS[name][0],
+        subscriptions.append(node.create_subscription(typ, topics[name][0],
             lambda msg, s=stream: s.observe(msg, time.monotonic()), qos_profile_sensor_data))
     start = time.monotonic()
     try:
@@ -137,6 +142,7 @@ def main():
     parser.add_argument('--minimum', type=int, default=3)
     parser.add_argument('--sensors', nargs='+', choices=TOPICS, default=list(TOPICS))
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--phase2-optical-frames', action='store_true', help='Explicit Phase2 calibrated ROS optical headers')
     args = parser.parse_args()
     if not 0 < args.duration <= 120 or not 0 < args.max_age <= 10 or args.minimum < 2:
         parser.error('duration must be (0,120], max age (0,10], minimum >=2')

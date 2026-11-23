@@ -1,0 +1,570 @@
+{
+  "scope": "Actual linked library measurement after image-only correction; known fixture transforms are NOT flight evidence",
+  "algorithm": "RANSAC planar homography from raw KLT correspondences, principal-point displacement, geometric inlier quality",
+  "gates": {
+    "minimum_inliers": 8,
+    "minimum_inlier_fraction_of_tracked": 0.6,
+    "minimum_normalized_covariance_eigenvalue": 0.001,
+    "minimum_xy_span_fraction": 0.2,
+    "maximum_geometry_anisotropy": 100,
+    "maximum_normalized_homography_condition": 1000,
+    "maximum_inlier_reprojection_px": 0.75,
+    "maximum_reprojection_rmse_px": 0.4,
+    "maximum_median_reprojection_px": 0.3
+  },
+  "integration_window": "Any invalid geometric frame invalidates entire completed integration window; sentinel -1 retained",
+  "fixture_source_sha256": "8a2b697caaa82509e2cb834bfb4ba8a7b99b39aad4bd0df15c0a9b7416aa02c8",
+  "floor_texture_sha256": "6317da8baa6e9303f3487c4a13da49055b3c852bc1cf46f772e33ee47020b0fc",
+  "unit_tests": {
+    "command": "python3 -m unittest discover -s tests -p test_phase2_optical_flow.py -v",
+    "tests": 10,
+    "result": "PASS",
+    "duration_wall_s": 5.062,
+    "console": "evidence/phase2/px4/rotation-diagnostic-corrected-tests.log",
+    "source_sha256": "b468ac65d6e124e696b8e3e8d9d5bbc11091f4563c1a98ee35effc594b0e98be"
+  },
+  "patch_checks": {
+    "0003-optical-flow-zero-variance-inliers.patch_reverse_check": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "0004-optical-flow-focal-point.patch_reverse_check": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "clean_0003_baseline_patch_apply": {
+      "exit_code": 0,
+      "output": "patching file src/flow_opencv.cpp\npatching file include/flow_opencv.hpp\n"
+    },
+    "patched_source_sha256": {
+      "src/flow_opencv.cpp": "c220b301581e320714eded91a94ced60983816ccff61495ae1c12da7999f8214",
+      "include/flow_opencv.hpp": "cb36c67d624e8eadda6e8ccff85627e69c95ac77a9b4b6357bd680f5b2236b6f"
+    },
+    "patch_sha256": "be89e35ea3244019902865d7f37f1fe196e89d69310398143aea9b37c10ab5bd",
+    "installed_library_sha256": "3ee7b4fe4f0f3e6030e06f06747eef1c5954a2732dc874095d139b7110300b44"
+  },
+  "cases": [
+    {
+      "name": "yaw-quarter",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "0.25",
+        "0",
+        "0",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-yaw-quarter",
+        "default"
+      ],
+      "publication_count": 185,
+      "usable_publications": 185,
+      "motion_quality_min_max": [
+        242,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.00905477527521533,
+        0.0037329838015682203
+      ],
+      "expected_integrated_center_flow_rad": [
+        3.9930846698692e-14,
+        4.145825613519e-15
+      ],
+      "integrated_error_norm_rad": 0.009794086141476779,
+      "max_usable_sample_error_rad": 0.0006679374614136859,
+      "raw_corner_max": 445,
+      "sentinel_frames": 196
+    },
+    {
+      "name": "yaw1",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "1",
+        "0",
+        "0",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-yaw1",
+        "default"
+      ],
+      "publication_count": 50,
+      "usable_publications": 50,
+      "motion_quality_min_max": [
+        242,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.009938513032690943,
+        0.008367398967948613
+      ],
+      "expected_integrated_center_flow_rad": [
+        9.382657967454e-15,
+        -1.9638121327229998e-15
+      ],
+      "integrated_error_norm_rad": 0.012991820764990626,
+      "max_usable_sample_error_rad": 0.0007030082611823077,
+      "raw_corner_max": 438,
+      "sentinel_frames": 61
+    },
+    {
+      "name": "yaw2",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "2",
+        "0",
+        "0",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-yaw2",
+        "default"
+      ],
+      "publication_count": 28,
+      "usable_publications": 28,
+      "motion_quality_min_max": [
+        242,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.008764808074282461,
+        0.008266073985017098
+      ],
+      "expected_integrated_center_flow_rad": [
+        2.1820134808049997e-15,
+        1.091006740401e-15
+      ],
+      "integrated_error_norm_rad": 0.012047814727357288,
+      "max_usable_sample_error_rad": 0.0008006641522032542,
+      "raw_corner_max": 444,
+      "sentinel_frames": 38
+    },
+    {
+      "name": "yaw-negative",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "-1",
+        "0",
+        "0",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-yaw-negative",
+        "default"
+      ],
+      "publication_count": 50,
+      "usable_publications": 50,
+      "motion_quality_min_max": [
+        242,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.00640272238751744,
+        -0.007818430225824756
+      ],
+      "expected_integrated_center_flow_rad": [
+        -1.9638121327229998e-15,
+        9.382657967454e-15
+      ],
+      "integrated_error_norm_rad": 0.01010557792349745,
+      "max_usable_sample_error_rad": 0.0005839862285778331,
+      "raw_corner_max": 445,
+      "sentinel_frames": 61
+    },
+    {
+      "name": "yaw2-seed72",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "2",
+        "0",
+        "0",
+        "72",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-yaw2-seed72",
+        "default"
+      ],
+      "publication_count": 28,
+      "usable_publications": 28,
+      "motion_quality_min_max": [
+        242,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.004294972055958324,
+        0.011445296637250092
+      ],
+      "expected_integrated_center_flow_rad": [
+        2.1820134808049997e-15,
+        1.091006740401e-15
+      ],
+      "integrated_error_norm_rad": 0.01222463087688407,
+      "max_usable_sample_error_rad": 0.0009097375281501791,
+      "raw_corner_max": 450,
+      "sentinel_frames": 38
+    },
+    {
+      "name": "configured49",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "1",
+        "0",
+        "0",
+        "71",
+        "49.5",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-configured49",
+        "configured"
+      ],
+      "publication_count": 50,
+      "usable_publications": 50,
+      "motion_quality_min_max": [
+        242,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.0098579455061557,
+        0.009125860897256864
+      ],
+      "expected_integrated_center_flow_rad": [
+        4.582228309686e-15,
+        3.054818873124e-15
+      ],
+      "integrated_error_norm_rad": 0.01343355599676687,
+      "max_usable_sample_error_rad": 0.0006724475015190401,
+      "raw_corner_max": 453,
+      "sentinel_frames": 61
+    },
+    {
+      "name": "translation",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "0",
+        "0.2",
+        "0.15",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-translation",
+        "default"
+      ],
+      "publication_count": 50,
+      "usable_publications": 50,
+      "motion_quality_min_max": [
+        242,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.13839805778115913,
+        0.10413719958157913
+      ],
+      "expected_integrated_center_flow_rad": [
+        0.13819056641996,
+        0.10364306497674002
+      ],
+      "integrated_error_norm_rad": 0.0005359306603206966,
+      "max_usable_sample_error_rad": 0.0004553053137357746,
+      "raw_corner_max": 561,
+      "sentinel_frames": 61
+    },
+    {
+      "name": "combined",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "1",
+        "0.2",
+        "0.15",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-combined",
+        "default"
+      ],
+      "publication_count": 50,
+      "usable_publications": 50,
+      "motion_quality_min_max": [
+        236,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.06644366421095456,
+        0.21775361511394217
+      ],
+      "expected_integrated_center_flow_rad": [
+        0.05863483032696844,
+        0.21166732345992
+      ],
+      "integrated_error_norm_rad": 0.009900547092232308,
+      "max_usable_sample_error_rad": 0.0008681805365243279,
+      "raw_corner_max": 464,
+      "sentinel_frames": 61
+    },
+    {
+      "name": "floor-yaw1",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "1",
+        "0",
+        "0",
+        "71",
+        "49.5",
+        "/home/hasmorbyu/Projects/drona/simulation/phase2/worlds/phase2_floor_materials/textures/m01_straight_floor.png",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-floor-yaw1",
+        "configured"
+      ],
+      "publication_count": 50,
+      "usable_publications": 50,
+      "motion_quality_min_max": [
+        236,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        -0.0036764298752140962,
+        0.0015232292821527537
+      ],
+      "expected_integrated_center_flow_rad": [
+        4.582228309686e-15,
+        3.054818873124e-15
+      ],
+      "integrated_error_norm_rad": 0.0039794929417450555,
+      "max_usable_sample_error_rad": 0.0006480426414631526,
+      "raw_corner_max": 844,
+      "sentinel_frames": 61
+    },
+    {
+      "name": "floor-translation",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "0",
+        "0.2",
+        "0.15",
+        "71",
+        "49.5",
+        "/home/hasmorbyu/Projects/drona/simulation/phase2/worlds/phase2_floor_materials/textures/m01_straight_floor.png",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-floor-translation",
+        "configured"
+      ],
+      "publication_count": 50,
+      "usable_publications": 50,
+      "motion_quality_min_max": [
+        242,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.13856614136605044,
+        0.10348140052519957
+      ],
+      "expected_integrated_center_flow_rad": [
+        0.13819056641996,
+        0.10364306497674002
+      ],
+      "integrated_error_norm_rad": 0.00040889110411296005,
+      "max_usable_sample_error_rad": 0.0005759567422845948,
+      "raw_corner_max": 800,
+      "sentinel_frames": 61
+    },
+    {
+      "name": "tilt",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "0.1",
+        "0",
+        "0",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-tilt",
+        "tilt"
+      ],
+      "publication_count": 30,
+      "usable_publications": 30,
+      "motion_quality_min_max": [
+        255,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.08758356398902044,
+        0.00035144318644584
+      ],
+      "expected_integrated_center_flow_rad": [
+        0.08726620740558,
+        -1.0910067404019e-14
+      ],
+      "integrated_error_norm_rad": 0.0004735266775587862,
+      "max_usable_sample_error_rad": 0.00019651896207603534,
+      "raw_corner_max": 508,
+      "sentinel_frames": 41
+    },
+    {
+      "name": "blank",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "0",
+        "0.2",
+        "0.15",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-blank",
+        "blank"
+      ],
+      "publication_count": 50,
+      "usable_publications": 0,
+      "motion_quality_min_max": [
+        0,
+        0
+      ],
+      "measured_integrated_flow_rad": [
+        0,
+        0
+      ],
+      "expected_integrated_center_flow_rad": [
+        0,
+        0
+      ],
+      "integrated_error_norm_rad": 0.0,
+      "max_usable_sample_error_rad": null,
+      "raw_corner_max": 0,
+      "sentinel_frames": 61
+    },
+    {
+      "name": "insufficient",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "0",
+        "0.2",
+        "0.15",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-insufficient",
+        "insufficient"
+      ],
+      "publication_count": 50,
+      "usable_publications": 0,
+      "motion_quality_min_max": [
+        0,
+        0
+      ],
+      "measured_integrated_flow_rad": [
+        0,
+        0
+      ],
+      "expected_integrated_center_flow_rad": [
+        0,
+        0
+      ],
+      "integrated_error_norm_rad": 0.0,
+      "max_usable_sample_error_rad": null,
+      "raw_corner_max": 561,
+      "sentinel_frames": 61
+    },
+    {
+      "name": "degenerate",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "0",
+        "0.2",
+        "0.15",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-degenerate",
+        "degenerate"
+      ],
+      "publication_count": 50,
+      "usable_publications": 0,
+      "motion_quality_min_max": [
+        0,
+        0
+      ],
+      "measured_integrated_flow_rad": [
+        0,
+        0
+      ],
+      "expected_integrated_center_flow_rad": [
+        0,
+        0
+      ],
+      "integrated_error_norm_rad": 0.0,
+      "max_usable_sample_error_rad": null,
+      "raw_corner_max": 82,
+      "sentinel_frames": 61
+    },
+    {
+      "name": "gap",
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-after-bin",
+        "0",
+        "0.2",
+        "0.15",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-corrected-gap",
+        "gap"
+      ],
+      "publication_count": 17,
+      "usable_publications": 16,
+      "motion_quality_min_max": [
+        0,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.13389966590329067,
+        0.10005359887147033
+      ],
+      "expected_integrated_center_flow_rad": [
+        0.13358094574765,
+        0.10018691722929
+      ],
+      "integrated_error_norm_rad": 0.0003454798433242396,
+      "max_usable_sample_error_rad": 0.0007051028883447861,
+      "raw_corner_max": 561,
+      "sentinel_frames": 101,
+      "window_samples": [
+        {
+          "frame": 5,
+          "quality": 0,
+          "flow_rad": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 11,
+          "quality": 255,
+          "flow_rad": [
+            -6.54604108176e-16,
+            -6.54604108176e-16
+          ]
+        },
+        {
+          "frame": 17,
+          "quality": 255,
+          "flow_rad": [
+            -6.54604108176e-16,
+            -6.54604108176e-16
+          ]
+        },
+        {
+          "frame": 23,
+          "quality": 0,
+          "flow_rad": [
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 29,
+          "quality": 255,
+          "flow_rad": [
+            0.00920149311423,
+            0.00692551536486
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "ready": false,
+  "scope": "Operational observation health only, not map accuracy or mission safety verdict",
+  "clock_ns": 10596000000,
+  "clock_reset": false,
+  "localization_ready": false,
+  "localization_message": "INITIALIZING: optical flow fusion inactive",
+  "map_seen": false,
+  "map_age_sim_s": null,
+  "scan_fresh": true,
+  "tf_valid": false,
+  "frames": {
+    "odom->base_link": {
+      "error": "\"odom\" passed to lookupTransform argument target_frame does not exist. "
+    },
+    "map->odom": {
+      "error": "\"map\" passed to lookupTransform argument target_frame does not exist. "
+    },
+    "base_link->lidar_link": {
+      "stamp_ns": 0,
+      "translation": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "base_link->camera_optical_frame": {
+      "stamp_ns": 0,
+      "translation": [
+        0.085,
+        0.0,
+        0.015
+      ],
+      "quaternion_xyzw": [
+        -0.5,
+        0.5,
+        -0.5000000000000001,
+        0.5000000000000001
+      ]
+    },
+    "base_link->optical_flow_optical_frame": {
+      "stamp_ns": 0,
+      "translation": [
+        0.025,
+        0.0,
+        -0.23
+      ],
+      "quaternion_xyzw": [
+        -0.7071067811865475,
+        0.7071067811865475,
+        -5.551115123125783e-17,
+        5.551115123125783e-17
+      ]
+    }
+  },
+  "loop_closure_events": 0,
+  "counts": {
+    "map": 0,
+    "scan": 106,
+    "odom": 0,
+    "health": 144,
+    "ready_checks": 0,
+    "checks": 15
+  },
+  "ages": {
+    "scan_age_sim_s": 0.096,
+    "scan_age_wall_s": 0.08846113100003095,
+    "odom_age_sim_s": null,
+    "odom_age_wall_s": null,
+    "map_age_sim_s": null,
+    "map_age_wall_s": null
+  },
+  "reasons": [
+    "odom missing/stale/unaligned",
+    "map missing/stale/unaligned",
+    "map invalid or absent",
+    "localization unhealthy: INITIALIZING: optical flow fusion inactive",
+    "TF tree incomplete/stale"
+  ],
+  "map_observed_hz_wall": null,
+  "ready_observed": false,
+  "pass": false
+}

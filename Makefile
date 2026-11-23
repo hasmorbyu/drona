@@ -1,4 +1,4 @@
-.PHONY: help test models check
+.PHONY: help test models phase2-models check
 
 help:
 	@echo 'make test   — static and failure-detector checks (requires sourced ROS/Gazebo)'
@@ -11,6 +11,10 @@ test:
 models:
 	python3 simulation/generate.py
 
+phase2-models:
+	python3 infra/build_gps_denied_model.py
+	python3 simulation/phase2_scenarios.py
+
 check: test
-	python3 -m compileall -q infra interfaces simulation tests
-	bash -n infra/provision_native.sh infra/provision_dds.sh
+	python3 -m compileall -q infra interfaces simulation localization mapping tests run_phase2.py
+	bash -n infra/provision_native.sh infra/provision_dds.sh infra/provision_phase2_flow.sh

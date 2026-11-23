@@ -1,0 +1,18 @@
+{
+  "purpose": "GUI only, no physical motion or sensor change",
+  "command": [
+    "gz",
+    "service",
+    "-s",
+    "/gui/move_to/pose",
+    "--reqtype",
+    "gz.msgs.GUICamera",
+    "--reptype",
+    "gz.msgs.Boolean",
+    "--timeout",
+    "3000",
+    "--req",
+    "pose {position {x:1.8 y:1.2 z:10} orientation {x:0 y:0.7071067811865476 z:0 w:0.7071067811865476}} duration:1"
+  ],
+  "result": "data: true\n\n"
+}

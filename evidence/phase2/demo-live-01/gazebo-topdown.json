@@ -1,0 +1,9 @@
+{
+  "window": "0xa0001b",
+  "size": [
+    1920,
+    1043
+  ],
+  "scope": "Actual Gazebo GUI window pixels; visual evidence only, not flight/map accuracy acceptance",
+  "capture": "XGetImage on the matching Gazebo window; GNOME Wayland screenshot fallback"
+}

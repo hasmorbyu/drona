@@ -1,0 +1,8 @@
+test_blank_frames_remain_zero_quality (test_phase2_optical_flow.OpticalFlowRegression.test_blank_frames_remain_zero_quality) ... ok
+test_stationary_textured_frames_have_tracked_zero_motion (test_phase2_optical_flow.OpticalFlowRegression.test_stationary_textured_frames_have_tracked_zero_motion) ... ok
+test_translated_texture_retains_measured_motion (test_phase2_optical_flow.OpticalFlowRegression.test_translated_texture_retains_measured_motion) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.520s
+
+OK

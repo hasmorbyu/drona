@@ -1,0 +1,66 @@
+[
+  {
+    "name": "runtime",
+    "pid": 70264,
+    "command": [
+      "/usr/bin/python3",
+      "infra/run_sim.py",
+      "--world",
+      "test_chamber",
+      "--headless",
+      "--duration",
+      "210",
+      "--evidence",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/phase1-regression-01/runtime"
+    ]
+  },
+  {
+    "name": "physics-evaluator",
+    "pid": 70294,
+    "command": [
+      "/usr/bin/python3",
+      "tests/evaluate_physics.py",
+      "--partition",
+      "drona_phase1_70264",
+      "--world",
+      "test_chamber",
+      "--model",
+      "drona_quad_0",
+      "--duration",
+      "190",
+      "--output",
+      "/home/hasmorbyu/Projects/drona/evidence/evaluator/phase2/phase1-regression-01"
+    ]
+  },
+  {
+    "name": "sensor-probe",
+    "pid": 70295,
+    "command": [
+      "/usr/bin/python3",
+      "tests/run_sensor_probe.py",
+      "--partition",
+      "drona_phase1_70264",
+      "--world",
+      "test_chamber",
+      "--ros-domain",
+      "71",
+      "--duration",
+      "12",
+      "--output",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/phase1-regression-01/sensors"
+    ]
+  },
+  {
+    "name": "development-pilot",
+    "pid": 70296,
+    "command": [
+      "/home/hasmorbyu/Projects/drona/.cache/px4-venv/bin/python",
+      "infra/flight_probe.py",
+      "--execute-sitl-flight",
+      "--launch",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/phase1-regression-01/runtime/launch.json",
+      "--output",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/phase1-regression-01/flight"
+    ]
+  }
+]

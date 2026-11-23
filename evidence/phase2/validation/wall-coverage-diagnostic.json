@@ -1,0 +1,335 @@
+{
+  "scope": "ANALYTIC EVALUATOR FIXTURE ONLY; no runtime proof, no criteria/code changes",
+  "definition": "2m square empty convex room; 0.1m thick walls; ideal origin scans; all first-return boundary bins known occupied; physical wall material behind first return unknown; resolution0.05m",
+  "ray_directions": 14400,
+  "frozen_volume_threshold": 0.3,
+  "formula": "current coverage=count(known raster-cell centers inside union of wall boxes)/count(all raster-cell centers inside wall boxes)",
+  "surface_comparison": "Known first-return occupied cells within half-cell-diagonal(0.035355m) of densely sampled observable inner wall surfaces; diagnostic only, not substituted release gate",
+  "explanation": "A 0.1m wall has two raster layers. A first-return bin center falls inside material for one wall normal but outside material for the opposite normal. Half of surfaces can therefore contribute one of two material layers, yielding about0.25 overall even when all observable surfaces are measured. Corner material contributes to the denominator but is not fully observable. This is volume knowledge, not directly observed surface coverage.",
+  "cases": [
+    {
+      "grid_origin": [
+        -1.25,
+        -1.25
+      ],
+      "phase_m": [
+        0.0,
+        0.0
+      ],
+      "actual_current_metric": {
+        "resolution_m": 0.05,
+        "known_cells": 1681,
+        "occupied_cells": 160,
+        "occupied_iou_on_known_cells": 0.50625,
+        "truth_wall_observed_fraction_in_map_extent": 0.24107142857142858,
+        "occupied_wall_distance_p95_m": 0.025000000000000022,
+        "occupied_wall_distance_rmse_m": 0.017566836653194008,
+        "false_free_wall_cells": 0,
+        "alignment": "Fixed first observed pose and first ready map->odom; no fitting to walls/final trajectory"
+      },
+      "all_observable_inner_surface_samples": 3200,
+      "inner_surface_samples_with_occupied_cell_within_half_cell_diagonal": 3200,
+      "surface_coverage_at_native_grid_quantization": 1.0,
+      "surface_distance_max_m": 0.0353482686987638,
+      "true_material_cells": 336,
+      "known_material_cells": 81,
+      "per_wall_volume": [
+        {
+          "low": [
+            1.0,
+            -1.1
+          ],
+          "high": [
+            1.1,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 41,
+          "fraction": 0.4659090909090909
+        },
+        {
+          "low": [
+            -1.1,
+            -1.1
+          ],
+          "high": [
+            -1.0,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 0,
+          "fraction": 0.0
+        },
+        {
+          "low": [
+            -1.1,
+            1.0
+          ],
+          "high": [
+            1.1,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 41,
+          "fraction": 0.4659090909090909
+        },
+        {
+          "low": [
+            -1.1,
+            -1.1
+          ],
+          "high": [
+            1.1,
+            -1.0
+          ],
+          "material_cells": 88,
+          "known_material_cells": 0,
+          "fraction": 0.0
+        }
+      ]
+    },
+    {
+      "grid_origin": [
+        -1.24,
+        -1.23
+      ],
+      "phase_m": [
+        0.01,
+        0.02
+      ],
+      "actual_current_metric": {
+        "resolution_m": 0.05,
+        "known_cells": 1681,
+        "occupied_cells": 160,
+        "occupied_iou_on_known_cells": 0.50625,
+        "truth_wall_observed_fraction_in_map_extent": 0.24107142857142858,
+        "occupied_wall_distance_p95_m": 0.014999999999999902,
+        "occupied_wall_distance_rmse_m": 0.00781624910043168,
+        "false_free_wall_cells": 0,
+        "alignment": "Fixed first observed pose and first ready map->odom; no fitting to walls/final trajectory"
+      },
+      "all_observable_inner_surface_samples": 3200,
+      "inner_surface_samples_with_occupied_cell_within_half_cell_diagonal": 3200,
+      "surface_coverage_at_native_grid_quantization": 1.0,
+      "surface_distance_max_m": 0.029124897618040494,
+      "true_material_cells": 336,
+      "known_material_cells": 81,
+      "per_wall_volume": [
+        {
+          "low": [
+            1.0,
+            -1.1
+          ],
+          "high": [
+            1.1,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 0,
+          "fraction": 0.0
+        },
+        {
+          "low": [
+            -1.1,
+            -1.1
+          ],
+          "high": [
+            -1.0,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 41,
+          "fraction": 0.4659090909090909
+        },
+        {
+          "low": [
+            -1.1,
+            1.0
+          ],
+          "high": [
+            1.1,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 0,
+          "fraction": 0.0
+        },
+        {
+          "low": [
+            -1.1,
+            -1.1
+          ],
+          "high": [
+            1.1,
+            -1.0
+          ],
+          "material_cells": 88,
+          "known_material_cells": 41,
+          "fraction": 0.4659090909090909
+        }
+      ]
+    },
+    {
+      "grid_origin": [
+        -1.226,
+        -1.246
+      ],
+      "phase_m": [
+        0.024,
+        0.004
+      ],
+      "actual_current_metric": {
+        "resolution_m": 0.05,
+        "known_cells": 1681,
+        "occupied_cells": 160,
+        "occupied_iou_on_known_cells": 0.50625,
+        "truth_wall_observed_fraction_in_map_extent": 0.24107142857142858,
+        "occupied_wall_distance_p95_m": 0.020999999999999908,
+        "occupied_wall_distance_rmse_m": 0.010379968689740783,
+        "false_free_wall_cells": 0,
+        "alignment": "Fixed first observed pose and first ready map->odom; no fitting to walls/final trajectory"
+      },
+      "all_observable_inner_surface_samples": 3200,
+      "inner_surface_samples_with_occupied_cell_within_half_cell_diagonal": 3200,
+      "surface_coverage_at_native_grid_quantization": 1.0,
+      "surface_distance_max_m": 0.032628375846171204,
+      "true_material_cells": 336,
+      "known_material_cells": 81,
+      "per_wall_volume": [
+        {
+          "low": [
+            1.0,
+            -1.1
+          ],
+          "high": [
+            1.1,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 0,
+          "fraction": 0.0
+        },
+        {
+          "low": [
+            -1.1,
+            -1.1
+          ],
+          "high": [
+            -1.0,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 41,
+          "fraction": 0.4659090909090909
+        },
+        {
+          "low": [
+            -1.1,
+            1.0
+          ],
+          "high": [
+            1.1,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 0,
+          "fraction": 0.0
+        },
+        {
+          "low": [
+            -1.1,
+            -1.1
+          ],
+          "high": [
+            1.1,
+            -1.0
+          ],
+          "material_cells": 88,
+          "known_material_cells": 41,
+          "fraction": 0.4659090909090909
+        }
+      ]
+    },
+    {
+      "grid_origin": [
+        -1.215,
+        -1.235
+      ],
+      "phase_m": [
+        0.035,
+        0.015
+      ],
+      "actual_current_metric": {
+        "resolution_m": 0.05,
+        "known_cells": 1681,
+        "occupied_cells": 160,
+        "occupied_iou_on_known_cells": 0.50625,
+        "truth_wall_observed_fraction_in_map_extent": 0.24107142857142858,
+        "occupied_wall_distance_p95_m": 0.010000000000000009,
+        "occupied_wall_distance_rmse_m": 0.007026734661277565,
+        "false_free_wall_cells": 0,
+        "alignment": "Fixed first observed pose and first ready map->odom; no fitting to walls/final trajectory"
+      },
+      "all_observable_inner_surface_samples": 3200,
+      "inner_surface_samples_with_occupied_cell_within_half_cell_diagonal": 3200,
+      "surface_coverage_at_native_grid_quantization": 1.0,
+      "surface_distance_max_m": 0.026899250088750836,
+      "true_material_cells": 336,
+      "known_material_cells": 81,
+      "per_wall_volume": [
+        {
+          "low": [
+            1.0,
+            -1.1
+          ],
+          "high": [
+            1.1,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 41,
+          "fraction": 0.4659090909090909
+        },
+        {
+          "low": [
+            -1.1,
+            -1.1
+          ],
+          "high": [
+            -1.0,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 0,
+          "fraction": 0.0
+        },
+        {
+          "low": [
+            -1.1,
+            1.0
+          ],
+          "high": [
+            1.1,
+            1.1
+          ],
+          "material_cells": 88,
+          "known_material_cells": 0,
+          "fraction": 0.0
+        },
+        {
+          "low": [
+            -1.1,
+            -1.1
+          ],
+          "high": [
+            1.1,
+            -1.0
+          ],
+          "material_cells": 88,
+          "known_material_cells": 41,
+          "fraction": 0.4659090909090909
+        }
+      ]
+    }
+  ]
+}

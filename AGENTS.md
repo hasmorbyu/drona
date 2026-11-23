@@ -1,6 +1,6 @@
 # DRONA — Coding Agent Operating Rules
 
-Read `HANDOFF.md` and EVERY authoritative document under `docs/` before modifying code. Read the three immutable source documents in `reference/`. The specification covers all six phases for architectural context; ONLY PHASE 1 is authorised. Never implement later-phase functionality prematurely. Shared foundations necessary for Phase 1 are permitted, not completed future subsystems.
+Read `HANDOFF.md` and EVERY authoritative document under `docs/` before modifying code. Read the three immutable source documents in `reference/`. The specification covers all six phases for architectural context; Phase 1 is verified; PHASE 2 was authorised by the owner on 22 November 2026. Phases 3–6 remain unauthorised. Never implement later-phase functionality prematurely. Shared foundations necessary for Phase 1 are permitted, not completed future subsystems.
 
 ## Required workflow
 1. Inspect the repository and installed host environment; record actual versions, existing work, Git state, and conflicts. Never assume documentation verification equals a passed local test.
@@ -30,3 +30,13 @@ Later phases: Phase 2 estimator/mapping + sensor-validation specialists; Phase 3
 - No flashing flight-controller firmware or connecting physical motors without explicit approval, approved safety procedure, and hardware-specific verification. No destructive host-level installs or distro downgrade.
 - Use precise telemetry, health checks, assertions, error recovery and realistic uncertainty. Missing sensor data must fail safe; don't silently substitute simulator truth.
 - Maintain all authoritative docs continuously; don't rely on chat memory. Follow `docs/DECISIONS.md` rather than silently altering confirmed requirements.
+
+## Current owner override — 22 November 2026
+Proceed with Phase2 only. Never create Git commits, push, or write to GitHub without explicit owner permission. This supersedes automatic checkpoint language above; finish with uncommitted changes, evidence, updated docs and a Phase3 approval boundary.
+
+
+## Phase 2 checkpoint permission — 23 November 2026
+Owner explicitly requested “commit phase 2 first, then start phase 3”. A local
+Phase2-only checkpoint is authorised; Phase3 implementation stays outside this
+commit. No GitHub push/publication is authorised. Further commits/publication
+require separate explicit permission. Phase3 work resumes after this checkpoint.

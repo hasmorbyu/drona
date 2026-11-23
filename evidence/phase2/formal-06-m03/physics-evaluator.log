@@ -1,0 +1,43 @@
+{
+  "git_commit": "f6191f6768d2f74d909f7acfbcf097c18a659ab9",
+  "world_source": "/home/hasmorbyu/Projects/drona/simulation/phase2/worlds/m03_t_junction.sdf",
+  "world_sha256": "1414f3f65cf01b7d5d87f026a23c9f8f17e8e4a170588cf210f45aea867c7355",
+  "role": "EVALUATOR_ONLY; never navigation/control input",
+  "command": [
+    "gz",
+    "topic",
+    "-e",
+    "-t",
+    "/world/m03_t_junction/pose/info",
+    "--json-output",
+    "-d",
+    "300.0"
+  ],
+  "partition": "drona_phase2_42014",
+  "world": "m03_t_junction",
+  "model": "drona_quad_0",
+  "utc_finished": "2026-11-22T15:39:44.841177+00:00",
+  "wall_duration_s": 190.7742070649997,
+  "subprocess_exit_code": -15,
+  "json_bytes_read": 270253778,
+  "samples": 1636,
+  "errors": [],
+  "status": "INTERRUPTED",
+  "motion_metrics": {
+    "available": true,
+    "sim_duration_s": 177.682,
+    "baseline_model_z_m": 0.31999019335,
+    "max_rise_m": 1.1419086421031168,
+    "min_z_m": 0.31999019335,
+    "max_z_m": 1.4618988354531168,
+    "max_xy_displacement_from_first_m": 3.49298691594054,
+    "yaw_excursion_rad": 0.07456395235828119,
+    "final_height_above_first_m": 9.701345537127537e-06,
+    "hover_candidate": {
+      "start_sim_s": 33.453,
+      "end_sim_s": 34.956
+    },
+    "limitations": "Model origin z is not ground clearance. First/final samples require flight-log context. Hover candidate is geometric only; arming/PX4 state and sequence acceptance require separate telemetry."
+  },
+  "stderr": ""
+}

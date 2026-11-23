@@ -1,0 +1,11 @@
+{
+  "scope": "Preserved250Hz Phase2 sensor-model baseline before bounded1000Hz fidelity candidate; not a runtime verdict",
+  "files": {
+    "infra/build_gps_denied_model.py": "476fdeb56c7679b59456e0059b5dbe3224524dca2c1086a67a260cb4faa078bc",
+    "simulation/phase2/models/drona_quad/model.sdf": "f5ca9a4b8b60635c4d76ea7f4d61030b3853de9f05420bc7f69fadd57a0f3702",
+    "simulation/phase2/models/drona_quad/model.config": "71d3085da66e181e5e8fa66d10f50393bd7ef2362e7ee4490ca1e0b9432ca1b5",
+    "simulation/phase2/vehicle_manifest.json": "18c0b3412778c543c6582163f8ef0739ed47aea14def99729a2c051f663930de",
+    "tests/test_phase2_profile.py": "48d1303bb813f12d4cd2f17fe7874ca1567b2092671df74cf4de8dfa00b458c6"
+  },
+  "phase1_model_sha256": "a5eb06a8138d9ff5eb154f4b2a6813127b22d97f49e1b8a6967b279cd2b5e57d"
+}

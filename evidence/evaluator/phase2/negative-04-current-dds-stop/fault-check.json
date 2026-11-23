@@ -1,0 +1,73 @@
+{
+  "scope": "EVALUATOR_ONLY expected-negative Phase2 test; not a normal flight PASS",
+  "kind": "dds-stop",
+  "runtime_pass": false,
+  "expected_negative_pass": true,
+  "pass": true,
+  "checks": {
+    "runtime_retains_failure": true,
+    "gps_denied_profile": true,
+    "dds_stop_injected": true,
+    "shared_monotonic_timeline_valid": true,
+    "airborne_observed_before_injection": true,
+    "final_failed_flight_verified_landing": true,
+    "fresh_final_unarmed_heartbeat": true,
+    "fresh_final_landed_state": true,
+    "no_maneuver_after_injection": true
+  },
+  "observed": {
+    "pilot_records": 6966,
+    "heartbeat_records": 57,
+    "maneuvers_completed": 0,
+    "armed_heartbeat_records": 40,
+    "injection": {
+      "kind": "dds-stop",
+      "wall_elapsed_s": 49.66849199700118,
+      "wall_monotonic_s": 14005.632098219
+    },
+    "airborne_records": 500,
+    "airborne_records_before_injection": 453,
+    "maneuver_records_after_injection": 0,
+    "final_pilot_record": {
+      "wall_elapsed": 63.89081362199977,
+      "wall_monotonic_s": 14020.236356899,
+      "phase": "land",
+      "result": "ABORT_LANDED",
+      "reason": "SIGINT",
+      "landing_disarm_verified": true
+    },
+    "final_heartbeat": {
+      "wall_elapsed": 63.78041241600113,
+      "wall_monotonic_s": 14020.125955583,
+      "phase": "land",
+      "message": {
+        "mavpackettype": "HEARTBEAT",
+        "type": 2,
+        "autopilot": 12,
+        "base_mode": 17,
+        "custom_mode": 393216,
+        "system_status": 0,
+        "mavlink_version": 3
+      }
+    },
+    "final_extended_state": {
+      "wall_elapsed": 63.83231122400139,
+      "wall_monotonic_s": 14020.177854401,
+      "phase": "land",
+      "message": {
+        "mavpackettype": "EXTENDED_SYS_STATE",
+        "vtol_state": 0,
+        "landed_state": 1
+      }
+    },
+    "final_heartbeat_age_wall_s": 0.11040131600020686,
+    "final_extended_state_age_wall_s": 0.05850249800096208
+  },
+  "failed_checks": [],
+  "run": "/home/hasmorbyu/Projects/drona/evidence/phase2/negative-04-current-dds-stop",
+  "input_sha256": {
+    "runtime": "cdfe4d9a71e873920003b9ad2bceb87ede75aca498a54785f808105840afde64",
+    "launch": "9bfc868f87818fdfbcd447c372f32a5f87ef42b243986ac305718157d2ead3de",
+    "pilot": "b17a13a1f133fdb053aa40801129285238d55d3b70af6464ab3f1686e36e5e3c"
+  }
+}

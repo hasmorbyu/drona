@@ -1,0 +1,32 @@
+{
+  "commands": [
+    [
+      "gz",
+      "sim",
+      "-r",
+      "-s",
+      "--seed",
+      "71",
+      "-v",
+      "4",
+      "/home/hasmorbyu/Projects/drona/simulation/worlds/test_chamber.sdf",
+      "--headless-rendering"
+    ],
+    [
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+      "-d",
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/etc"
+    ]
+  ],
+  "pids": [
+    70266,
+    70267
+  ],
+  "partition": "drona_phase1_70264",
+  "ros_domain": 71,
+  "seed": 71,
+  "world_sha256": "a2014421a3b59cee9570ee13ef3f51a54389c0190339de8600c90a1368756f93",
+  "model_sha256": "a5eb06a8138d9ff5eb154f4b2a6813127b22d97f49e1b8a6967b279cd2b5e57d",
+  "development_baseline": "GNSS-assisted simulator physics test only; not competition or GPS-denied flight",
+  "warning": "Processes started only; no integration gate passed"
+}

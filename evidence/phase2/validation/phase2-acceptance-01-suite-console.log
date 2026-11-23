@@ -1,0 +1,15 @@
+Starting phase2-acceptance-01-m01 (fresh Phase2 component run)
+phase2-acceptance-01-m01: PASS
+Starting phase2-acceptance-01-m02 (fresh Phase2 component run)
+phase2-acceptance-01-m02: PASS
+Starting phase2-acceptance-01-m03 (fresh Phase2 component run)
+phase2-acceptance-01-m03: PASS
+Starting phase2-acceptance-01-m06 (fresh Phase2 component run)
+phase2-acceptance-01-m06: PASS
+Starting phase2-acceptance-01-m08 (fresh Phase2 component run)
+phase2-acceptance-01-m08: PASS
+{
+  "status": "PASS",
+  "pass": true,
+  "aggregate": "/home/hasmorbyu/Projects/drona/evidence/evaluator/phase2/phase2-acceptance-01-suite.json"
+}

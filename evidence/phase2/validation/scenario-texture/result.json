@@ -1,0 +1,17 @@
+{
+  "scope": "Standalone production M01 sensor rendering only; no flight",
+  "command": [
+    "gz",
+    "sim",
+    "-r",
+    "-s",
+    "--seed",
+    "71",
+    "--headless-rendering",
+    "-v",
+    "3",
+    "/home/hasmorbyu/Projects/drona/simulation/phase2/worlds/m01_straight.sdf"
+  ],
+  "capture_exit": 0,
+  "server_exit": 0
+}

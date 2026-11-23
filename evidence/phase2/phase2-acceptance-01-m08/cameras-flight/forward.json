@@ -1,0 +1,37 @@
+{
+  "header": {
+    "stamp": {
+      "sec": "90",
+      "nsec": 156000000
+    },
+    "data": [
+      {
+        "key": "frame_id",
+        "value": [
+          "camera_link"
+        ]
+      },
+      {
+        "key": "seq",
+        "value": [
+          "1366"
+        ]
+      }
+    ]
+  },
+  "width": 1280,
+  "height": 720,
+  "step": 3840,
+  "pixelFormatType": "RGB_INT8",
+  "capture_command": [
+    "gz",
+    "topic",
+    "-e",
+    "-t",
+    "/drona/sensors/camera",
+    "-n",
+    "1",
+    "--json-output"
+  ],
+  "launch_sha256": "d7a1cf2ebafe5394ddae99bcafccf955b79ad5f4fa41895a6c65fbbadb6e2c66"
+}

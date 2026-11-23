@@ -35,3 +35,22 @@ A) ideal geometry, clear light, valid sensors; B) repetitive corridors and cycle
 
 ## Ground-truth firebreak
 Store true geometry, drone poses, collision flags and survivor positions in evaluator-only namespace/files. An autonomy component must fail integration review if it imports a simulator-truth message, reads full maze definition, reuses seed-generated routes or obtains survivor world coordinates. Mission autonomy can know public arena dimensional constraints, starting reference location and sensor-calibrated onboard measurements, never hidden layout.
+
+## Phase 2 component assets — under verification
+`simulation/phase2_scenarios.py` generates M01 straight, M02 L bend, M03 T
+junction, M06 ring and M08 repeating branches under `simulation/phase2/worlds/`.
+Clear corridors are1.2m, walls0.1m thick and structural clearance2.4384m. The
+separate vehicle profile has provisional0.32m ground-contact height, no NavSat
+sensor, and actual image-flow/down-range sensing. Model mass/mounts are simulation
+assumptions, not confirmed aircraft measurements.
+
+Deterministic visible multiscale floor albedo provides a favourable textured
+condition; `--low-texture` explicitly tests its removal. Source geometry and
+`simulation/phase2/scenarios.json` belong to simulator/evaluator only. No
+localisation, mapping or pilot component reads those maze definitions.
+
+Manually authored development plans under `tests/development/` now explicitly use
+launch-aligned forward/left axes, frozen from initial sensor heading. Legacy raw
+odom-ENU plans are preserved separately. They are test exposure instructions,
+not autonomous exploration or competition waypoints. Other fixed layouts,
+randomised/holdout suites, survivors and mission benchmarks remain later phases.

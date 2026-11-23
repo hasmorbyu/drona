@@ -1,0 +1,132 @@
+{
+  "interfaces": [
+    {
+      "ifindex": 1,
+      "ifname": "lo",
+      "flags": [
+        "LOOPBACK",
+        "UP",
+        "LOWER_UP"
+      ],
+      "mtu": 65536,
+      "qdisc": "noqueue",
+      "operstate": "UNKNOWN",
+      "group": "default",
+      "txqlen": 1000,
+      "link_type": "loopback",
+      "address": "00:00:00:00:00:00",
+      "broadcast": "00:00:00:00:00:00",
+      "addr_info": [
+        {
+          "family": "inet",
+          "local": "127.0.0.1",
+          "prefixlen": 8,
+          "scope": "host",
+          "label": "lo",
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        },
+        {
+          "family": "inet6",
+          "local": "::1",
+          "prefixlen": 128,
+          "scope": "host",
+          "noprefixroute": true,
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    },
+    {
+      "ifindex": 2,
+      "ifname": "eno1",
+      "flags": [
+        "NO-CARRIER",
+        "BROADCAST",
+        "MULTICAST",
+        "UP"
+      ],
+      "mtu": 1500,
+      "qdisc": "fq_codel",
+      "operstate": "DOWN",
+      "group": "default",
+      "txqlen": 1000,
+      "link_type": "ether",
+      "address": "24:fb:e3:bd:5f:89",
+      "broadcast": "ff:ff:ff:ff:ff:ff",
+      "altnames": [
+        "enp2s0",
+        "enx24fbe3bd5f89"
+      ],
+      "addr_info": []
+    },
+    {
+      "ifindex": 3,
+      "ifname": "wlo1",
+      "flags": [
+        "BROADCAST",
+        "MULTICAST",
+        "UP",
+        "LOWER_UP"
+      ],
+      "mtu": 1500,
+      "qdisc": "noqueue",
+      "operstate": "UP",
+      "group": "default",
+      "txqlen": 1000,
+      "link_type": "ether",
+      "address": "34:6f:24:0d:cd:0f",
+      "broadcast": "ff:ff:ff:ff:ff:ff",
+      "altnames": [
+        "wlp4s0",
+        "wlx346f240dcd0f"
+      ],
+      "addr_info": [
+        {
+          "family": "inet",
+          "local": "172.19.37.176",
+          "prefixlen": 24,
+          "broadcast": "172.19.37.255",
+          "scope": "global",
+          "dynamic": true,
+          "noprefixroute": true,
+          "label": "wlo1",
+          "valid_life_time": 2825,
+          "preferred_life_time": 2825
+        },
+        {
+          "family": "inet6",
+          "local": "2409:40c4:4:532c:dec1:7f66:44fa:ceb8",
+          "prefixlen": 64,
+          "scope": "global",
+          "temporary": true,
+          "dynamic": true,
+          "valid_life_time": 7011,
+          "preferred_life_time": 7011
+        },
+        {
+          "family": "inet6",
+          "local": "2409:40c4:4:532c:76f7:1982:fe22:f902",
+          "prefixlen": 64,
+          "scope": "global",
+          "dynamic": true,
+          "mngtmpaddr": true,
+          "noprefixroute": true,
+          "valid_life_time": 7011,
+          "preferred_life_time": 7011
+        },
+        {
+          "family": "inet6",
+          "local": "fe80::4cba:7e3a:7eb0:ff79",
+          "prefixlen": 64,
+          "scope": "link",
+          "noprefixroute": true,
+          "valid_life_time": 4294967295,
+          "preferred_life_time": 4294967295
+        }
+      ]
+    }
+  ],
+  "routes": "default via 172.19.37.243 dev wlo1 proto dhcp src 172.19.37.176 metric 600 \n172.19.37.0/24 dev wlo1 proto kernel scope link src 172.19.37.176 metric 600 \n",
+  "namespace": "net:[4026531833]"
+}

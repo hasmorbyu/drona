@@ -1,0 +1,137 @@
+{
+  "profile": "gps_denied",
+  "commands": [
+    [
+      "gz",
+      "sim",
+      "-r",
+      "-s",
+      "--seed",
+      "71",
+      "-v",
+      "3",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/formal-02-m02/runtime/m02_l_bend.sdf",
+      "--headless-rendering"
+    ],
+    [
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+      "-d",
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/etc"
+    ]
+  ],
+  "pids": [
+    32102,
+    32103
+  ],
+  "partition": "drona_phase2_32101",
+  "ros_domain": 72,
+  "sensor_condition": "textured_floor",
+  "world": "m02_l_bend",
+  "seed": 71,
+  "world_file": "/home/hasmorbyu/Projects/drona/evidence/phase2/formal-02-m02/runtime/m02_l_bend.sdf",
+  "world_sha256": "bc76c61771d63099563a85dfbf30e5cd939816469cd1393ce40fdfb1153168ae",
+  "model_sha256": "f5ca9a4b8b60635c4d76ea7f4d61030b3853de9f05420bc7f69fadd57a0f3702",
+  "effective_px4_parameters": {
+    "SYS_HAS_GPS": 0,
+    "SIM_GPS_USED": 0,
+    "EKF2_GPS_CTRL": 0,
+    "EKF2_EV_CTRL": 0,
+    "EKF2_AGP_CTRL": 0,
+    "EKF2_OF_CTRL": 1,
+    "EKF2_OF_QMIN": 100,
+    "EKF2_OF_QMIN_GND": 100,
+    "EKF2_RNG_CTRL": 2,
+    "EKF2_HGT_REF": 2,
+    "EKF2_MIN_RNG": 0.275,
+    "EKF2_OF_POS_X": 0.025,
+    "EKF2_OF_POS_Z": 0.23,
+    "EKF2_RNG_POS_Z": 0.045,
+    "SENS_FLOW_MINHGT": 0.02,
+    "UXRCE_DDS_SYNCT": 0,
+    "MPC_THR_HOVER": 0.5,
+    "COM_RC_IN_MODE": 4,
+    "COM_RCL_EXCEPT": 4,
+    "CA_ROTOR0_PX": 0.095,
+    "CA_ROTOR0_PY": 0.095,
+    "CA_ROTOR1_PX": -0.095,
+    "CA_ROTOR1_PY": -0.095,
+    "CA_ROTOR2_PX": 0.095,
+    "CA_ROTOR2_PY": -0.095,
+    "CA_ROTOR3_PX": -0.095,
+    "CA_ROTOR3_PY": 0.095
+  },
+  "development_baseline": "GPS-denied sensor-only Phase2; no GNSS or external-pose aiding; no mission autonomy",
+  "warning": "Started processes only; no readiness or flight claim",
+  "development_maneuvers": {
+    "purpose": "development_mapping_test",
+    "qualification": "Manually authored operator test maneuvers, not autonomous planning or exploration; no simulator data consumed",
+    "max_displacement_m": 8,
+    "maneuvers": [
+      {
+        "enu_offset_m": [
+          1.2,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          1.2
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          2.4
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          1.2
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          1.2,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          0,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      }
+    ]
+  },
+  "development_maneuvers_sha256": "d1665744173c70fe5396368b904a4804a5d0d7e328923c7f3bf718765c42b1ee"
+}

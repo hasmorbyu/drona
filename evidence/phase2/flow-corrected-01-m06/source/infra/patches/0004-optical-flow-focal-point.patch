@@ -1,0 +1,211 @@
+--- a/src/flow_opencv.cpp
++++ b/src/flow_opencv.cpp
+@@ -39,6 +39,124 @@
+ */
+ 
+ #include "flow_opencv.hpp"
++#include <algorithm>
++
++namespace
++{
++// A planar scene under rotation/translation is projective. Averaging the
++// feature displacements instead measures motion at the feature centroid,
++// which moves with texture/tracking and is not the optical principal point.
++bool focalPointFlow(const std::vector<cv::Point2f> &previous,
++		    const std::vector<cv::Point2f> &current,
++		    int width, int height, const cv::Point2d &principal,
++		    cv::Point2d &displacement, cv::Mat &inliers)
++{
++	if (previous.size() < 8 || previous.size() != current.size()
++	    || width <= 0 || height <= 0 || !std::isfinite(principal.x) || !std::isfinite(principal.y)
++	    || principal.x < 0 || principal.x >= width || principal.y < 0 || principal.y >= height) {
++		return false;
++	}
++
++	try {
++		// Sub-pixel reprojection tolerance, not a motion/quality override.
++		cv::Mat homography = cv::findHomography(previous, current, cv::RANSAC, .75, inliers, 1000, .995);
++
++		if (homography.empty() || !cv::checkRange(homography)
++		    || inliers.total() != previous.size()) {
++			return false;
++		}
++
++		const int count = cv::countNonZero(inliers);
++
++		if (count < 8 || count < .6 * previous.size()) {
++			return false;
++		}
++
++		std::vector<cv::Point2f> before, after;
++
++		for (size_t i = 0; i < previous.size(); ++i) {
++			if (inliers.at<unsigned char>(i)) {
++				before.push_back(previous[i]);
++				after.push_back(current[i]);
++			}
++		}
++
++		// Reject a small/line-like feature cluster even if a solver returns H.
++		// Geometry is normalized to image size, independently of image texture.
++		for (const auto *points : {&before, &after}) {
++			cv::Mat normalized(count, 2, CV_64F);
++			double min_x = width, max_x = 0, min_y = height, max_y = 0;
++
++			for (int i = 0; i < count; ++i) {
++				const auto &point = (*points)[i];
++				normalized.at<double>(i, 0) = (point.x-principal.x) / width;
++				normalized.at<double>(i, 1) = (point.y-principal.y) / height;
++				min_x = std::min(min_x, double(point.x)); max_x = std::max(max_x, double(point.x));
++				min_y = std::min(min_y, double(point.y)); max_y = std::max(max_y, double(point.y));
++			}
++
++			const cv::PCA pca(normalized, cv::Mat(), cv::PCA::DATA_AS_ROW);
++
++			if (max_x-min_x < .2*width || max_y-min_y < .2*height
++			    || pca.eigenvalues.rows < 2 || !cv::checkRange(pca.eigenvalues)
++			    || pca.eigenvalues.at<double>(1) < .001
++			    || pca.eigenvalues.at<double>(0) / pca.eigenvalues.at<double>(1) > 100.) {
++				return false;
++			}
++		}
++
++		// Condition H in image-normalized coordinates, so pixel-origin terms
++		// do not create an artificial condition number for a valid rotation.
++		const cv::Mat normalization = (cv::Mat_<double>(3, 3) <<
++			width, 0, principal.x, 0, height, principal.y, 0, 0, 1);
++		cv::Mat singular_values;
++		cv::SVD::compute(normalization.inv()*homography*normalization, singular_values);
++
++		if (!cv::checkRange(singular_values) || singular_values.at<double>(2) <= 1e-9
++		    || singular_values.at<double>(0) / singular_values.at<double>(2) > 1000.) {
++			return false;
++		}
++
++		std::vector<cv::Point2f> projected;
++		cv::perspectiveTransform(before, projected, homography);
++		std::vector<double> residuals;
++		double squared_error = 0;
++
++		for (int i = 0; i < count; ++i) {
++			const double residual = cv::norm(projected[i]-after[i]);
++
++			if (!std::isfinite(residual) || residual > .75) {
++				return false;
++			}
++
++			residuals.push_back(residual);
++			squared_error += residual*residual;
++		}
++
++		std::sort(residuals.begin(), residuals.end());
++
++		if (std::sqrt(squared_error/count) > .4 || residuals[count/2] > .3) {
++			return false;
++		}
++
++		const double denominator = homography.at<double>(2, 0)*principal.x
++					   + homography.at<double>(2, 1)*principal.y + homography.at<double>(2, 2);
++
++		if (!std::isfinite(denominator) || std::abs(denominator) < 1e-6) {
++			return false;
++		}
++
++		displacement.x = (homography.at<double>(0, 0)*principal.x + homography.at<double>(0, 1)*principal.y
++				  + homography.at<double>(0, 2)) / denominator - principal.x;
++		displacement.y = (homography.at<double>(1, 0)*principal.x + homography.at<double>(1, 1)*principal.y
++				  + homography.at<double>(1, 2)) / denominator - principal.y;
++		return std::isfinite(displacement.x) && std::isfinite(displacement.y);
++
++	} catch (const cv::Exception &) {
++		return false;
++	}
++}
++}
+ 
+ /****************************************************************************
+  * OpenCV optical flow calculation
+@@ -115,6 +233,18 @@
+ 						camera_matrix(0, 2);
+ 			features_current[i].y = features_current[i].y * camera_matrix(1, 1) +
+ 						camera_matrix(1, 2);
++		}
++	}
++
++	std::vector<cv::Point2f> model_previous, model_current;
++	std::vector<size_t> model_indices;
++
++	for (size_t i = 0; i < updateVector.size() && i < features_previous.size(); ++i) {
++		if (updateVector[i] == 1 && std::isfinite(features_previous[i].x) && std::isfinite(features_previous[i].y)
++		    && std::isfinite(features_current[i].x) && std::isfinite(features_current[i].y)) {
++			model_previous.push_back(features_previous[i]);
++			model_current.push_back(features_current[i]);
++			model_indices.push_back(i);
+ 		}
+ 	}
+ 
+@@ -179,6 +309,25 @@
+ 		}
+ 	}
+ 
++	// The retained confidence computation above is not a translation model.
++	// Use geometric inliers from the raw KLT pairs, before that confidence clip.
++	cv::Point2d center_flow;
++	cv::Mat geometric_inliers;
++	const cv::Point2d principal(set_camera_matrix ? camera_matrix(0, 2) : image_width*.5,
++				  set_camera_matrix ? camera_matrix(1, 2) : image_height*.5);
++	const bool model_valid = focalPointFlow(model_previous, model_current, image_width, image_height,
++					       principal, center_flow, geometric_inliers);
++	meancount = 0;
++
++	for (size_t i = 0; i < model_indices.size(); ++i) {
++		const bool accepted = model_valid && geometric_inliers.at<unsigned char>(i);
++		updateVector[model_indices[i]] = accepted ? 1 : 0;
++		meancount += accepted;
++	}
++
++	pixel_flow_x_mean = model_valid ? center_flow.x : 0.f;
++	pixel_flow_y_mean = model_valid ? center_flow.y : 0.f;
++
+ 	//remember features
+ 	features_previous = features_current;
+ 
+@@ -200,8 +349,26 @@
+ 	flow_y = pixel_flow_y_mean;
+ 
+ 	int flow_quality = round(255.0 * meancount / updateVector.size());
++	flow_window_invalid = flow_window_invalid || !model_valid;
++
++	if (flow_window_invalid) {
++		initLimitRate();
++		flow_quality = 0;
++		flow_x = flow_y = 0.f;
++	}
+ 
+ 	flow_quality = limitRate(flow_quality, img_time_us, &dt_us, &flow_x, &flow_y);
++
++	if (flow_quality >= 0) {
++		// A negative sentinel still means "no publication". Only a completed
++		// (possibly invalid) window permits the next window to start cleanly.
++		if (flow_window_invalid) {
++			flow_quality = 0;
++			flow_x = flow_y = 0.f;
++		}
++
++		flow_window_invalid = false;
++	}
+ 
+ 	flow_x = atan2f(flow_x, focal_length_x); //convert pixel flow to angular flow
+ 	flow_y = atan2f(flow_y, focal_length_y); //convert pixel flow to angular flow
+--- a/include/flow_opencv.hpp
++++ b/include/flow_opencv.hpp
+@@ -64,6 +64,9 @@
+ 	std::vector<cv::Point2f> features_current, features_previous, features_tmp, useless;
+ 	bool set_camera_matrix;
+ 	bool set_camera_distortion;
++	// Any missing geometric measurement invalidates the whole integration
++	// window; never label a partially accumulated motion integral healthy.
++	bool flow_window_invalid{false};
+ 
+ public:
+ 

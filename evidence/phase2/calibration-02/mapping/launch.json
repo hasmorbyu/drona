@@ -1,0 +1,14 @@
+{
+  "command": [
+    "ros2",
+    "launch",
+    "slam_toolbox",
+    "online_async_launch.py",
+    "use_sim_time:=true",
+    "autostart:=true",
+    "slam_params_file:=/home/hasmorbyu/Projects/drona/mapping/slam.yaml"
+  ],
+  "pid": 11540,
+  "parameter_sha256": "300af2ed956d107153592567420d36f441d2dc0b9f347ac4452ed87e64f7271d",
+  "scope": "Sensor-derived SLAM only; lifecycle startup is not map acceptance"
+}

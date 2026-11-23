@@ -18,7 +18,7 @@ a genuine noisy simulated GNSS sensor with the stock PX4 estimator baseline.
 These are provisional simulation parameters, not measured physical-airframe tuning.
 Both stock and custom flight tests are explicitly GNSS-assisted development
 physics checks; they do not demonstrate competition or GPS-denied flight.
-GPS-denied EKF2 fusion and mapping remain Phase2, not authorised here.
+These Phase1 commands retain their GNSS-assisted development profile. The separately authorised Phase2 GPS-denied profile is described at the end of this document.
 The earlier custom01 non-GPS readiness attempt is retained as a failed probe; it
 is not the operational default. Optical-flow/down-range observation fidelity is
 tested separately using the sensor calibration fixture.
@@ -143,3 +143,17 @@ Final Phase1 control regression:39 static/unit checks passed; stock06 and custom
 custom06 have independent flight trajectories. Custom07 interruption returned
 `ABORT_LANDED`, verified disarm, and expected exit130. See evidence/environment/
 and evidence/evaluator/ for exact timestamps and raw failures as well as passes.
+# Phase 2 GPS-denied profile
+
+Use the root `run_phase2.py` orchestrator and `mapping/README.md` instructions for
+GPS-denied mapping. It owns separate no-NavSat assets, raw simulation timestamps,
+PX4 range/flow fusion, source-health checks, ROS TF and SLAM. The Phase1 commands
+below retain their GNSS-assisted development meaning.
+
+`bash infra/provision_phase2_flow.sh` verifies the pinned image-flow dependency,
+applies reviewed patches0003/0004 idempotently and rebuilds both its private
+library and the dependent Gazebo plugin. This corrects stationary-track rejection
+and feature-centroid rotation bias using image measurements. It invalidates
+degenerate data rather than replacing sensor values or bypassing EKF checks.
+The shared launch lock forbids rebuilding during a simulator run. No host package
+replacement is required; mismatched dependency revisions fail explicitly.

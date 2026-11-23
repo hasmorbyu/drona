@@ -1,0 +1,34 @@
+[INFO] [launch]: All log files can be found below /home/hasmorbyu/.ros/log/2026-11-22-21-52-43-003975-Vella-59240
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [59485]
+[async_slam_toolbox_node-1] [INFO] [1795364563.365729082] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1795364563.512102227] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1795364563.526250573] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1795364563.526343127] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1795364563.591200881] [slam_toolbox]: Activating
+[async_slam_toolbox_node-1] [INFO] [1795364567.461479518] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 2.400 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar : lidar_link]
+[async_slam_toolbox_node-1] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[async_slam_toolbox_node-1] W20261122 21:54:48.359262 59586 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261122 21:54:48.798993 59586 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261122 21:54:49.230432 59586 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261122 21:54:49.858816 59586 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261122 21:54:50.488590 59586 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261122 21:54:51.115453 59586 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261122 21:54:51.547667 59586 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261122 21:54:57.925714 59485 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261122 21:54:58.359372 59485 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261122 21:54:58.782426 59485 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] W20261122 21:54:59.427510 59485 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 12.  Bounding to maximum number available.
+[async_slam_toolbox_node-1] [INFO] [1795364723.240079775] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 151.400 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795364725.858787032] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 153.900 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795364728.463935220] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 156.400 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795364731.096708939] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 158.900 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795364733.804382544] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 161.500 for reason 'discarding message because the queue is full'
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [async_slam_toolbox_node-1]: sending signal 'SIGINT' to process[async_slam_toolbox_node-1]
+[async_slam_toolbox_node-1] [INFO] [1795364735.302088004] [rclcpp]: signal_handler(signum=2)
+[async_slam_toolbox_node-1] Unregistering sensor: Custom Described Lidar : lidar_link
+[async_slam_toolbox_node-1] [WARN] [1795364735.309535996] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(3) in destructor
+[ERROR] [async_slam_toolbox_node-1]: process has died [pid 59485, exit code -2, cmd '/opt/ros/lyrical/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /tmp/launch_params_6t1jjilt --params-file /tmp/launch_params_kjuk18d8'].

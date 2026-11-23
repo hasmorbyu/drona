@@ -1,0 +1,49 @@
+selected gyro: 1310988 (0)
+validator: best: 0, prev best: 0, failsafe: NO (0 events)
+sensor #0, prio: 1, state: OK
+	val:  -0.0007, lp:   0.0001 mean dev:   0.0000 RMS:   0.0004 conf:   1.0000
+	val:   0.0002, lp:   0.0005 mean dev:   0.0000 RMS:   0.0005 conf:   1.0000
+	val:   0.0001, lp:  -0.0001 mean dev:  -0.0000 RMS:   0.0002 conf:   1.0000
+
+selected accel: 1310988 (0)
+validator: best: 0, prev best: 0, failsafe: NO (0 events)
+sensor #0, prio: 1, state: OK
+	val:   0.0003, lp:   0.0000 mean dev:  -0.0000 RMS:   0.0017 conf:   1.0000
+	val:  -0.0001, lp:   0.0002 mean dev:   0.0000 RMS:   0.0017 conf:   1.0000
+	val:  -9.7919, lp:  -9.8042 mean dev:  -0.0573 RMS:   0.3657 conf:   1.0000
+
+[vehicle_magnetometer] selected MAG: 197388 (0)
+validator: best: 0, prev best: 0, failsafe: NO (0 events)
+sensor #0, prio: 50, state: OK
+	val:  -0.0097, lp:  -0.0097 mean dev:   0.0000 RMS:   0.0001 conf:   1.0000
+	val:  -0.2163, lp:  -0.2162 mean dev:   0.0000 RMS:   0.0001 conf:   1.0000
+	val:   0.4290, lp:   0.4293 mean dev:  -0.0000 RMS:   0.0001 conf:   1.0000
+MAG 197388 EN: 1, offset: [0.000 0.000 0.000], scale: [1.000 1.000 1.000], Internal
+
+[vehicle_air_data] selected BARO: 6619404 (0)
+validator: best: 0, prev best: 0, failsafe: NO (0 events)
+sensor #0, prio: 50, state: OK
+	val: 101309.4453, lp: 101308.1953 mean dev:  -0.7161 RMS:   3.2304 conf:   1.0000
+	val:  15.0000, lp:  15.0000 mean dev:   0.0000 RMS:   0.0000 conf:   1.0000
+	val:   1.2958, lp:   1.4089 mean dev:   0.0503 RMS:   0.2685 conf:   1.0000
+BARO 6619404 EN: 1, offset: 0.000, Internal
+
+Airspeed status:
+	no data
+
+
+[vehicle_acceleration] selected sensor: 1310988, rate: 1000.0 Hz, estimated bias: [-0.0001 0.0001 0.0000]
+ACC 1310988 EN: 1, offset: [0.000 0.000 0.000], scale: [1.000 1.000 1.000], Internal
+
+[vehicle_angular_velocity] selected sensor: 1310988, rate: 1000.0 Hz , estimated bias: [0.00000 -0.00000 -0.00000]
+GYRO 1310988 EN: 1, offset: [0.000 0.000 0.000], Internal
+vehicle_angular_velocity: gyro filter: 40729 events, 53000us elapsed, 1.30us avg, min 0us max 1000us 36.040us rms
+vehicle_angular_velocity: gyro filter reset: 0 events
+vehicle_angular_velocity: gyro selection changed: 0 events
+
+
+[vehicle_imu] 0 - Accel: 1310988, interval: 1000.0 us (SD 0.0 us), Gyro: 1310988, interval: 1000.0 us (SD 0.0 us)
+vehicle_imu: accel data gap: 0 events
+vehicle_imu: gyro data gap: 0 events
+ACC 1310988 EN: 1, offset: [0.000 0.000 0.000], scale: [1.000 1.000 1.000], Internal
+GYRO 1310988 EN: 1, offset: [0.000 0.000 0.000], Internal

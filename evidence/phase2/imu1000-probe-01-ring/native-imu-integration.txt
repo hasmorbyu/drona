@@ -1,0 +1,4 @@
+Symbols: x = used, + = saved, * = unsaved
+x   IMU_INTEG_RATE [499,865] : 250
+
+ 1006/1920 parameters used.

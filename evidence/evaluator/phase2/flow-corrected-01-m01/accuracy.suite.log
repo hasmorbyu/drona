@@ -1,0 +1,225 @@
+{
+  "scope": "Evaluator-only Phase2 simulation accuracy; no hardware certification",
+  "run": "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-01-m01",
+  "world": "m01_straight",
+  "world_sha256": "2c90a82eba2694b37e126a7661bc650146de2decce4257e88ea5d56f13d2fcb8",
+  "trajectory": {
+    "pairs": 1851,
+    "duration_sim_s": 109.5,
+    "relative_2s_position_p95_m": 0.04080159318379753,
+    "initial_alignment_yaw_rad": 0.04472060611294793,
+    "initial_alignment_translation_m": [
+      0.00036098440560748777,
+      0.00022310164731052814
+    ],
+    "horizontal_rmse_m": 0.08792012787147115,
+    "horizontal_p95_m": 0.19572343790725877,
+    "horizontal_max_m": 0.20454302022754814,
+    "final_horizontal_error_m": 0.05383127285092949,
+    "xy_covariance_95percent_consistency_fraction": 1.0,
+    "heading_p95_rad": 0.09185910270334441,
+    "maneuver_records": 6,
+    "expected_maneuver_records": 6,
+    "all_actual_targets_observed": true,
+    "maneuver_endpoint_max_error_m": 0.19753877517365773,
+    "maneuver_endpoints": [
+      {
+        "index": 0,
+        "paired": true,
+        "source_sim_s": 57.992000000000004,
+        "enu_offset_m": [
+          1.2,
+          0.0
+        ],
+        "truth_sim_s": 58.021,
+        "actual_world_xy_m": [
+          1.1930952240643122,
+          0.08152147231258113
+        ],
+        "target_world_xy_m": [
+          1.1988002404070182,
+          0.053646841484445276
+        ],
+        "horizontal_error_m": 0.028452456049968745
+      },
+      {
+        "index": 1,
+        "paired": true,
+        "source_sim_s": 67.688,
+        "enu_offset_m": [
+          2.4,
+          0.0
+        ],
+        "truth_sim_s": 67.679,
+        "actual_world_xy_m": [
+          2.38801514857433,
+          0.20028230432431135
+        ],
+        "target_world_xy_m": [
+          2.3976004808135434,
+          0.10729368296889055
+        ],
+        "horizontal_error_m": 0.09348134731441307
+      },
+      {
+        "index": 2,
+        "paired": true,
+        "source_sim_s": 77.336,
+        "enu_offset_m": [
+          3.6,
+          0.0
+        ],
+        "truth_sim_s": 77.385,
+        "actual_world_xy_m": [
+          3.578686053033967,
+          0.3576833978392992
+        ],
+        "target_world_xy_m": [
+          3.5964007212200686,
+          0.16094052445333584
+        ],
+        "horizontal_error_m": 0.19753877517365773
+      },
+      {
+        "index": 3,
+        "paired": true,
+        "source_sim_s": 86.992,
+        "enu_offset_m": [
+          2.4,
+          0.0
+        ],
+        "truth_sim_s": 86.964,
+        "actual_world_xy_m": [
+          2.395702953342824,
+          0.27266476393499545
+        ],
+        "target_world_xy_m": [
+          2.3976004808135434,
+          0.10729368296889055
+        ],
+        "horizontal_error_m": 0.16538196706533684
+      },
+      {
+        "index": 4,
+        "paired": true,
+        "source_sim_s": 96.64,
+        "enu_offset_m": [
+          1.2,
+          0.0
+        ],
+        "truth_sim_s": 96.681,
+        "actual_world_xy_m": [
+          1.2009845510517154,
+          0.15514808486765103
+        ],
+        "target_world_xy_m": [
+          1.1988002404070182,
+          0.053646841484445276
+        ],
+        "horizontal_error_m": 0.10152474388704118
+      },
+      {
+        "index": 5,
+        "paired": true,
+        "source_sim_s": 106.288,
+        "enu_offset_m": [
+          0.0,
+          0.0
+        ],
+        "truth_sim_s": 106.304,
+        "actual_world_xy_m": [
+          0.0104071514002982,
+          0.01634047221576957
+        ],
+        "target_world_xy_m": [
+          4.929227380705935e-13,
+          -8.9619808010694e-21
+        ],
+        "horizontal_error_m": 0.01937317301044943
+      }
+    ]
+  },
+  "map": {
+    "resolution_m": 0.05000000074505806,
+    "known_cells": 2600,
+    "occupied_cells": 490,
+    "occupied_iou_on_known_cells": 0.6040816326530613,
+    "truth_wall_observed_fraction_in_map_extent": 0.6757990867579908,
+    "occupied_wall_distance_p95_m": 0.05981148896827838,
+    "occupied_wall_distance_rmse_m": 0.02399472533448396,
+    "false_free_wall_cells": 0,
+    "alignment": "Fixed first observed pose and first ready map->odom; no fitting to walls/final trajectory",
+    "robot_position_pairs": 113,
+    "robot_position_p95_m": 0.04442895269622937,
+    "robot_position_max_m": 0.05022168578357421
+  },
+  "evidence_coverage": {
+    "odometry_samples": 1851,
+    "paired_samples": 1851,
+    "unmatched_odometry_samples": 0,
+    "odometry_pair_fraction": 1.0,
+    "truth_samples": 1143,
+    "truth_start_sim_s": 0.044000000000000004,
+    "truth_end_sim_s": 123.498,
+    "truth_maximum_gap_sim_s": 0.117999999999995,
+    "flight_start_sim_s": 18.392,
+    "flight_end_sim_s": 119.536,
+    "landing_disarm_verified": true,
+    "alignment_tolerance_sim_s": 0.075,
+    "checks": {
+      "evaluator_summary_valid": true,
+      "odometry_pair_coverage": true,
+      "truth_maximum_gap": true,
+      "flight_takeoff_through_landing_covered": true
+    },
+    "pass": true
+  },
+  "map_publication_cadence": {
+    "count": 124,
+    "valid_count": 124,
+    "sim_hz": null,
+    "wall_hz": 0.9999732441874383,
+    "maximum_sim_gap_s": 1.0000000000000009,
+    "median_sim_gap_s": 1.0,
+    "nonincreasing_sim_stamp_intervals": 10,
+    "source": "Actual kind=map callback records: header stamp_ns and wall_monotonic_s; descriptive, not a new acceptance threshold"
+  },
+  "geometric_guard_clearance": {
+    "available": true,
+    "scope": "level-airframe conservative geometric check; not contact-sensor collision count",
+    "limitations": "Sampled horizontal trajectory only; excludes tilt, swept volume, floor and ceiling clearance",
+    "guard_circumscribed_radius_m": 0.21257972537598532,
+    "min_center_wall_distance_m": 0.24187316164829947,
+    "min_guard_circle_clearance_m": 0.02929343627231415,
+    "closest_sim_s": 73.716,
+    "trajectory_samples": 1143,
+    "model_sha256": "f5ca9a4b8b60635c4d76ea7f4d61030b3853de9f05420bc7f69fadd57a0f3702"
+  },
+  "no_forbidden_aiding": true,
+  "flow_aided_flag_records": 128,
+  "loop_closure_events": 0,
+  "checks": {
+    "runtime": true,
+    "no_forbidden_aiding": true,
+    "evaluator_summary_valid": true,
+    "odometry_pair_coverage": true,
+    "truth_maximum_gap": true,
+    "flight_takeoff_through_landing_covered": true,
+    "all_actual_targets_observed": true,
+    "trajectory.relative_2s_position_p95_m": true,
+    "trajectory.horizontal_rmse_m": true,
+    "trajectory.horizontal_max_m": true,
+    "trajectory.final_horizontal_error_m": true,
+    "trajectory.heading_p95_rad": true,
+    "trajectory.maneuver_endpoint_max_error_m": true,
+    "map.occupied_wall_distance_p95_m": true,
+    "map.robot_position_p95_m": true,
+    "map.robot_position_max_m": true,
+    "trajectory.xy_covariance_95percent_consistency_fraction": true,
+    "map.occupied_iou_on_known_cells": true,
+    "map.truth_wall_observed_fraction_in_map_extent": true,
+    "map.known_cells": true
+  },
+  "thresholds_sha256": "b7c473da9ad809126e2848db84fdca250d81bb97ca4fc35790df072ff39fd5e3",
+  "pass": true
+}

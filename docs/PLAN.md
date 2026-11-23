@@ -1,14 +1,14 @@
 # DRONA Phased Implementation Plan — v1.0
 
-CURRENT STATE (19 November 2026): **PHASE 1 IMPLEMENTED AND VERIFIED; STOPPED FOR OWNER REVIEW. PHASE 2 NOT AUTHORISED.** See docs/PHASE1_REPORT.md for actual runtime evidence, test outcomes, deviations and dependencies.
+CURRENT STATE (23 November 2026): **PHASES1/2 VERIFIED WITHIN DOCUMENTED LIMITS; PHASE2 CHECKPOINT AUTHORISED BEFORE PHASE3 IMPLEMENTATION.** See docs/PHASE1_REPORT.md and docs/PHASE2_REPORT.md for actual evidence, results, deviations and dependencies.
 
 ## Phase 1 — Simulation foundation: AUTHORISED
 Dependencies: original source docs read, architecture contracts agreed. Work: environment diagnostic, native PX4/Lyrical/Jetty compatibility attempt with bounded fail decision, isolated 24.04/Jazzy/Harmonic/PX4 fallback, Gazebo+PX4 stock x500 smoke, configurable generic guarded quadrotor, test chamber and straight corridor, simulated LiDAR/camera/optical flow/downrange interfaces, operator-controlled flight safety tests, QGC connectivity, robust startup/cleanup and pinned versions. Acceptance: documented actual Gazebo physics/PX4 telemetry, takeoff hover move yaw land, sensor feeds with clock/frame/timestamps; repeatable documented tests, no accidental truth leakage; operator test only. Do NOT add SLAM, A*, V7, Frontier, camera inference, missions or fancy dashboard. Conclude test/visual inspection/fix/commit/report/STOP.
 
-## Phase 2 — GPS-denied localisation & mapping: NOT AUTHORISED
+## Phase 2 — GPS-denied localisation & mapping: IMPLEMENTED / VERIFIED
 Dependencies: Phase 1 verified. Integrate PX4 EKF2 + simulated PMW3901 and downrange, stable continuous odom; LiDAR ROS transforms, SLAM Toolbox online 2D grid and map alignment. Test no GNSS or Gazebo pose leakage and mapping across M01/M02/M03/M06/M08. Exit requires measured map/pose quality, drift and recovery; report actual accuracy thresholds and limitations; STOP.
 
-## Phase 3 — Shared safe navigation: NOT AUTHORISED
+## Phase 3 — Shared safe navigation: NEXT AUTHORISED PHASE (after Phase2 checkpoint)
 Dependencies: Phase 2 verified. A* clearance planner, trajectory guidance, timing/velocity safety, bounded-altitude operation, mission authority interface, known route test commands in developer mode, replanning/failsafe. Test blocked corridors, bad transforms, loss of odom and stop behavior on several worlds. STOP.
 
 ## Phase 4 — Dual exploration: NOT AUTHORISED
@@ -46,3 +46,61 @@ Specialists used disjoint-directory patches in the shared checkout; no simultane
 Native PX4/Gazebo/ROS state and real stock/custom flights passed. Generic normal flights05/06, airborne abort07, production sensor streams, and loopback-only combined stack passed with independent physical evidence. Final make check:39 tests pass plus syntax checks. No host package/source-reference changes, firmware switch or hardware actions. Remaining limitations and Phase2 dependencies are explicit in docs/PHASE1_REPORT.md. Owner approval is required before progressing.
 
 Phase 1 implementation checkpoint: `471307f432ae768546710b72ff300001d4e0e519`. Subsequent report-only commit records the identifier; no functional changes follow acceptance.
+
+## Phase 2 execution start — 22 November 2026
+Owner authorised Phase2 and prohibited commits/GitHub publication without explicit permission. No commits or pushes will be performed. Current tree starts clean at f6191f6. Native stack and SLAMToolbox/TF2 dependencies are installed. interfaces/phase2.md freezes data/frame interfaces and disjoint ownership. Lead integrates three real specialists: PX4/sensor simulation (infra and vehicle assets), mapping/ROS adapters (localization and mapping), and independent scenarios/tests/evaluation. Risks: ground flow validity before takeoff, low-texture degradation, clock conventions, frame/covariance mistakes, estimator drift and symmetric scan matching. Gates are actual noGNSS flight, continuous odom/TF, live map across five scenarios, degradation/offline/reset checks and Phase1 regression. No navigation/exploration/perception/mission implementation.
+
+Initial specialist attempts ended on service usage limits; lead continued sequentially rather than implying completed delegation. On continuation, actual agents became available: phase2_review owns read-only safety/evidence review and then tests/test_phase2_pilot.py; phase2_evaluator exclusively owns tests/phase2_metrics.py and tests/test_phase2_metrics.py. Lead owns all other current edits and runtime launches. Integration join: independent review findings fixed, focused tests, formal flight evidence evaluated after collector coverage checks. No shared-file concurrent editing.
+
+Rotation-defect join: phase2_review exclusively owns cached image-flow cpp/hpp,
+patch0004, actual-library rotation fixtures/tests/diagnostics; phase2_evaluator
+owns new offline-yaw checker and sequential five-world suite plus their tests.
+Both return ownership before lead review/integration. Lead owns provisioning,
+dependent-plugin rebuild and all real runtime launches. No Gazebo runs overlap
+shared-library rebuilding. Repeat the unchanged accuracy gates after the sensor
+correction; pre-correction passes remain historical evidence, not current release
+acceptance. No Phase3 features or Git commits/pushes are authorised.
+
+## Phase 2 final integration ownership and acceptance join
+
+All specialist source ownership returned before the final common-stack matrix.
+Lead owns all runtime launches and integration. The estimator/evaluator agent
+implemented and fixture-verified the first-publication convergence gate, then
+independently reviews final evidence read-only. The sensor/review agent owns only
+contact-diagnostic evidence during final runs. No shared mutable source files,
+simulator runs or builds overlap. Disconnections/usage-limit attempts are not
+counted as completed agent work.
+
+`phase2-acceptance-01` passes all five current-profile runtime/accuracy/cleanup
+rows using frozen hashes and fresh maps. Current low-texture and airborne DDS-loss
+checks pass expected-negative validation, preserving underlying failed runtimes.
+Final current-profile offline mapping/yaw passes all ten maneuvers, four physical yaw endpoints, frozen accuracy and loopback-only checks. Integrity/cleanup/preservation checks also pass.
+See docs/PHASE2_REPORT.md. Phase3 remains unauthorised; no Git checkpoint is allowed
+without a separate explicit owner request.
+
+## Phase 2 completion boundary
+
+Current release evidence: five varied worlds PASS; low-texture refusal and
+airborne DDS-loss controlled landing expected-negativePASS/runtimeFAIL; offline
+mapping/yaw PASS; original Phase1 GNSS/sensor/physics regression PASS;180 unit/static
+checks plus syntax PASS; actual ROS startup/reset fixtures and SDF parsing PASS.
+Final report records retained failures, nine ring loop closures, accuracy and
+safety limits. Work remains unstaged/uncommitted, with no GitHub publication.
+STOP: Phase3 needs explicit owner approval. Its inputs are the live map/odom/TF
+contracts, covariance/source-health bounds, real fusion-age concerns and measured
+clearance/drift. Implement shared safe navigation only after approval, keeping
+future Frontier/V7 infrastructure identical. Phases4–6 remain unauthorised.
+
+Closing-review accounting: the additional read-only contact diagnostic and final
+evidence-audit attempts did not return artifacts before lead closure and are not
+counted as completed independent tests. Lead reviewed the actual acceptance,
+fault, offline and provenance reports. Earlier completed agent source/review and
+fixture contributions remain recorded above; no speculative causal claim replaces
+physical acceptance evidence. All source ownership was returned before final runs.
+
+
+## Phase 2 checkpoint — 23 November 2026
+Owner explicitly requested committing Phase2 first, then continuing Phase3. This
+local checkpoint excludes all initial Phase3 source/contracts/audit artifacts.
+The earlier no-commit wording records the original implementation boundary and
+is superseded only for this explicit Phase2 commit. No push/publication authorised.

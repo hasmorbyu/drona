@@ -1,0 +1,156 @@
+{
+  "pass": true,
+  "scope": "Phase 2 development localisation/mapping run",
+  "errors": [],
+  "localization_degraded_during_landing": true,
+  "pilot_exit_code": 0,
+  "mapping_ready_observed": true,
+  "sensor_check_exit_code": 0,
+  "duration_wall_s": 170.39434157599953,
+  "processes": [
+    {
+      "name": "runtime",
+      "pid": 68066,
+      "command": [
+        "/usr/bin/python3",
+        "infra/run_gps_denied.py",
+        "--world",
+        "m06_ring",
+        "--duration",
+        "390.0",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/runtime",
+        "--headless"
+      ],
+      "exit_code": 130
+    },
+    {
+      "name": "physics-evaluator",
+      "pid": 68117,
+      "command": [
+        "/usr/bin/python3",
+        "tests/evaluate_physics.py",
+        "--partition",
+        "drona_phase2_68066",
+        "--world",
+        "m06_ring",
+        "--model",
+        "drona_quad_0",
+        "--duration",
+        "330.0",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/evaluator/phase2/flow-corrected-02-m06"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "dds-agent",
+      "pid": 68118,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/dds/agent-build/MicroXRCEAgent",
+        "udp4",
+        "-p",
+        "8888"
+      ],
+      "exit_code": -2
+    },
+    {
+      "name": "sensor-bridge",
+      "pid": 68119,
+      "command": [
+        "ros2",
+        "run",
+        "ros_gz_bridge",
+        "parameter_bridge",
+        "--ros-args",
+        "-p",
+        "config_file:=/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/observation-bridge.yaml",
+        "-p",
+        "use_sim_time:=true"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "sensor-validation",
+      "pid": 68120,
+      "command": [
+        "/usr/bin/python3",
+        "tests/sensor_health.py",
+        "--phase2-optical-frames",
+        "--duration",
+        "12",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/sensor-health.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "localization",
+      "pid": 68121,
+      "command": [
+        "bash",
+        "-c",
+        "source \"$1\"; shift; exec \"$@\"",
+        "drona-ros",
+        "/home/hasmorbyu/Projects/drona/.cache/ros_ws/install/local_setup.bash",
+        "/usr/bin/python3",
+        "localization/px4_odometry.py",
+        "--calibration",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/runtime/vehicle_manifest.json",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/localization"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "slam",
+      "pid": 68122,
+      "command": [
+        "/usr/bin/python3",
+        "mapping/start_slam.py",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/mapping"
+      ],
+      "exit_code": 130
+    },
+    {
+      "name": "mapping-monitor",
+      "pid": 68123,
+      "command": [
+        "bash",
+        "-c",
+        "source \"$1\"; shift; exec \"$@\"",
+        "drona-ros",
+        "/home/hasmorbyu/Projects/drona/.cache/ros_ws/install/local_setup.bash",
+        "/usr/bin/python3",
+        "mapping/monitor.py",
+        "--duration",
+        "330.0",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/mapping-observation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "development-pilot",
+      "pid": 68126,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/px4-venv/bin/python",
+        "infra/flight_gps_denied.py",
+        "--launch",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/runtime/launch.json",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/flight",
+        "--execute-sitl-flight",
+        "--mapping-health",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/mapping-observation/status.json",
+        "--sensor-health",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-02-m06/sensor-health.json",
+        "--maneuvers",
+        "/home/hasmorbyu/Projects/drona/tests/development/m06_ring.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "operator_interrupted": false
+}

@@ -1,0 +1,136 @@
+{
+  "pass": true,
+  "scope": "Phase 2 development localisation/mapping run",
+  "errors": [],
+  "pilot_exit_code": 0,
+  "mapping_ready_observed": true,
+  "duration_wall_s": 96.28732700799998,
+  "processes": [
+    {
+      "name": "runtime",
+      "pid": 10118,
+      "command": [
+        "/usr/bin/python3",
+        "infra/run_gps_denied.py",
+        "--world",
+        "m01_straight",
+        "--duration",
+        "265.0",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-01/runtime",
+        "--headless"
+      ],
+      "exit_code": 130
+    },
+    {
+      "name": "physics-evaluator",
+      "pid": 10147,
+      "command": [
+        "/usr/bin/python3",
+        "tests/evaluate_physics.py",
+        "--partition",
+        "drona_phase2_10118",
+        "--world",
+        "m01_straight",
+        "--model",
+        "drona_quad_0",
+        "--duration",
+        "220.0",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/evaluator/phase2/calibration-01"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "dds-agent",
+      "pid": 10148,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/dds/agent-build/MicroXRCEAgent",
+        "udp4",
+        "-p",
+        "8888"
+      ],
+      "exit_code": -2
+    },
+    {
+      "name": "sensor-bridge",
+      "pid": 10149,
+      "command": [
+        "ros2",
+        "run",
+        "ros_gz_bridge",
+        "parameter_bridge",
+        "--ros-args",
+        "-p",
+        "config_file:=/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-01/observation-bridge.yaml",
+        "-p",
+        "use_sim_time:=true"
+      ],
+      "exit_code": 245
+    },
+    {
+      "name": "localization",
+      "pid": 10150,
+      "command": [
+        "bash",
+        "-c",
+        "source \"$1\"; shift; exec \"$@\"",
+        "drona-ros",
+        "/home/hasmorbyu/Projects/drona/.cache/ros_ws/install/local_setup.bash",
+        "/usr/bin/python3",
+        "localization/px4_odometry.py",
+        "--calibration",
+        "/home/hasmorbyu/Projects/drona/simulation/phase2/vehicle_manifest.json",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-01/localization"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "slam",
+      "pid": 10152,
+      "command": [
+        "/usr/bin/python3",
+        "mapping/start_slam.py",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-01/mapping"
+      ],
+      "exit_code": 130
+    },
+    {
+      "name": "mapping-monitor",
+      "pid": 10153,
+      "command": [
+        "bash",
+        "-c",
+        "source \"$1\"; shift; exec \"$@\"",
+        "drona-ros",
+        "/home/hasmorbyu/Projects/drona/.cache/ros_ws/install/local_setup.bash",
+        "/usr/bin/python3",
+        "mapping/monitor.py",
+        "--duration",
+        "220.0",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-01/mapping-observation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "development-pilot",
+      "pid": 10158,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/px4-venv/bin/python",
+        "infra/flight_gps_denied.py",
+        "--launch",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-01/runtime/launch.json",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-01/flight",
+        "--execute-sitl-flight",
+        "--maneuvers",
+        "/home/hasmorbyu/Projects/drona/tests/development/calibration.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "operator_interrupted": false
+}

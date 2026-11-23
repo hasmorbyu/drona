@@ -1,0 +1,1 @@
+PASS actual ROS fixtures: initialization/byte diagnostics; stale+clock reset; counter9→flow loss→counter12 first publication at6.952sim; postpublication13 latch; invalid-frame/stale candidate reset; missing-map monitor

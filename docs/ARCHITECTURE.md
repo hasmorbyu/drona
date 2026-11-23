@@ -49,3 +49,31 @@ Selected experimental native runtime is Ubuntu26.04.1 / ROS Lyrical / ROS-vendor
 Phase1 code consists of generated guarded vehicle/basic worlds, private provisioning, owned simulator processes, one-way sensor bridge and development test/evaluation tools. No navigation, map/odom TF, SLAM, planner, explorer, perception, mission manager or custom GCS is implemented. Stock and custom development flights use simulated noisy GNSS. GPS-denied sensor fusion remains Phase2. The public ROS allowlist has only clock and five observation streams; simulator pose/geometry remain evaluator-only.
 
 Sensor units are verified empirically against the selected binary runtime. World magnetic field is Tesla while this Jetty magnetometer system still outputs legacy Gauss to the pinned PX4 adapter. NavSat horizontal position noise is angular degrees; vertical position and velocity noise use metres and metres/second. These are explicit provisional development parameters, not hardware-calibrated uncertainty. Forward image uses Gazebo +X camera convention; calibrated ROS optical transforms are still a Phase2 dependency. Downrange is a narrow two-ray LaserScan to avoid NaN horizontal angular metadata. Optical flow uses actual rendered images and upstream OpenCV, not world velocity, with invalid sentinel samples dropped by a preserved patch.
+
+## Phase 2 implemented localisation/mapping — authorised 22 November 2026
+Phase2 is owner-authorised; no Git/GitHub write is authorised. Phase1 assets remain the verified GNSS-assisted regression baseline. A separate no-NavSat model/profile uses real optical-flow images, range, IMU and magnetometer for PX4 estimation, plus public magnetic-environment coordinates only. No GNSS/external-pose fusion or SLAM-to-PX4 feedback is allowed.
+
+`run_phase2.py` owns the noGNSS simulator, DDS agent, observations-only ROS bridge, read-only PX4 odometry adapter, SLAMToolbox lifecycle and monitoring. The explicit development pilot accepts manually authored test maneuvers only; there is no planner or autonomous exploration. All operational processes use domain72/simulation clock. `/drona/odom` and odom->base_link have one publisher; SLAM owns map->odom and `/map`. PX4 NED/FRD vectors, attitude and provided covariance blocks are transformed to ROS ENU/FLU; twist is body-frame. Unknown angular-rate covariance is conservatively represented, not falsely zero. A reset or stale/invalid estimator source inhibits output and requires clean restart when continuity is lost.
+
+An independent evaluator subscribes to Gazebo pose and reads world colliders only under tests/evaluator tools, storing outputs under evidence/evaluator/phase2. Operational components do not consume its metrics, trajectories or map geometry. Formal mapping accuracy uses fixed initial alignment, never a fitted final trajectory or map. The current common-stack five-world runtime and frozen accuracy matrix passes; final release status and remaining gates are recorded in docs/PHASE2_REPORT.md.
+
+Rotation testing exposed a simulation image-flow centroid bias. The implemented
+correction evaluates robust image-projective motion at the optical principal
+point, preserving the sensor contract and PX4 EKF2 ownership. It uses rendered
+images and static optical calibration only. Private flow-library layout changes
+require rebuilding the dependent Gazebo plugin together; a shared launch/build
+lock prevents live library replacement. Current five-world results use this same corrected library.
+
+First dynamic odometry/TF requires clock >=5 s plus >=2 continuous source seconds
+of valid, fresh, reset-stable state. Gaps restart only the unpublished candidate;
+post-publication resets remain permanently latched. The current sensor profile
+requires healthy mapping and all-five-stream validation before arming as well as
+before development XY progression. There is no failed-map takeoff bootstrap.
+Phase2 IMU sampling is1000Hz for1ms physics with unchanged250Hz PX4 integration;
+per-sample white-noise sigma doubles to preserve PSD. Phase1 remains250Hz. This
+is a provisional simulation-fidelity extension, not a hardware sensor guarantee.
+
+Manual test-plan coordinates explicitly declare initial sensor forward/left or
+legacy raw-odom ENU axes. They do not replace future map-goal navigation. Phase3
+must account for map/odom corrections, uncertainty, actual fusion freshness and
+clearance; the Phase2 manual flights do not certify an autonomous safety margin.

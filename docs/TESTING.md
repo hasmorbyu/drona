@@ -58,3 +58,95 @@ Offline01 retains overall FAIL for missing permanent QGC recording, even though 
 Known limits: development GNSS, provisional vehicle/sensor fidelity, no contact logger/hardware certification, black QGC window screenshot, unvalidated GPS-denied fusion and optical transforms. Standalone physics RTF~0.99965; combined-stack RTF was not separately profiled. No Phase2+ code is implemented. STOP for owner approval.
 
 Phase 1 implementation checkpoint: `471307f432ae768546710b72ff300001d4e0e519`. Subsequent report-only commit records the identifier; no functional changes follow acceptance.
+
+## Phase 2 verification started — 22 November 2026
+Initial Phase1 make check passes39 tests; actual host/dependency audit is evidence/phase2/audit/. Native SLAMToolbox2.10.0, TF2 and bagging are installed. Current interfaces/phase2.md defines noGNSS/noTruth, TF/clock/health and actual five-scenario gates. Tests and runtime evidence added during implementation remain provisional until full calibration and formal validation. No Git commit/push authorised.
+
+### Phase2 calibration in progress
+Image-processing regression now links the actual pinned OpticalFlow library: stationary textured frames give valid zero motion; blank frames remainquality0; translated texture retains nonzero image-derived flow. Probe06 produced actual noGNSS takeoff/translation/yaw/landing and a liveSLAMmap, but remainsFAIL due boundedlanding-verification timeout during a large wallclockstall. Do not infer formal phaseacceptance. Integration01 is the first fullownedstack run after fixing actual ROSNode read-only-property and diagnostic-byte compatibility errors. Formalcriteria will be frozen from labelledcalibration before five-scenario validation.
+
+### Frozen Phase2 simulation criteria
+`tests/phase2_acceptance.json` is frozen before formal-01-m01. These are provisional simulator data-quality gates, not hardware certification or Phase3 stopping-clearance approval: local2s position error p95≤0.15m; odometry RMSE≤0.30m, maximum≤0.60m, final≤0.40m; heading p95≤0.15rad; map occupied-wall distance p95≤0.10m (two grid cells), SLAM robot position p95≤0.20m/max≤0.30m; known-cell occupiedIoU≥0.35 and wall-observation fraction≥0.30; at least1500 known cells and ≥0.90 covariance coverage. Physical development-maneuver endpoint error≤0.35m and complete trajectory/evaluator coverage are also required. Fixed initial alignment only; no best-fit trajectory or wall alignment. All prescribed test maneuvers must be observed, including branches/ring. Later failures do not permit retroactive threshold relaxation.
+
+Calibration07 after 42degree flow-camera and multiscale visible-floor calibration measured odometry RMSE0.075m/p950.105m and mapped-wall distance p950.053m. It is not a formal pass; its older pilot lacks the new maneuver-completion/exposure events. Calibration05/06 remain unarmed readiness failures under the narrower optic and previous insufficient close-range floor texture.
+
+Independent review added a movement interlock: explicit development XY maneuvers require current mapping/TF/localisation READY and a passed all-five-stream sensor check; bad/stale health aborts to controlled LAND. Bootstrap takeoff/hover still uses valid PX4 sensor state. Actual flight-limit parameter readback, finite attitude/flow and physical range-limit checks precede flight. Each run snapshots model, mounting calibration, floor resources and SHA256s; reused evaluator basenames are rejected.
+
+### Image-rotation defect and revalidation
+Offline01-yaw failed the development envelope and safely landed despite correct
+loopback-only networking. Actual image-library fixtures reproduced a centroid
+bias even at slow rotation. Patch0004 evaluates robust projective image motion
+at the calibrated optical principal point, retaining tilt/translation and
+invalidating degenerate data or incomplete integration windows. This is a
+simulation-sensor engineering extension; no truth, new state publisher or EKF
+health bypass is used. Library and dependent plugin rebuild together under the
+launch lock. Ten actual-library tests pass; actual floor-image90degree rotation
+residual fell0.195945→0.003979rad. `make check` now passes133 tests plus syntax.
+
+Offline02-yaw-focal completes all four physical turns (maximum endpoint error
+0.001702rad) with0.0102m odometryRMSE, but its complete gate remainsFAIL for
+insufficient wall coverage during stationary corridor rotation. Preserve this
+result. Repeat offline yaw in the chamber and the five-world component suite
+using the SAME frozen numeric criteria and corrected native-library hashes.
+`python3 tests/run_phase2_suite.py --prefix UNIQUE` performs sequential fresh-map
+runs, freezes all operational/asset/binary inputs, evaluates physical exposure
+and accuracy, and checks process/port/lock cleanup before continuing. It is
+component validation, not an exploration benchmark or holdout evaluation.
+
+The frozen `truth_wall_observed_fraction_in_map_extent` is a known WALL-MATERIAL
+cell fraction, not visibility-based surface coverage. It includes wall interiors
+and depends on grid phase. An independent ideal-room diagnostic scores0.241
+material fraction despite all visible surfaces having occupied evidence at grid
+precision; see evidence/phase2/validation/wall-coverage-diagnostic.json. Do not
+interpret this field as percent surveyed wall surface or mission completeness.
+Its existing0.30 full-mapping gate remains unchanged. Pure stationary-yaw probes
+can fail it; the combined mapping-plus-yaw plan performs actual spatial exposure
+before applying the same full gate. Future benchmark coverage needs a separate
+visibility/free-area definition rather than relabelling this metric.
+
+Explicit launch-frame regression: manual route X/Y now refer to initial
+forward/left axes using only frozen initial PX4 sensor yaw/origin. Legacy raw
+odom-ENU plans and failed runs remain preserved. Evaluator reference transforms
+follow the declared frame; initial physical heading is evaluator-only. All
+numeric error/convergence/quality limits stay unchanged. Post-update make check:
+148 testsPASS plus syntax; log evidence/phase2/validation/launch-frame-regression.log.
+
+### Current Phase 2 acceptance candidate
+
+`evidence/evaluator/phase2/phase2-acceptance-01-suite.json` passes all five
+M01/M02/M03/M06/M08 runtime, frozen accuracy, complete physical exposure and
+process/port/lock cleanup checks with identical source/assets/libraries. The ring
+has nine actual loop-closure events. Current first-publication/prearm gates and
+1000Hz physical IMU with PSD-preserving sample noise are part of this candidate;
+PX4 integration remains250Hz. Report tables give every current result. The worst
+sampled circumscribed-guard clearance is0.0791m inM08; this does not certify the
+provisional0.15m future navigation margin.
+
+Current negative03 low-texture:730 actual flow records, allquality0,39 heartbeats
+allunarmed, zero completed maneuvers; expected-negativePASS/runtimeFAIL. Negative04
+DDS-stop is injected after airborne hover; no subsequent maneuver, controlledLAND
+and fresh ground/disarm (`ABORT_LANDED`), expected-negativePASS/runtimeFAIL.
+These repeats supersede earlier-profile fault checks as current release evidence.
+The original old bootstrap wording is superseded by D73: map/sensors must be
+healthy BEFORE arming; first odometry/TF waits for actual source convergence.
+
+Current full `make check`:180 testsPASS plus Python/shell syntax, log
+`evidence/phase2/validation/imu1000-startup-regression.log`. Actual ROS fixture
+`final-current-ros-node-fixtures.log` passes initial convergence after ground
+reset, permanent post-publication reset latch, invalid/stale source and missing-map
+checks. Current model SDFormat check reports Valid in
+`final-current-model-sdf-check.log`. These fixtures/parsing checks do not prove flight.
+Actual Phase1 GNSS/sensors/complete-physics regression passes in
+`evidence/phase2/phase1-regression-01/result.json`, after the shared library rebuild.
+Offline/current final release status remains in docs/PHASE2_REPORT.md.
+
+### Phase 2 final offline and preservation gate
+`offline-05-current-mapping-yaw` passes runtime plus every frozen accuracy and
+independent offline/yaw check: onlylo/no routes, ten goals, four physical turn
+endpoints, maxyawerror0.002383rad, odometryRMSE0.081501m, mappedwallp950.057712m.
+Its actual map callback wall rate is0.99998Hz. Current ring/symmetric/offline map
+overviews and real M08 flow/forward images were visually inspected.
+`evidence/phase2/validation/final-integrity.json` passes current source/binary/model
+consistency, all eight run cleanups, unchanged immutable references/originalPhase1
+assets/3278 host packages, originalHEAD and empty Git index. Phase2 is verified
+within report limits. No Git checkpoint or Phase3 work without owner approval.

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/hasmorbyu/Projects/drona/localization/px4_odometry.py", line 250, in <module>
+    main()
+    ~~~~^^
+  File "/home/hasmorbyu/Projects/drona/localization/px4_odometry.py", line 236, in main
+    adapter = EstimatorAdapter(args.calibration, args.evidence)
+  File "/home/hasmorbyu/Projects/drona/localization/px4_odometry.py", line 78, in __init__
+    self.subscriptions = [
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: property 'subscriptions' of 'EstimatorAdapter' object has no setter

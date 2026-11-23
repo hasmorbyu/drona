@@ -1,0 +1,668 @@
+{
+  "scope": "Image-only diagnostic against actual pinned linked OpticalFlow; synthetic frames are not flight evidence",
+  "compile_command": [
+    "c++",
+    "-std=c++17",
+    "/home/hasmorbyu/Projects/drona/tests/fixtures/flow_rotation_regression.cpp",
+    "-I/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/include",
+    "-L/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/lib",
+    "-Wl,-rpath,/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/lib",
+    "-lOpticalFlow",
+    "-I/usr/include/opencv4",
+    "-lopencv_stitching",
+    "-lopencv_alphamat",
+    "-lopencv_aruco",
+    "-lopencv_bgsegm",
+    "-lopencv_bioinspired",
+    "-lopencv_ccalib",
+    "-lopencv_cvv",
+    "-lopencv_dnn_objdetect",
+    "-lopencv_dnn_superres",
+    "-lopencv_dpm",
+    "-lopencv_face",
+    "-lopencv_freetype",
+    "-lopencv_fuzzy",
+    "-lopencv_hdf",
+    "-lopencv_hfs",
+    "-lopencv_img_hash",
+    "-lopencv_intensity_transform",
+    "-lopencv_line_descriptor",
+    "-lopencv_mcc",
+    "-lopencv_quality",
+    "-lopencv_rapid",
+    "-lopencv_reg",
+    "-lopencv_rgbd",
+    "-lopencv_saliency",
+    "-lopencv_shape",
+    "-lopencv_signal",
+    "-lopencv_stereo",
+    "-lopencv_structured_light",
+    "-lopencv_phase_unwrapping",
+    "-lopencv_superres",
+    "-lopencv_optflow",
+    "-lopencv_surface_matching",
+    "-lopencv_tracking",
+    "-lopencv_highgui",
+    "-lopencv_datasets",
+    "-lopencv_text",
+    "-lopencv_plot",
+    "-lopencv_ml",
+    "-lopencv_videostab",
+    "-lopencv_videoio",
+    "-lopencv_viz",
+    "-lopencv_wechat_qrcode",
+    "-lopencv_ximgproc",
+    "-lopencv_video",
+    "-lopencv_xobjdetect",
+    "-lopencv_objdetect",
+    "-lopencv_calib3d",
+    "-lopencv_imgcodecs",
+    "-lopencv_features2d",
+    "-lopencv_dnn",
+    "-lopencv_flann",
+    "-lopencv_xphoto",
+    "-lopencv_photo",
+    "-lopencv_imgproc",
+    "-lopencv_core",
+    "-o",
+    "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin"
+  ],
+  "source_sha256": "fef0b837ba662b8b5eb45c45645b90ab1662fb694d57f09dea2358e06f3c794f",
+  "library_sha256": "96a2d4c340847334dda30afa2f64ac34822c7a57301a818d4eb5f33feab79ca9",
+  "cases": [
+    {
+      "name": "still",
+      "degrees_per_frame": 0,
+      "translation_px_per_frame": [
+        0,
+        0
+      ],
+      "seed": 71,
+      "principal_px": 49.5,
+      "motion_outputs": 45,
+      "usable_outputs": 45,
+      "quality_min_max": [
+        255,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0,
+        0
+      ],
+      "expected_integrated_center_flow_rad": [
+        0,
+        0
+      ],
+      "integrated_error_norm_rad": 0.0,
+      "sum_error_magnitudes_rad": 0.0,
+      "max_sample_error_rad": 0.0,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "0",
+        "0",
+        "0",
+        "71",
+        "49.5",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-still"
+      ],
+      "complete_motion_plus_settle": {
+        "usable_outputs": 50,
+        "measured_integrated_flow_rad": [
+          0,
+          0
+        ],
+        "expected_integrated_center_flow_rad": [
+          0,
+          0
+        ],
+        "integrated_error_norm_rad": 0.0
+      }
+    },
+    {
+      "name": "translation",
+      "degrees_per_frame": 0,
+      "translation_px_per_frame": [
+        0.2,
+        0.15
+      ],
+      "seed": 71,
+      "principal_px": 49.5,
+      "motion_outputs": 45,
+      "usable_outputs": 45,
+      "quality_min_max": [
+        159,
+        248
+      ],
+      "measured_integrated_flow_rad": [
+        0.13744908967056,
+        0.10377016698471
+      ],
+      "expected_integrated_center_flow_rad": [
+        0.1366551121424,
+        0.10249147387263001
+      ],
+      "integrated_error_norm_rad": 0.0015051433121480062,
+      "sum_error_magnitudes_rad": 0.008591724786228853,
+      "max_sample_error_rad": 0.00038850854245735917,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "0",
+        "0.2",
+        "0.15",
+        "71",
+        "49.5",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-translation"
+      ],
+      "complete_motion_plus_settle": {
+        "usable_outputs": 50,
+        "measured_integrated_flow_rad": [
+          0.13881602440961,
+          0.10496915259859001
+        ],
+        "expected_integrated_center_flow_rad": [
+          0.13819056641996,
+          0.10364306497674002
+        ],
+        "integrated_error_norm_rad": 0.0014661875997432192
+      }
+    },
+    {
+      "name": "yaw1",
+      "degrees_per_frame": 1,
+      "translation_px_per_frame": [
+        0,
+        0
+      ],
+      "seed": 71,
+      "principal_px": 49.5,
+      "motion_outputs": 45,
+      "usable_outputs": 45,
+      "quality_min_max": [
+        172,
+        255
+      ],
+      "measured_integrated_flow_rad": [
+        0.1938474544404124,
+        0.1023024420355382
+      ],
+      "expected_integrated_center_flow_rad": [
+        4.582228309686e-15,
+        2.618416176963e-15
+      ],
+      "integrated_error_norm_rad": 0.2191862797701081,
+      "sum_error_magnitudes_rad": 0.2372003225201676,
+      "max_sample_error_rad": 0.007415833729571757,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "1",
+        "0",
+        "0",
+        "71",
+        "49.5",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-yaw1"
+      ],
+      "complete_motion_plus_settle": {
+        "usable_outputs": 50,
+        "measured_integrated_flow_rad": [
+          0.1963092543264924,
+          0.1014553597996882
+        ],
+        "expected_integrated_center_flow_rad": [
+          4.582228309686e-15,
+          3.054818873124e-15
+        ],
+        "integrated_error_norm_rad": 0.2209762733107454
+      }
+    },
+    {
+      "name": "yaw2",
+      "degrees_per_frame": 2,
+      "translation_px_per_frame": [
+        0,
+        0
+      ],
+      "seed": 71,
+      "principal_px": 49.5,
+      "motion_outputs": 23,
+      "usable_outputs": 23,
+      "quality_min_max": [
+        179,
+        248
+      ],
+      "measured_integrated_flow_rad": [
+        0.157497558975579,
+        0.119865388202024
+      ],
+      "expected_integrated_center_flow_rad": [
+        1.963812132726e-15,
+        2.8366175250419997e-15
+      ],
+      "integrated_error_norm_rad": 0.19792218767001996,
+      "sum_error_magnitudes_rad": 0.20747254008964855,
+      "max_sample_error_rad": 0.011397593317380144,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "2",
+        "0",
+        "0",
+        "71",
+        "49.5",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-yaw2"
+      ],
+      "complete_motion_plus_settle": {
+        "usable_outputs": 28,
+        "measured_integrated_flow_rad": [
+          0.157497558975579,
+          0.119865388202024
+        ],
+        "expected_integrated_center_flow_rad": [
+          1.963812132726e-15,
+          2.8366175250419997e-15
+        ],
+        "integrated_error_norm_rad": 0.19792218767001996
+      }
+    },
+    {
+      "name": "yaw2-center50",
+      "degrees_per_frame": 2,
+      "translation_px_per_frame": [
+        0,
+        0
+      ],
+      "seed": 71,
+      "principal_px": 50,
+      "motion_outputs": 23,
+      "usable_outputs": 23,
+      "quality_min_max": [
+        191,
+        248
+      ],
+      "measured_integrated_flow_rad": [
+        0.182071805145833,
+        0.117266265908242
+      ],
+      "expected_integrated_center_flow_rad": [
+        2.1820134808049997e-15,
+        1.091006740401e-15
+      ],
+      "integrated_error_norm_rad": 0.21656758609986776,
+      "sum_error_magnitudes_rad": 0.2260775080352694,
+      "max_sample_error_rad": 0.011793366836525866,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "2",
+        "0",
+        "0",
+        "71",
+        "50",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-yaw2-center50"
+      ],
+      "complete_motion_plus_settle": {
+        "usable_outputs": 28,
+        "measured_integrated_flow_rad": [
+          0.182071805145833,
+          0.117266265908242
+        ],
+        "expected_integrated_center_flow_rad": [
+          2.1820134808049997e-15,
+          1.091006740401e-15
+        ],
+        "integrated_error_norm_rad": 0.21656758609986776
+      }
+    },
+    {
+      "name": "yaw2-seed72",
+      "degrees_per_frame": 2,
+      "translation_px_per_frame": [
+        0,
+        0
+      ],
+      "seed": 72,
+      "principal_px": 49.5,
+      "motion_outputs": 23,
+      "usable_outputs": 23,
+      "quality_min_max": [
+        185,
+        242
+      ],
+      "measured_integrated_flow_rad": [
+        0.21592898806554,
+        0.147459312982327
+      ],
+      "expected_integrated_center_flow_rad": [
+        1.963812132726e-15,
+        2.8366175250419997e-15
+      ],
+      "integrated_error_norm_rad": 0.2614757672753372,
+      "sum_error_magnitudes_rad": 0.276957684237316,
+      "max_sample_error_rad": 0.014609469991007954,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "2",
+        "0",
+        "0",
+        "72",
+        "49.5",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-yaw2-seed72"
+      ],
+      "complete_motion_plus_settle": {
+        "usable_outputs": 28,
+        "measured_integrated_flow_rad": [
+          0.21592898806554,
+          0.147459312982327
+        ],
+        "expected_integrated_center_flow_rad": [
+          1.963812132726e-15,
+          2.8366175250419997e-15
+        ],
+        "integrated_error_norm_rad": 0.2614757672753372
+      }
+    },
+    {
+      "name": "combined",
+      "degrees_per_frame": 1,
+      "translation_px_per_frame": [
+        0.2,
+        0.15
+      ],
+      "seed": 71,
+      "principal_px": 49.5,
+      "motion_outputs": 45,
+      "usable_outputs": 45,
+      "quality_min_max": [
+        159,
+        248
+      ],
+      "measured_integrated_flow_rad": [
+        0.28105839085765,
+        0.32874120329508
+      ],
+      "expected_integrated_center_flow_rad": [
+        0.05886728753276664,
+        0.20811516881893
+      ],
+      "integrated_error_norm_rad": 0.2528231132435686,
+      "sum_error_magnitudes_rad": 0.27224201472185894,
+      "max_sample_error_rad": 0.007935290414922596,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "1",
+        "0.2",
+        "0.15",
+        "71",
+        "49.5",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-combined"
+      ],
+      "complete_motion_plus_settle": {
+        "usable_outputs": 50,
+        "measured_integrated_flow_rad": [
+          0.28433135454543,
+          0.33315409836361
+        ],
+        "expected_integrated_center_flow_rad": [
+          0.05863483032696764,
+          0.21166732345993
+        ],
+        "integrated_error_norm_rad": 0.25631612809340026
+      }
+    },
+    {
+      "name": "yaw-negative",
+      "degrees_per_frame": -1,
+      "translation_px_per_frame": [
+        0,
+        0
+      ],
+      "seed": 71,
+      "principal_px": 49.5,
+      "motion_outputs": 45,
+      "usable_outputs": 45,
+      "quality_min_max": [
+        172,
+        236
+      ],
+      "measured_integrated_flow_rad": [
+        0.127232764352833,
+        -0.112084823049391
+      ],
+      "expected_integrated_center_flow_rad": [
+        2.618416176963e-15,
+        4.582228309686e-15
+      ],
+      "integrated_error_norm_rad": 0.16956174062233847,
+      "sum_error_magnitudes_rad": 0.18562880860398287,
+      "max_sample_error_rad": 0.005515067702801132,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "-1",
+        "0",
+        "0",
+        "71",
+        "49.5",
+        "-",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-yaw-negative"
+      ],
+      "complete_motion_plus_settle": {
+        "usable_outputs": 50,
+        "measured_integrated_flow_rad": [
+          0.12840290131864301,
+          -0.111717389518181
+        ],
+        "expected_integrated_center_flow_rad": [
+          3.054818873124e-15,
+          4.582228309686e-15
+        ],
+        "integrated_error_norm_rad": 0.17020011806048313
+      }
+    },
+    {
+      "name": "yaw-quarter",
+      "degrees_per_frame": 0.25,
+      "translation_px_per_frame": [
+        0,
+        0
+      ],
+      "seed": 71,
+      "principal_px": 49.5,
+      "motion_outputs": 180,
+      "usable_outputs": 180,
+      "quality_min_max": [
+        153,
+        242
+      ],
+      "measured_integrated_flow_rad": [
+        0.1478393772194981,
+        0.1281083807589285
+      ],
+      "expected_integrated_center_flow_rad": [
+        3.054818873124e-14,
+        2.6838765813878998e-14
+      ],
+      "integrated_error_norm_rad": 0.19562269468880072,
+      "sum_error_magnitudes_rad": 0.2087354627003541,
+      "max_sample_error_rad": 0.0016167271922715165,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "0.25",
+        "0",
+        "0",
+        "71",
+        "49.5",
+        "-",
+        "evidence/phase2/px4/rotation-diagnostic-yaw-quarter"
+      ],
+      "source_texture": "-",
+      "complete_motion_plus_settle": {
+        "usable_outputs": 185,
+        "measured_integrated_flow_rad": [
+          0.1483189978680461,
+          0.1280819434250562
+        ],
+        "expected_integrated_center_flow_rad": [
+          3.054818873124e-14,
+          2.6838765813878998e-14
+        ],
+        "integrated_error_norm_rad": 0.19596813353222717
+      }
+    },
+    {
+      "name": "yaw-half",
+      "degrees_per_frame": 0.5,
+      "translation_px_per_frame": [
+        0,
+        0
+      ],
+      "seed": 71,
+      "principal_px": 49.5,
+      "motion_outputs": 90,
+      "usable_outputs": 90,
+      "quality_min_max": [
+        153,
+        248
+      ],
+      "measured_integrated_flow_rad": [
+        0.1496439645197751,
+        0.137179122844834
+      ],
+      "expected_integrated_center_flow_rad": [
+        1.2655678188656999e-14,
+        3.2730202212039998e-15
+      ],
+      "integrated_error_norm_rad": 0.20300597986677407,
+      "sum_error_magnitudes_rad": 0.21307493043450104,
+      "max_sample_error_rad": 0.0033085724120695214,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "0.5",
+        "0",
+        "0",
+        "71",
+        "49.5",
+        "-",
+        "evidence/phase2/px4/rotation-diagnostic-yaw-half"
+      ],
+      "source_texture": "-",
+      "complete_motion_plus_settle": {
+        "usable_outputs": 95,
+        "measured_integrated_flow_rad": [
+          0.1505359228249221,
+          0.137384805522749
+        ],
+        "expected_integrated_center_flow_rad": [
+          1.2437476840577e-14,
+          3.709422917365e-15
+        ],
+        "integrated_error_norm_rad": 0.20380296575189896
+      }
+    },
+    {
+      "name": "floor-yaw1",
+      "degrees_per_frame": 1,
+      "translation_px_per_frame": [
+        0,
+        0
+      ],
+      "seed": 71,
+      "principal_px": 49.5,
+      "motion_outputs": 45,
+      "usable_outputs": 45,
+      "quality_min_max": [
+        178,
+        248
+      ],
+      "measured_integrated_flow_rad": [
+        0.0382359216155469,
+        0.18863490869989
+      ],
+      "expected_integrated_center_flow_rad": [
+        4.582228309686e-15,
+        2.618416176963e-15
+      ],
+      "integrated_error_norm_rad": 0.19247107440341457,
+      "sum_error_magnitudes_rad": 0.2014486834168694,
+      "max_sample_error_rad": 0.006709297596328557,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "1",
+        "0",
+        "0",
+        "71",
+        "49.5",
+        "/home/hasmorbyu/Projects/drona/simulation/phase2/worlds/phase2_floor_materials/textures/m01_straight_floor.png",
+        "evidence/phase2/px4/rotation-diagnostic-floor-yaw1"
+      ],
+      "source_texture": "/home/hasmorbyu/Projects/drona/simulation/phase2/worlds/phase2_floor_materials/textures/m01_straight_floor.png",
+      "complete_motion_plus_settle": {
+        "usable_outputs": 50,
+        "measured_integrated_flow_rad": [
+          0.0392045897015359,
+          0.19198249740293
+        ],
+        "expected_integrated_center_flow_rad": [
+          4.582228309686e-15,
+          3.054818873124e-15
+        ],
+        "integrated_error_norm_rad": 0.19594458186622632
+      }
+    },
+    {
+      "name": "floor-translation",
+      "degrees_per_frame": 0,
+      "translation_px_per_frame": [
+        0.2,
+        0.15
+      ],
+      "seed": 71,
+      "principal_px": 49.5,
+      "motion_outputs": 45,
+      "usable_outputs": 45,
+      "quality_min_max": [
+        146,
+        236
+      ],
+      "measured_integrated_flow_rad": [
+        0.13709087669849,
+        0.10184028116052
+      ],
+      "expected_integrated_center_flow_rad": [
+        0.1366551121424,
+        0.10249147387263001
+      ],
+      "integrated_error_norm_rad": 0.000783544955091592,
+      "sum_error_magnitudes_rad": 0.015860737436627963,
+      "max_sample_error_rad": 0.0007933043572847509,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/rotation-diagnostic-bin",
+        "0",
+        "0.2",
+        "0.15",
+        "71",
+        "49.5",
+        "/home/hasmorbyu/Projects/drona/simulation/phase2/worlds/phase2_floor_materials/textures/m01_straight_floor.png",
+        "evidence/phase2/px4/rotation-diagnostic-floor-translation"
+      ],
+      "source_texture": "/home/hasmorbyu/Projects/drona/simulation/phase2/worlds/phase2_floor_materials/textures/m01_straight_floor.png",
+      "complete_motion_plus_settle": {
+        "usable_outputs": 50,
+        "measured_integrated_flow_rad": [
+          0.13854355784133,
+          0.10320063680408
+        ],
+        "expected_integrated_center_flow_rad": [
+          0.13819056641996,
+          0.10364306497674002
+        ],
+        "integrated_error_norm_rad": 0.0005659908404948716
+      }
+    }
+  ],
+  "actual_floor_texture_sha256": "6317da8baa6e9303f3487c4a13da49055b3c852bc1cf46f772e33ee47020b0fc",
+  "library_linkage": "\tlinux-vdso.so.1 (0x00007f781434b000)\n\tlibOpticalFlow.so => /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/lib/libOpticalFlow.so (0x00007f781430d000)\n\tlibopencv_imgcodecs.so.410 => /usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.410 (0x00007f781426e000)\n\tlibopencv_imgproc.so.410 => /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.410 (0x00007f7813c00000)\n\tlibopencv_core.so.410 => /usr/lib/x86_64-linux-gnu/libopencv_core.so.410 (0x00007f7813800000)\n\tlibstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f7813400000)\n\tlibm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007f78136da000)\n\tlibgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f781423e000)\n\tlibc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007f7813000000)\n\tlibopencv_video.so.410 => /usr/lib/x86_64-linux-gnu/libopencv_video.so.410 (0x00007f781337b000)\n\tlibopencv_calib3d.so.410 => /usr/lib/x86_64-linux-gnu/libopencv_calib3d.so.410 (0x00007f7812c00000)\n\tlibopencv_features2d.so.410 => /usr/lib/x86_64-linux-gnu/libopencv_features2d.so.410 (0x00007f78132b6000)\n\tlibjpeg.so.8 => /usr/lib/x86_64-linux-gnu/libjpeg.so.8 (0x00007f7812f69000)\n\tlibwebp.so.7 => /usr/lib/x86_64-linux-gnu/libwebp.so.7 (0x00007f7813223000)\n\tlibpng16.so.16 => /usr/lib/x86_64-linux-gnu/libpng16.so.16 (0x00007f7814200000)\n\tlibgdcmMSFF.so.3.0 => /usr/lib/x86_64-linux-gnu/libgdcmMSFF.so.3.0 (0x00007f7812800000)\n\tlibtiff.so.6 => /usr/lib/x86_64-linux-gnu/libtiff.so.6 (0x00007f7812ed5000)\n\tlibopenjp2.so.7 => /usr/lib/x86_64-linux-gnu/libopenjp2.so.7 (0x00007f7812e65000)\n\tlibOpenEXR-3_1.so.30 => /usr/lib/x86_64-linux-gnu/libOpenEXR-3_1.so.30 (0x00007f7812400000)\n\tlibgdal.so.38 => /usr/lib/x86_64-linux-gnu/libgdal.so.38 (0x00007f7810000000)\n\tlibgdcmDSED.so.3.0 => /usr/lib/x86_64-linux-gnu/libgdcmDSED.so.3.0 (0x00007f7812afd000)\n\tlibz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1 (0x00007f7813be2000)\n\tlibGLX.so.0 => /usr/lib/x86_64-linux-gnu/libGLX.so.0 (0x00007f78136a7000)\n\tlibopenblas.so.0 => /usr/lib/x86_64-linux-gnu/libopenblas.so.0 (0x00007f780db20000)\n\tlibtbb.so.12 => /usr/lib/x86_64-linux-gnu/libtbb.so.12 (0x00007f7812aa3000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f781434d000)\n\tlibopencv_dnn.so.410 => /usr/lib/x86_64-linux-gnu/libopencv_dnn.so.410 (0x00007f780d600000)\n\tlibopencv_flann.so.410 => /usr/lib/x86_64-linux-gnu/libopencv_flann.so.410 (0x00007f7812789000)\n\tlibsharpyuv.so.0 => /usr/lib/x86_64-linux-gnu/libsharpyuv.so.0 (0x00007f78141f3000)\n\tlibgdcmDICT.so.3.0 => /usr/lib/x86_64-linux-gnu/libgdcmDICT.so.3.0 (0x00007f780d200000)\n\tlibgdcmjpeg8.so.3.0 => /usr/lib/x86_64-linux-gnu/libgdcmjpeg8.so.3.0 (0x00007f7812a75000)\n\tlibgdcmjpeg12.so.3.0 => /usr/lib/x86_64-linux-gnu/libgdcmjpeg12.so.3.0 (0x00007f7812a47000)\n\tlibgdcmjpeg16.so.3.0 => /usr/lib/x86_64-linux-gnu/libgdcmjpeg16.so.3.0 (0x00007f781275b000)\n\tlibcharls.so.2 => /usr/lib/x86_64-linux-gnu/libcharls.so.2 (0x00007f78123ac000)\n\tlibuuid.so.1 => /usr/lib/x86_64-linux-gnu/libuuid.so.1 (0x00007f7812e5b000)\n\tlibjson-c.so.5 => /usr/lib/x86_64-linux-gnu/libjson-c.so.5 (0x00007f7812e46000)\n\tlibgdcmIOD.so.3.0 => /usr/lib/x86_64-linux-gnu/libgdcmIOD.so.3.0 (0x00007f7812743000)\n\tlibgdcmCommon.so.3.0 => /usr/lib/x86_64-linux-gnu/libgdcmCommon.so.3.0 (0x00007f781271e000)\n\tlibzstd.so.1 => /usr/lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f780d53d000)\n\tliblzma.so.5 => /usr/lib/x86_64-linux-gnu/liblzma.so.5 (0x00007f7812377000)\n\tlibLerc.so.4 => /usr/lib/x86_64-linux-gnu/libLerc.so.4 (0x00007f780d16b000)\n\tlibjbig.so.0 => /usr/lib/x86_64-linux-gnu/libjbig.so.0 (0x00007f781270c000)\n\tlibdeflate.so.0 => /usr/lib/x86_64-linux-gnu/libdeflate.so.0 (0x00007f781235f000)\n\tlibImath-3_1.so.29 => /usr/lib/x86_64-linux-gnu/libImath-3_1.so.29 (0x00007f780d4ed000)\n\tlibIlmThread-3_1.so.30 => /usr/lib/x86_64-linux-gnu/libIlmThread-3_1.so.30 (0x00007f7812353000)\n\tlibIex-3_1.so.30 => /usr/lib/x86_64-linux-gnu/libIex-3_1.so.30 (0x00007f780d0e8000)\n\tlibarchive.so.13 => /usr/lib/x86_64-linux-gnu/libarchive.so.13 (0x00007f780d00b000)\n\tlibcurl-gnutls.so.4 => /usr/lib/x86_64-linux-gnu/libcurl-gnutls.so.4 (0x00007f780cf1e000)\n\tlibodbc.so.2 => /usr/lib/x86_64-linux-gnu/libodbc.so.2 (0x00007f780ceac000)\n\tlibodbcinst.so.2 => /usr/lib/x86_64-linux-gnu/libodbcinst.so.2 (0x00007f780db0c000)\n\tlibxml2.so.16 => /usr/lib/x86_64-linux-gnu/libxml2.so.16 (0x00007f780cd49000)\n\tlibcrypto.so.3 => /usr/lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f780c600000)\n\tliblz4.so.1 => /usr/lib/x86_64-linux-gnu/liblz4.so.1 (0x00007f780dae3000)\n\tlibblosc.so.1 => /usr/lib/x86_64-linux-gnu/libblosc.so.1 (0x00007f780d4dd000)\n\tlibarmadillo.so.15 => /lib/libarmadillo.so.15 (0x00007f780cd34000)\n\tlibqhull_r.so.8.0 => /usr/lib/x86_64-linux-gnu/libqhull_r.so.8.0 (0x00007f780ccc1000)\n\tlibxerces-c-3.2.so => /usr/lib/x86_64-linux-gnu/libxerces-c-3.2.so (0x00007f780c200000)\n\tlibgeotiff.so.5 => /usr/lib/x86_64-linux-gnu/libgeotiff.so.5 (0x00007f780cc8b000)\n\tlibmuparser.so.2 => /usr/lib/x86_64-linux-gnu/libmuparser.so.2 (0x00007f780c58a000)\n\tlibavif.so.16 => /usr/lib/x86_64-linux-gnu/libavif.so.16 (0x00007f780cc4f000)\n\tlibheif.so.1 => /usr/lib/x86_64-linux-gnu/libheif.so.1 (0x00007f780c06b000)\n\tlibaec.so.0 => /usr/lib/x86_64-linux-gnu/libaec.so.0 (0x00007f780cc45000)\n\tlibpoppler.so.156 => /usr/lib/x86_64-linux-gnu/libpoppler.so.156 (0x00007f780bc00000)\n\tlibgif.so.7 => /usr/lib/x86_64-linux-gnu/libgif.so.7 (0x00007f780cc39000)\n\tlibnetcdf.so.22 => /usr/lib/x86_64-linux-gnu/libnetcdf.so.22 (0x00007f780ba6b000)\n\tlibcfitsio.so.10 => /usr/lib/x86_64-linux-gnu/libcfitsio.so.10 (0x00007f780b600000)\n\tlibhdf5_serial.so.310 => /usr/lib/x86_64-linux-gnu/libhdf5_serial.so.310 (0x00007f780b200000)\n\tlibsqlite3.so.0 => /usr/lib/x86_64-linux-gnu/libsqlite3.so.0 (0x00007f780b08c000)\n\tlibpq.so.5 => /usr/lib/x86_64-linux-gnu/libpq.so.5 (0x00007f780c00a000)\n\tlibjxl.so.0.11 => /usr/lib/x86_64-linux-gnu/libjxl.so.0.11 (0x00007f780ac00000)\n\tlibjxl_threads.so.0.11 => /usr/lib/x86_64-linux-gnu/libjxl_threads.so.0.11 (0x00007f78136a1000)\n\tlibkmlbase.so.1 => /usr/lib/x86_64-linux-gnu/libkmlbase.so.1 (0x00007f780cc1b000)\n\tlibkmldom.so.1 => /usr/lib/x86_64-linux-gnu/libkmldom.so.1 (0x00007f780b9d9000)\n\tlibkmlengine.so.1 => /usr/lib/x86_64-linux-gnu/libkmlengine.so.1 (0x00007f780bfdb000)\n\tlibfyba.so.0 => /usr/lib/x86_64-linux-gnu/libfyba.so.0 (0x00007f780b981000)\n\tlibpcre2-8.so.0 => /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007f780afe0000)\n\tlibspatialite.so.8 => /usr/lib/x86_64-linux-gnu/libspatialite.so.8 (0x00007f780a400000)\n\tlibmysqlclient.so.24 => /usr/lib/x86_64-linux-gnu/libmysqlclient.so.24 (0x00007f7809c00000)\n\tlibfreexl.so.1 => /usr/lib/x86_64-linux-gnu/libfreexl.so.1 (0x00007f780b96f000)\n\tlibexpat.so.1 => /usr/lib/x86_64-linux-gnu/libexpat.so.1 (0x00007f780b941000)\n\tlibgeos_c.so.1 => /usr/lib/x86_64-linux-gnu/libgeos_c.so.1 (0x00007f780aba5000)\n\tlibproj.so.25 => /usr/lib/x86_64-linux-gnu/libproj.so.25 (0x00007f7809600000)\n\tlibdf.so.0 => /usr/lib/x86_64-linux-gnu/libdf.so.0 (0x00007f780a36b000)\n\tlibmfhdf.so.0 => /usr/lib/x86_64-linux-gnu/libmfhdf.so.0 (0x00007f780a33d000)\n\tlibGLdispatch.so.0 => /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0 (0x00007f7809b47000)\n\tlibX11.so.6 => /usr/lib/x86_64-linux-gnu/libX11.so.6 (0x00007f78094be000)\n\tlibmvec.so.1 => /usr/lib/x86_64-linux-gnu/libmvec.so.1 (0x00007f7809a4c000)\n\tlibgfortran.so.5 => /usr/lib/x86_64-linux-gnu/libgfortran.so.5 (0x00007f7809000000)\n\tlibprotobuf.so.32 => /usr/lib/x86_64-linux-gnu/libprotobuf.so.32 (0x00007f7808c00000)\n\tlibnettle.so.8 => /usr/lib/x86_64-linux-gnu/libnettle.so.8 (0x00007f780a2e6000)\n\tlibacl.so.1 => /usr/lib/x86_64-linux-gnu/libacl.so.1 (0x00007f780bfd1000)\n\tlibbz2.so.1.0 => /usr/lib/x86_64-linux-gnu/libbz2.so.1.0 (0x00007f780b92c000)\n\tlibnghttp2.so.14 => /usr/lib/x86_64-linux-gnu/libnghttp2.so.14 (0x00007f780ab7b000)\n\tlibidn2.so.0 => /usr/lib/x86_64-linux-gnu/libidn2.so.0 (0x00007f780a2c4000)\n\tlibrtmp.so.1 => /usr/lib/x86_64-linux-gnu/librtmp.so.1 (0x00007f780a2a4000)\n\tlibldap.so.2 => /usr/lib/x86_64-linux-gnu/libldap.so.2 (0x00007f780945b000)\n\tliblber.so.2 => /usr/lib/x86_64-linux-gnu/liblber.so.2 (0x00007f780b5ef000)\n\tlibssh2.so.1 => /usr/lib/x86_64-linux-gnu/libssh2.so.1 (0x00007f780940e000)\n\tlibpsl.so.5 => /usr/lib/x86_64-linux-gnu/libpsl.so.5 (0x00007f780a28f000)\n\tlibgnutls.so.30 => /usr/lib/x86_64-linux-gnu/libgnutls.so.30 (0x00007f7808800000)\n\tlibgssapi_krb5.so.2 => /usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2 (0x00007f78093b6000)\n\tlibbrotlidec.so.1 => /usr/lib/x86_64-linux-gnu/libbrotlidec.so.1 (0x00007f7809a3d000)\n\tlibltdl.so.7 => /usr/lib/x86_64-linux-gnu/libltdl.so.7 (0x00007f7809a32000)\n\tlibxxhash.so.0 => /usr/lib/x86_64-linux-gnu/libxxhash.so.0 (0x00007f7809a1f000)\n\tlibsnappy.so.1 => /usr/lib/x86_64-linux-gnu/libsnappy.so.1 (0x00007f7809a12000)\n\tlibblas.so.3 => /usr/lib/x86_64-linux-gnu/libblas.so.3 (0x00007f7808f79000)\n\tliblapack.so.3 => /usr/lib/x86_64-linux-gnu/liblapack.so.3 (0x00007f7808000000)\n\tlibarpack.so.2 => /usr/lib/x86_64-linux-gnu/libarpack.so.2 (0x00007f7808f2e000)\n\tlibsuperlu.so.7 => /usr/lib/x86_64-linux-gnu/libsuperlu.so.7 (0x00007f7808b8b000)\n\tlibicuuc.so.78 => /usr/lib/x86_64-linux-gnu/libicuuc.so.78 (0x00007f7807c00000)\n\tlibgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x00007f7808b2c000)\n\tlibyuv.so.0 => /usr/lib/x86_64-linux-gnu/libyuv.so.0 (0x00007f7808a8f000)\n\tlibdav1d.so.7 => /usr/lib/x86_64-linux-gnu/libdav1d.so.7 (0x00007f7807a15000)\n\tlibgav1.so.2 => /usr/lib/x86_64-linux-gnu/libgav1.so.2 (0x00007f78086d3000)\n\tlibaom.so.3 => /usr/lib/x86_64-linux-gnu/libaom.so.3 (0x00007f7807400000)\n\tlibbrotlienc.so.1 => /usr/lib/x86_64-linux-gnu/libbrotlienc.so.1 (0x00007f7807f57000)\n\tlibfreetype.so.6 => /usr/lib/x86_64-linux-gnu/libfreetype.so.6 (0x00007f7807e82000)\n\tlibfontconfig.so.1 => /usr/lib/x86_64-linux-gnu/libfontconfig.so.1 (0x00007f7808a3c000)\n\tlibgpgmepp.so.7 => /usr/lib/x86_64-linux-gnu/libgpgmepp.so.7 (0x00007f78079b3000)\n\tliblcms2.so.2 => /usr/lib/x86_64-linux-gnu/liblcms2.so.2 (0x00007f7807399000)\n\tlibnss3.so => /usr/lib/x86_64-linux-gnu/libnss3.so (0x00007f780725b000)\n\tlibsmime3.so => /usr/lib/x86_64-linux-gnu/libsmime3.so (0x00007f7809389000)\n\tlibplc4.so => /usr/lib/x86_64-linux-gnu/libplc4.so (0x00007f780fff9000)\n\tlibnspr4.so => /usr/lib/x86_64-linux-gnu/libnspr4.so (0x00007f7807e42000)\n\tlibhdf5_serial_hl.so.310 => /usr/lib/x86_64-linux-gnu/libhdf5_serial_hl.so.310 (0x00007f7808f09000)\n\tlibcurl.so.4 => /usr/lib/x86_64-linux-gnu/libcurl.so.4 (0x00007f7807167000)\n\tlibsz.so.2 => /usr/lib/x86_64-linux-gnu/libsz.so.2 (0x00007f780a285000)\n\tlibssl.so.3 => /usr/lib/x86_64-linux-gnu/libssl.so.3 (0x00007f7807056000)\n\tlibjxl_cms.so.0.11 => /usr/lib/x86_64-linux-gnu/libjxl_cms.so.0.11 (0x00007f7808a24000)\n\tlibhwy.so.1 => /usr/lib/x86_64-linux-gnu/libhwy.so.1 (0x00007f7808a16000)\n\tlibminizip.so.1 => /usr/lib/x86_64-linux-gnu/libminizip.so.1 (0x00007f78086c5000)\n\tliburiparser.so.1 => /usr/lib/x86_64-linux-gnu/liburiparser.so.1 (0x00007f780799b000)\n\tlibfyut.so.0 => /usr/lib/x86_64-linux-gnu/libfyut.so.0 (0x00007f78086ba000)\n\tlibfygm.so.0 => /usr/lib/x86_64-linux-gnu/libfygm.so.0 (0x00007f7809380000)\n\tlibrttopo.so.1 => /usr/lib/x86_64-linux-gnu/librttopo.so.1 (0x00007f7806fe5000)\n\tlibresolv.so.2 => /usr/lib/x86_64-linux-gnu/libresolv.so.2 (0x00007f7807e2f000)\n\tlibgeos.so.3.14.1 => /usr/lib/x86_64-linux-gnu/libgeos.so.3.14.1 (0x00007f7806c00000)\n\tlibxcb.so.1 => /usr/lib/x86_64-linux-gnu/libxcb.so.1 (0x00007f7806fba000)\n\tlibunistring.so.5 => /usr/lib/x86_64-linux-gnu/libunistring.so.5 (0x00007f7806a19000)\n\tlibhogweed.so.6 => /usr/lib/x86_64-linux-gnu/libhogweed.so.6 (0x00007f7806f6f000)\n\tlibgmp.so.10 => /usr/lib/x86_64-linux-gnu/libgmp.so.10 (0x00007f7806ee9000)\n\tlibsasl2.so.2 => /usr/lib/x86_64-linux-gnu/libsasl2.so.2 (0x00007f78069fe000)\n\tlibp11-kit.so.0 => /usr/lib/x86_64-linux-gnu/libp11-kit.so.0 (0x00007f7806823000)\n\tlibtasn1.so.6 => /usr/lib/x86_64-linux-gnu/libtasn1.so.6 (0x00007f7806ed2000)\n\tlibkrb5.so.3 => /usr/lib/x86_64-linux-gnu/libkrb5.so.3 (0x00007f7806757000)\n\tlibk5crypto.so.3 => /usr/lib/x86_64-linux-gnu/libk5crypto.so.3 (0x00007f780672b000)\n\tlibcom_err.so.2 => /usr/lib/x86_64-linux-gnu/libcom_err.so.2 (0x00007f78086b4000)\n\tlibkrb5support.so.0 => /usr/lib/x86_64-linux-gnu/libkrb5support.so.0 (0x00007f780671e000)\n\tlibbrotlicommon.so.1 => /usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1 (0x00007f78066fb000)\n\tlibicudata.so.78 => /usr/lib/x86_64-linux-gnu/libicudata.so.78 (0x00007f7804600000)\n\tlibabsl_synchronization.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_synchronization.so.20260107 (0x00007f78066e7000)\n\tlibgpgme.so.45 => /usr/lib/x86_64-linux-gnu/libgpgme.so.45 (0x00007f7806691000)\n\tlibnssutil3.so => /usr/lib/x86_64-linux-gnu/libnssutil3.so (0x00007f780665d000)\n\tlibplds4.so => /usr/lib/x86_64-linux-gnu/libplds4.so (0x00007f7809a0d000)\n\tlibXau.so.6 => /usr/lib/x86_64-linux-gnu/libXau.so.6 (0x00007f7807995000)\n\tlibXdmcp.so.6 => /usr/lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007f7806655000)\n\tlibffi.so.8 => /usr/lib/x86_64-linux-gnu/libffi.so.8 (0x00007f7806644000)\n\tlibkeyutils.so.1 => /usr/lib/x86_64-linux-gnu/libkeyutils.so.1 (0x00007f780663d000)\n\tlibabsl_graphcycles_internal.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_graphcycles_internal.so.20260107 (0x00007f7806634000)\n\tlibabsl_kernel_timeout_internal.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_kernel_timeout_internal.so.20260107 (0x00007f7808f04000)\n\tlibabsl_stacktrace.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_stacktrace.so.20260107 (0x00007f780662e000)\n\tlibabsl_symbolize.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_symbolize.so.20260107 (0x00007f7806626000)\n\tlibabsl_time.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_time.so.20260107 (0x00007f7806614000)\n\tlibabsl_tracing_internal.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_tracing_internal.so.20260107 (0x00007f7808a11000)\n\tlibabsl_malloc_internal.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_malloc_internal.so.20260107 (0x00007f780660d000)\n\tlibabsl_base.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_base.so.20260107 (0x00007f7806606000)\n\tlibabsl_raw_logging_internal.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_raw_logging_internal.so.20260107 (0x00007f7806601000)\n\tlibabsl_spinlock_wait.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_spinlock_wait.so.20260107 (0x00007f78065fc000)\n\tlibassuan.so.9 => /usr/lib/x86_64-linux-gnu/libassuan.so.9 (0x00007f78065e6000)\n\tlibgpg-error.so.0 => /usr/lib/x86_64-linux-gnu/libgpg-error.so.0 (0x00007f78065ba000)\n\tlibabsl_borrowed_fixup_buffer.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_borrowed_fixup_buffer.so.20260107 (0x00007f780659d000)\n\tlibabsl_debugging_internal.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_debugging_internal.so.20260107 (0x00007f78045f9000)\n\tlibabsl_demangle_internal.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_demangle_internal.so.20260107 (0x00007f78045eb000)\n\tlibabsl_strings.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_strings.so.20260107 (0x00007f78045c6000)\n\tlibabsl_time_zone.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_time_zone.so.20260107 (0x00007f78045ab000)\n\tlibabsl_hash.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_hash.so.20260107 (0x00007f7806598000)\n\tlibabsl_demangle_rust.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_demangle_rust.so.20260107 (0x00007f78045a4000)\n\tlibabsl_strings_internal.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so.20260107 (0x00007f780459e000)\n\tlibabsl_throw_delegate.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_throw_delegate.so.20260107 (0x00007f7804598000)\n\tlibabsl_decode_rust_punycode.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_decode_rust_punycode.so.20260107 (0x00007f7804593000)\n\tlibabsl_utf8_for_code_point.so.20260107 => /usr/lib/x86_64-linux-gnu/libabsl_utf8_for_code_point.so.20260107 (0x00007f780458e000)\n"
+}

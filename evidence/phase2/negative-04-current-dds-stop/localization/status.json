@@ -1,0 +1,22 @@
+{
+  "ready": false,
+  "message": "DEGRADED: PX4 local position missing/stale",
+  "level": 2,
+  "received": 4058,
+  "published": 3834,
+  "rejected": 24,
+  "clock_ns": 58325000000,
+  "clock_skew_min_s": -0.005,
+  "clock_skew_max_s": 0.008,
+  "reset_counter": 9,
+  "latched_fault": null,
+  "initializing_samples": 200,
+  "initialization": {
+    "minimum_clock_sim_s": 5.0,
+    "required_continuous_health_sim_s": 2.0,
+    "candidate_reset_counter": 9,
+    "candidate_start_source_ns": 3214000000,
+    "latest_validated_source_ns": 5219000000,
+    "continuous_health_sim_s": 2.0050000000000003
+  }
+}

@@ -1,0 +1,12 @@
+[1/2] Building CXX object CMakeFiles/OpticalFlow.dir/src/flow_opencv.cpp.o
+[2/2] Linking CXX shared library libOpticalFlow.so
+-- Install configuration: ""
+-- Installing: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/lib/libOpticalFlow.so
+-- Up-to-date: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/include
+-- Up-to-date: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/include/trackFeatures.h
+-- Up-to-date: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/include
+-- Up-to-date: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/include/flow_opencv.hpp
+-- Up-to-date: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/include/optical_flow.hpp
+-- Up-to-date: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/include/px4flow.hpp
+-- Up-to-date: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/include/flow_px4.hpp
+-- Up-to-date: /home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/FindOpticalFlow.cmake

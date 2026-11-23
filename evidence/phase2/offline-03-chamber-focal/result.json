@@ -1,0 +1,156 @@
+{
+  "pass": true,
+  "scope": "Phase 2 development localisation/mapping run",
+  "errors": [],
+  "localization_degraded_during_landing": true,
+  "pilot_exit_code": 0,
+  "mapping_ready_observed": true,
+  "sensor_check_exit_code": 0,
+  "duration_wall_s": 104.80913387199962,
+  "processes": [
+    {
+      "name": "runtime",
+      "pid": 54665,
+      "command": [
+        "/usr/bin/python3",
+        "infra/run_gps_denied.py",
+        "--world",
+        "test_chamber",
+        "--duration",
+        "270.0",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/runtime",
+        "--headless"
+      ],
+      "exit_code": 130
+    },
+    {
+      "name": "physics-evaluator",
+      "pid": 54724,
+      "command": [
+        "/usr/bin/python3",
+        "tests/evaluate_physics.py",
+        "--partition",
+        "drona_phase2_54665",
+        "--world",
+        "test_chamber",
+        "--model",
+        "drona_quad_0",
+        "--duration",
+        "210.0",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/evaluator/phase2/offline-03-chamber-focal"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "dds-agent",
+      "pid": 54725,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/dds/agent-build/MicroXRCEAgent",
+        "udp4",
+        "-p",
+        "8888"
+      ],
+      "exit_code": -2
+    },
+    {
+      "name": "sensor-bridge",
+      "pid": 54726,
+      "command": [
+        "ros2",
+        "run",
+        "ros_gz_bridge",
+        "parameter_bridge",
+        "--ros-args",
+        "-p",
+        "config_file:=/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/observation-bridge.yaml",
+        "-p",
+        "use_sim_time:=true"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "sensor-validation",
+      "pid": 54727,
+      "command": [
+        "/usr/bin/python3",
+        "tests/sensor_health.py",
+        "--phase2-optical-frames",
+        "--duration",
+        "12",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/sensor-health.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "localization",
+      "pid": 54728,
+      "command": [
+        "bash",
+        "-c",
+        "source \"$1\"; shift; exec \"$@\"",
+        "drona-ros",
+        "/home/hasmorbyu/Projects/drona/.cache/ros_ws/install/local_setup.bash",
+        "/usr/bin/python3",
+        "localization/px4_odometry.py",
+        "--calibration",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/runtime/vehicle_manifest.json",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/localization"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "slam",
+      "pid": 54729,
+      "command": [
+        "/usr/bin/python3",
+        "mapping/start_slam.py",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/mapping"
+      ],
+      "exit_code": 130
+    },
+    {
+      "name": "mapping-monitor",
+      "pid": 54731,
+      "command": [
+        "bash",
+        "-c",
+        "source \"$1\"; shift; exec \"$@\"",
+        "drona-ros",
+        "/home/hasmorbyu/Projects/drona/.cache/ros_ws/install/local_setup.bash",
+        "/usr/bin/python3",
+        "mapping/monitor.py",
+        "--duration",
+        "210.0",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/mapping-observation"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "development-pilot",
+      "pid": 54734,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/px4-venv/bin/python",
+        "infra/flight_gps_denied.py",
+        "--launch",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/runtime/launch.json",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/flight",
+        "--execute-sitl-flight",
+        "--mapping-health",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/mapping-observation/status.json",
+        "--sensor-health",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/offline-03-chamber-focal/sensor-health.json",
+        "--maneuvers",
+        "/home/hasmorbyu/Projects/drona/tests/development/yaw_check.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "operator_interrupted": false
+}

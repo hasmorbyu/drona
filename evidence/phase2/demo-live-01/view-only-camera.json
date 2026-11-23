@@ -1,0 +1,20 @@
+{
+  "purpose": "GUI view only; no physical camera/drone control",
+  "command": [
+    "gz",
+    "service",
+    "-s",
+    "/gui/move_to/pose",
+    "--reqtype",
+    "gz.msgs.GUICamera",
+    "--reptype",
+    "gz.msgs.Boolean",
+    "--timeout",
+    "3000",
+    "--req",
+    "pose {position {x:6 y:-5 z:7} orientation {x:-0.31528178819436176 y:0.1672345167110071 z:0.8252402478173997 w:0.4377311319013972}} duration:1"
+  ],
+  "returncode": 0,
+  "stdout": "data: true\n\n",
+  "stderr": ""
+}

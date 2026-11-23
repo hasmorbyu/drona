@@ -1,0 +1,76 @@
+{
+  "OPTICAL_FLOW_RAD": {
+    "mavpackettype": "OPTICAL_FLOW_RAD",
+    "time_usec": 38120000,
+    "sensor_id": 0,
+    "integration_time_us": 40000,
+    "integrated_x": 0.0,
+    "integrated_y": 0.0,
+    "integrated_xgyro": 3.895060672221007e-06,
+    "integrated_ygyro": 2.597886123112403e-06,
+    "integrated_zgyro": -1.8443545286572771e-06,
+    "temperature": 0,
+    "quality": 0,
+    "time_delta_distance_us": 0,
+    "distance": -1.0
+  },
+  "LOCAL_POSITION_NED": {
+    "mavpackettype": "LOCAL_POSITION_NED",
+    "time_boot_ms": 38192,
+    "x": 8.889997843652964e-05,
+    "y": -1.791473914636299e-05,
+    "z": 0.136802539229393,
+    "vx": 8.446707943221554e-05,
+    "vy": 3.111280602752231e-05,
+    "vz": 0.00017609474889468402
+  },
+  "HEARTBEAT": {
+    "mavpackettype": "HEARTBEAT",
+    "type": 2,
+    "autopilot": 12,
+    "base_mode": 29,
+    "custom_mode": 50593792,
+    "system_status": 0,
+    "mavlink_version": 3
+  },
+  "DISTANCE_SENSOR": {
+    "mavpackettype": "DISTANCE_SENSOR",
+    "time_boot_ms": 38184,
+    "min_distance": 2,
+    "max_distance": 600,
+    "current_distance": 4,
+    "type": 0,
+    "id": 0,
+    "orientation": 100,
+    "covariance": 0,
+    "horizontal_fov": 0.0,
+    "vertical_fov": 0.0,
+    "quaternion": [
+      0.7071067690849304,
+      0.0,
+      0.7071067690849304,
+      0.0
+    ],
+    "signal_quality": 0
+  },
+  "ESTIMATOR_STATUS": {
+    "mavpackettype": "ESTIMATOR_STATUS",
+    "time_usec": 37392000,
+    "flags": 175,
+    "vel_ratio": NaN,
+    "pos_horiz_ratio": NaN,
+    "pos_vert_ratio": 0.00412380276247859,
+    "mag_ratio": NaN,
+    "hagl_ratio": NaN,
+    "tas_ratio": NaN,
+    "pos_horiz_accuracy": 0.014135770499706268,
+    "pos_vert_accuracy": 0.2771966755390167
+  },
+  "STATUSTEXT": {
+    "mavpackettype": "STATUSTEXT",
+    "severity": 2,
+    "text": "Preflight Fail: Strong magnetic interference",
+    "id": 0,
+    "chunk_seq": 0
+  }
+}

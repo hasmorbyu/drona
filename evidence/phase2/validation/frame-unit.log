@@ -1,0 +1,13 @@
+test_body_velocity_uses_frd_flu_not_world_rotation (test_phase2_frames.Phase2Frames.test_body_velocity_uses_frd_flu_not_world_rotation) ... ok
+test_covariance_axes_offdiagonals_and_unknown_angular_rate (test_phase2_frames.Phase2Frames.test_covariance_axes_offdiagonals_and_unknown_angular_rate) ... ok
+test_ned_east_body_becomes_ros_zero_heading (test_phase2_frames.Phase2Frames.test_ned_east_body_becomes_ros_zero_heading) ... ok
+test_ned_north_body_becomes_ros_north_facing (test_phase2_frames.Phase2Frames.test_ned_north_body_becomes_ros_north_facing) ... ok
+test_only_sensor_aided_no_gnss_estimator_accepted (test_phase2_frames.Phase2Frames.test_only_sensor_aided_no_gnss_estimator_accepted) ... ok
+test_reject_unknown_frame_invalid_quaternion_and_covariance (test_phase2_frames.Phase2Frames.test_reject_unknown_frame_invalid_quaternion_and_covariance) ... ok
+test_roll_axis_and_half_turn_have_no_quaternion_singularity (test_phase2_frames.Phase2Frames.test_roll_axis_and_half_turn_have_no_quaternion_singularity) ... ok
+test_sim_stamp_preserved_and_stale_future_wall_epoch_rejected (test_phase2_frames.Phase2Frames.test_sim_stamp_preserved_and_stale_future_wall_epoch_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.029s
+
+OK

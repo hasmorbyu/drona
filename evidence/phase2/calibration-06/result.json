@@ -1,0 +1,151 @@
+{
+  "pass": false,
+  "scope": "Phase 2 development localisation/mapping run",
+  "errors": [
+    "Development flight failed; inspect preserved flight telemetry"
+  ],
+  "pilot_exit_code": 2,
+  "duration_wall_s": 16.718713261999937,
+  "processes": [
+    {
+      "name": "runtime",
+      "pid": 16936,
+      "command": [
+        "/usr/bin/python3",
+        "infra/run_gps_denied.py",
+        "--world",
+        "m01_straight",
+        "--duration",
+        "225.0",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-06/runtime",
+        "--headless"
+      ],
+      "exit_code": 130
+    },
+    {
+      "name": "physics-evaluator",
+      "pid": 16969,
+      "command": [
+        "/usr/bin/python3",
+        "tests/evaluate_physics.py",
+        "--partition",
+        "drona_phase2_16936",
+        "--world",
+        "m01_straight",
+        "--model",
+        "drona_quad_0",
+        "--duration",
+        "180.0",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/evaluator/phase2/calibration-06"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "dds-agent",
+      "pid": 16970,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/dds/agent-build/MicroXRCEAgent",
+        "udp4",
+        "-p",
+        "8888"
+      ],
+      "exit_code": -2
+    },
+    {
+      "name": "sensor-bridge",
+      "pid": 16972,
+      "command": [
+        "ros2",
+        "run",
+        "ros_gz_bridge",
+        "parameter_bridge",
+        "--ros-args",
+        "-p",
+        "config_file:=/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-06/observation-bridge.yaml",
+        "-p",
+        "use_sim_time:=true"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "sensor-validation",
+      "pid": 16973,
+      "command": [
+        "/usr/bin/python3",
+        "tests/sensor_health.py",
+        "--phase2-optical-frames",
+        "--duration",
+        "12",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-06/sensor-health.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "localization",
+      "pid": 16974,
+      "command": [
+        "bash",
+        "-c",
+        "source \"$1\"; shift; exec \"$@\"",
+        "drona-ros",
+        "/home/hasmorbyu/Projects/drona/.cache/ros_ws/install/local_setup.bash",
+        "/usr/bin/python3",
+        "localization/px4_odometry.py",
+        "--calibration",
+        "/home/hasmorbyu/Projects/drona/simulation/phase2/vehicle_manifest.json",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-06/localization"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "slam",
+      "pid": 16975,
+      "command": [
+        "/usr/bin/python3",
+        "mapping/start_slam.py",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-06/mapping"
+      ],
+      "exit_code": 130
+    },
+    {
+      "name": "mapping-monitor",
+      "pid": 16979,
+      "command": [
+        "bash",
+        "-c",
+        "source \"$1\"; shift; exec \"$@\"",
+        "drona-ros",
+        "/home/hasmorbyu/Projects/drona/.cache/ros_ws/install/local_setup.bash",
+        "/usr/bin/python3",
+        "mapping/monitor.py",
+        "--duration",
+        "180.0",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-06/mapping-observation"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "development-pilot",
+      "pid": 16983,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/px4-venv/bin/python",
+        "infra/flight_gps_denied.py",
+        "--launch",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-06/runtime/launch.json",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/calibration-06/flight",
+        "--execute-sitl-flight",
+        "--maneuvers",
+        "/home/hasmorbyu/Projects/drona/tests/development/calibration.json"
+      ],
+      "exit_code": 2
+    }
+  ],
+  "operator_interrupted": false
+}

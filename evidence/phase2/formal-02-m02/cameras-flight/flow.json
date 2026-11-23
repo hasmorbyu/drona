@@ -1,0 +1,37 @@
+{
+  "header": {
+    "stamp": {
+      "sec": "50",
+      "nsec": 960000000
+    },
+    "data": [
+      {
+        "key": "frame_id",
+        "value": [
+          "optical_flow_link"
+        ]
+      },
+      {
+        "key": "seq",
+        "value": [
+          "2546"
+        ]
+      }
+    ]
+  },
+  "width": 100,
+  "height": 100,
+  "step": 300,
+  "pixelFormatType": "RGB_INT8",
+  "capture_command": [
+    "gz",
+    "topic",
+    "-e",
+    "-t",
+    "/world/m02_l_bend/model/drona_quad_0/link/flow_link/sensor/flow_camera/image",
+    "-n",
+    "1",
+    "--json-output"
+  ],
+  "launch_sha256": "d519bdcd5c78bcbabddeb02022f1474e69c8dc12dbf0d0bdebc05f8f1838aaff"
+}

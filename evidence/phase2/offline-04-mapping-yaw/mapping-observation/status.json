@@ -1,0 +1,86 @@
+{
+  "ready": false,
+  "scope": "Operational observation health only, not map accuracy or mission safety verdict",
+  "clock_ns": 153681000000,
+  "clock_reset": false,
+  "localization_ready": false,
+  "localization_message": "DEGRADED: PX4 estimator reset; restart localisation and SLAM with a clean map",
+  "map_seen": true,
+  "map_age_sim_s": 10.581000000000001,
+  "scan_fresh": true,
+  "tf_valid": false,
+  "frames": {
+    "odom->base_link": {
+      "error": "stale/unaligned transform"
+    },
+    "map->odom": {
+      "error": "stale/unaligned transform"
+    },
+    "base_link->lidar_link": {
+      "stamp_ns": 0,
+      "translation": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "base_link->camera_optical_frame": {
+      "stamp_ns": 0,
+      "translation": [
+        0.085,
+        0.0,
+        0.015
+      ],
+      "quaternion_xyzw": [
+        -0.5,
+        0.5,
+        -0.5000000000000001,
+        0.5000000000000001
+      ]
+    },
+    "base_link->optical_flow_optical_frame": {
+      "stamp_ns": 0,
+      "translation": [
+        0.025,
+        0.0,
+        -0.23
+      ],
+      "quaternion_xyzw": [
+        -0.7071067811865475,
+        0.7071067811865475,
+        -5.551115123125783e-17,
+        5.551115123125783e-17
+      ]
+    }
+  },
+  "loop_closure_events": 0,
+  "counts": {
+    "map": 156,
+    "scan": 1537,
+    "odom": 14006,
+    "health": 1632,
+    "ready_checks": 145,
+    "checks": 164
+  },
+  "ages": {
+    "scan_age_sim_s": 0.081,
+    "scan_age_wall_s": 0.07633467699997709,
+    "odom_age_sim_s": 10.501000000000001,
+    "odom_age_wall_s": 10.970801264000329,
+    "map_age_sim_s": 10.581000000000001,
+    "map_age_wall_s": 0.6621439790005752
+  },
+  "reasons": [
+    "odom missing/stale/unaligned",
+    "map missing/stale/unaligned",
+    "localization unhealthy: DEGRADED: PX4 estimator reset; restart localisation and SLAM with a clean map",
+    "TF tree incomplete/stale"
+  ],
+  "map_observed_hz_wall": 0.9999795782493144
+}

@@ -1,0 +1,174 @@
+{
+  "profile": "gps_denied",
+  "commands": [
+    [
+      "gz",
+      "sim",
+      "-r",
+      "-s",
+      "--seed",
+      "71",
+      "-v",
+      "3",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-01-m03/runtime/m03_t_junction.sdf",
+      "--headless-rendering"
+    ],
+    [
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+      "-d",
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/etc"
+    ]
+  ],
+  "pids": [
+    58077,
+    58078
+  ],
+  "partition": "drona_phase2_58076",
+  "ros_domain": 72,
+  "sensor_condition": "textured_floor",
+  "world": "m03_t_junction",
+  "seed": 71,
+  "world_file": "/home/hasmorbyu/Projects/drona/evidence/phase2/flow-corrected-01-m03/runtime/m03_t_junction.sdf",
+  "world_sha256": "5470159a9210056169571b7f757e3116fa60e278b47abbe04f1f75b9bdca666d",
+  "model_sha256": "f5ca9a4b8b60635c4d76ea7f4d61030b3853de9f05420bc7f69fadd57a0f3702",
+  "effective_px4_parameters": {
+    "SYS_HAS_GPS": 0,
+    "SIM_GPS_USED": 0,
+    "EKF2_GPS_CTRL": 0,
+    "EKF2_EV_CTRL": 0,
+    "EKF2_AGP_CTRL": 0,
+    "EKF2_OF_CTRL": 1,
+    "EKF2_OF_QMIN": 100,
+    "EKF2_OF_QMIN_GND": 100,
+    "EKF2_RNG_CTRL": 2,
+    "EKF2_HGT_REF": 2,
+    "EKF2_MIN_RNG": 0.275,
+    "EKF2_OF_POS_X": 0.025,
+    "EKF2_OF_POS_Z": 0.23,
+    "EKF2_RNG_POS_Z": 0.045,
+    "SENS_FLOW_MINHGT": 0.02,
+    "UXRCE_DDS_SYNCT": 0,
+    "MPC_THR_HOVER": 0.5,
+    "COM_RC_IN_MODE": 4,
+    "COM_RCL_EXCEPT": 4,
+    "CA_ROTOR0_PX": 0.095,
+    "CA_ROTOR0_PY": 0.095,
+    "CA_ROTOR1_PX": -0.095,
+    "CA_ROTOR1_PY": -0.095,
+    "CA_ROTOR2_PX": 0.095,
+    "CA_ROTOR2_PY": -0.095,
+    "CA_ROTOR3_PX": -0.095,
+    "CA_ROTOR3_PY": 0.095
+  },
+  "px4_binary_sha256": "8f79da28c7f061a3b28ee309e23768f2ea65d19a1b31aba877e2c0e2469ffed7",
+  "native_library_sha256": {
+    ".cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/lib/libOpticalFlow.so": "3ee7b4fe4f0f3e6030e06f06747eef1c5954a2732dc874095d139b7110300b44",
+    ".cache/PX4-Autopilot/build/px4_sitl_default/src/modules/simulation/gz_plugins/libOpticalFlowSystem.so": "f6c364662e1248e51ce467b04ac1335c0ae847cc8f4ae6c4766487f26b93e82d"
+  },
+  "development_baseline": "GPS-denied sensor-only Phase2; no GNSS or external-pose aiding; no mission autonomy",
+  "warning": "Started processes only; no readiness or flight claim",
+  "development_maneuvers": {
+    "purpose": "development_mapping_test",
+    "qualification": "Manually authored operator test maneuvers, not autonomous planning or exploration; no simulator data consumed",
+    "max_displacement_m": 8,
+    "maneuvers": [
+      {
+        "enu_offset_m": [
+          1.2,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          1.2
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          2.4
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          1.2
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          -1.2
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          -2.4
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          -1.2
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          2.4,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          1.2,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      },
+      {
+        "enu_offset_m": [
+          0,
+          0
+        ],
+        "yaw_offset_rad": 0,
+        "dwell_s": 10
+      }
+    ]
+  },
+  "development_maneuvers_sha256": "3f991632f6850682c99c058b9f023ab0713d1336911116e23767f4bda520b08c"
+}

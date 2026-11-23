@@ -1,0 +1,13 @@
+{
+  "ready": false,
+  "message": "INITIALIZING: optical flow fusion inactive",
+  "level": 1,
+  "received": 859,
+  "published": 0,
+  "rejected": 859,
+  "clock_ns": 11401000000,
+  "clock_skew_min_s": null,
+  "clock_skew_max_s": null,
+  "reset_counter": null,
+  "latched_fault": null
+}

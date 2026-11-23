@@ -1,0 +1,20 @@
+{
+  "0003-optical-flow-zero-variance-inliers.patch_reverse_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "0004-optical-flow-focal-point.patch_reverse_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "clean_0003_baseline_patch_apply": {
+    "exit_code": 0,
+    "output": "patching file src/flow_opencv.cpp\npatching file include/flow_opencv.hpp\n"
+  },
+  "patched_source_sha256": {
+    "src/flow_opencv.cpp": "c220b301581e320714eded91a94ced60983816ccff61495ae1c12da7999f8214",
+    "include/flow_opencv.hpp": "cb36c67d624e8eadda6e8ccff85627e69c95ac77a9b4b6357bd680f5b2236b6f"
+  },
+  "patch_sha256": "be89e35ea3244019902865d7f37f1fe196e89d69310398143aea9b37c10ab5bd",
+  "installed_library_sha256": "3ee7b4fe4f0f3e6030e06f06747eef1c5954a2732dc874095d139b7110300b44"
+}

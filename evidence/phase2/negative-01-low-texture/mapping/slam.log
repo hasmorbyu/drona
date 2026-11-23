@@ -1,0 +1,29 @@
+[INFO] [launch]: All log files can be found below /home/hasmorbyu/.ros/log/2026-11-22-21-17-58-393324-Vella-46350
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [46608]
+[async_slam_toolbox_node-1] [INFO] [1795362478.743394784] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1795362478.892488219] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1795362478.906634356] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1795362478.908795358] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1795362478.971723693] [slam_toolbox]: Activating
+[async_slam_toolbox_node-1] [INFO] [1795362484.898570300] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 2.400 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362487.410060415] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 4.900 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362490.027936795] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 7.500 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362492.595394021] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 10.000 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362495.157339788] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 12.500 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362497.763289732] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 15.000 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362500.403340730] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 17.500 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362503.010139509] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 20.000 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362505.709403610] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 22.600 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362508.474004592] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 25.200 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362511.169526729] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 27.800 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362513.781845413] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 30.300 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362516.509442355] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 32.900 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362519.204672363] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 35.500 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795362521.797046421] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 38.000 for reason 'discarding message because the queue is full'
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [async_slam_toolbox_node-1]: sending signal 'SIGINT' to process[async_slam_toolbox_node-1]
+[async_slam_toolbox_node-1] [INFO] [1795362523.535555269] [rclcpp]: signal_handler(signum=2)
+[async_slam_toolbox_node-1] [WARN] [1795362523.539887913] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(3) in destructor
+[ERROR] [async_slam_toolbox_node-1]: process has died [pid 46608, exit code -2, cmd '/opt/ros/lyrical/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /tmp/launch_params_4wsj33z7 --params-file /tmp/launch_params_u3tpei1n'].

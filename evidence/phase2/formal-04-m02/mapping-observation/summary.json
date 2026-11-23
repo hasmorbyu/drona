@@ -1,0 +1,105 @@
+{
+  "ready": true,
+  "scope": "Operational observation health only, not map accuracy or mission safety verdict",
+  "clock_ns": 138650000000,
+  "clock_reset": false,
+  "localization_ready": true,
+  "localization_message": "READY",
+  "map_seen": true,
+  "map_age_sim_s": 0.55,
+  "scan_fresh": true,
+  "tf_valid": true,
+  "frames": {
+    "odom->base_link": {
+      "stamp_ns": 138640000000,
+      "translation": [
+        0.05400196835398674,
+        -0.03153067082166672,
+        0.3519900143146515
+      ],
+      "quaternion_xyzw": [
+        0.00022015976430233373,
+        0.00023441765656092054,
+        -0.01674473192975326,
+        0.9998597454296484
+      ]
+    },
+    "map->odom": {
+      "stamp_ns": 138800000000,
+      "translation": [
+        -0.03273545555847212,
+        -0.11261599064726996,
+        -1.4967216786982225
+      ],
+      "quaternion_xyzw": [
+        -0.00031616446149740655,
+        -0.010522639978364659,
+        0.019774667741502088,
+        0.9997490368105548
+      ]
+    },
+    "base_link->lidar_link": {
+      "stamp_ns": 0,
+      "translation": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "base_link->camera_optical_frame": {
+      "stamp_ns": 0,
+      "translation": [
+        0.085,
+        0.0,
+        0.015
+      ],
+      "quaternion_xyzw": [
+        -0.5,
+        0.5,
+        -0.5000000000000001,
+        0.5000000000000001
+      ]
+    },
+    "base_link->optical_flow_optical_frame": {
+      "stamp_ns": 0,
+      "translation": [
+        0.025,
+        0.0,
+        -0.23
+      ],
+      "quaternion_xyzw": [
+        -0.7071067811865475,
+        0.7071067811865475,
+        -5.551115123125783e-17,
+        5.551115123125783e-17
+      ]
+    }
+  },
+  "loop_closure_events": 0,
+  "counts": {
+    "map": 142,
+    "scan": 1387,
+    "odom": 13489,
+    "health": 1489,
+    "ready_checks": 143,
+    "checks": 150
+  },
+  "ages": {
+    "scan_age_sim_s": 0.05,
+    "scan_age_wall_s": 0.03038758200000302,
+    "odom_age_sim_s": 0.01,
+    "odom_age_wall_s": 0.008656304999931308,
+    "map_age_sim_s": 0.55,
+    "map_age_wall_s": 0.47316270800001803
+  },
+  "reasons": [],
+  "map_observed_hz_wall": 0.999962908850982,
+  "ready_observed": true,
+  "pass": true
+}

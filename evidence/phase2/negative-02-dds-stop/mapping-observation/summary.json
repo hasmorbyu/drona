@@ -1,0 +1,88 @@
+{
+  "ready": false,
+  "scope": "Operational observation health only, not map accuracy or mission safety verdict",
+  "clock_ns": 58750000000,
+  "clock_reset": false,
+  "localization_ready": false,
+  "localization_message": "DEGRADED: PX4 local position missing/stale",
+  "map_seen": true,
+  "map_age_sim_s": 16.35,
+  "scan_fresh": true,
+  "tf_valid": false,
+  "frames": {
+    "odom->base_link": {
+      "error": "stale/unaligned transform"
+    },
+    "map->odom": {
+      "error": "stale/unaligned transform"
+    },
+    "base_link->lidar_link": {
+      "stamp_ns": 0,
+      "translation": [
+        0.0,
+        0.0,
+        0.1
+      ],
+      "quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "base_link->camera_optical_frame": {
+      "stamp_ns": 0,
+      "translation": [
+        0.085,
+        0.0,
+        0.015
+      ],
+      "quaternion_xyzw": [
+        -0.5,
+        0.5,
+        -0.5000000000000001,
+        0.5000000000000001
+      ]
+    },
+    "base_link->optical_flow_optical_frame": {
+      "stamp_ns": 0,
+      "translation": [
+        0.025,
+        0.0,
+        -0.23
+      ],
+      "quaternion_xyzw": [
+        -0.7071067811865475,
+        0.7071067811865475,
+        -5.551115123125783e-17,
+        5.551115123125783e-17
+      ]
+    }
+  },
+  "loop_closure_events": 0,
+  "counts": {
+    "map": 58,
+    "scan": 588,
+    "odom": 3865,
+    "health": 645,
+    "ready_checks": 40,
+    "checks": 65
+  },
+  "ages": {
+    "scan_age_sim_s": 0.05,
+    "scan_age_wall_s": 0.04631781499983845,
+    "odom_age_sim_s": 16.330000000000002,
+    "odom_age_wall_s": 17.102188365000075,
+    "map_age_sim_s": 16.35,
+    "map_age_wall_s": 0.033187756999723206
+  },
+  "reasons": [
+    "odom missing/stale/unaligned",
+    "map missing/stale/unaligned",
+    "localization unhealthy: DEGRADED: PX4 local position missing/stale",
+    "TF tree incomplete/stale"
+  ],
+  "map_observed_hz_wall": 1.0000087666908835,
+  "ready_observed": true,
+  "pass": true
+}

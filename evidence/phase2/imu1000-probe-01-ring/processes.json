@@ -1,0 +1,136 @@
+[
+  {
+    "name": "runtime",
+    "pid": 76686,
+    "command": [
+      "/usr/bin/python3",
+      "infra/run_gps_denied.py",
+      "--world",
+      "m06_ring",
+      "--duration",
+      "390.0",
+      "--evidence",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/runtime",
+      "--headless"
+    ]
+  },
+  {
+    "name": "physics-evaluator",
+    "pid": 76747,
+    "command": [
+      "/usr/bin/python3",
+      "tests/evaluate_physics.py",
+      "--partition",
+      "drona_phase2_76686",
+      "--world",
+      "m06_ring",
+      "--model",
+      "drona_quad_0",
+      "--duration",
+      "330.0",
+      "--output",
+      "/home/hasmorbyu/Projects/drona/evidence/evaluator/phase2/imu1000-probe-01-ring"
+    ]
+  },
+  {
+    "name": "dds-agent",
+    "pid": 76748,
+    "command": [
+      "/home/hasmorbyu/Projects/drona/.cache/dds/agent-build/MicroXRCEAgent",
+      "udp4",
+      "-p",
+      "8888"
+    ]
+  },
+  {
+    "name": "sensor-bridge",
+    "pid": 76750,
+    "command": [
+      "ros2",
+      "run",
+      "ros_gz_bridge",
+      "parameter_bridge",
+      "--ros-args",
+      "-p",
+      "config_file:=/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/observation-bridge.yaml",
+      "-p",
+      "use_sim_time:=true"
+    ]
+  },
+  {
+    "name": "sensor-validation",
+    "pid": 76754,
+    "command": [
+      "/usr/bin/python3",
+      "tests/sensor_health.py",
+      "--phase2-optical-frames",
+      "--duration",
+      "12",
+      "--output",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/sensor-health.json"
+    ]
+  },
+  {
+    "name": "localization",
+    "pid": 76759,
+    "command": [
+      "bash",
+      "-c",
+      "source \"$1\"; shift; exec \"$@\"",
+      "drona-ros",
+      "/home/hasmorbyu/Projects/drona/.cache/ros_ws/install/local_setup.bash",
+      "/usr/bin/python3",
+      "localization/px4_odometry.py",
+      "--calibration",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/runtime/vehicle_manifest.json",
+      "--evidence",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/localization"
+    ]
+  },
+  {
+    "name": "slam",
+    "pid": 76760,
+    "command": [
+      "/usr/bin/python3",
+      "mapping/start_slam.py",
+      "--evidence",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/mapping"
+    ]
+  },
+  {
+    "name": "mapping-monitor",
+    "pid": 76761,
+    "command": [
+      "bash",
+      "-c",
+      "source \"$1\"; shift; exec \"$@\"",
+      "drona-ros",
+      "/home/hasmorbyu/Projects/drona/.cache/ros_ws/install/local_setup.bash",
+      "/usr/bin/python3",
+      "mapping/monitor.py",
+      "--duration",
+      "330.0",
+      "--output",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/mapping-observation"
+    ]
+  },
+  {
+    "name": "development-pilot",
+    "pid": 76764,
+    "command": [
+      "/home/hasmorbyu/Projects/drona/.cache/px4-venv/bin/python",
+      "infra/flight_gps_denied.py",
+      "--launch",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/runtime/launch.json",
+      "--output",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/flight",
+      "--execute-sitl-flight",
+      "--mapping-health",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/mapping-observation/status.json",
+      "--sensor-health",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/imu1000-probe-01-ring/sensor-health.json",
+      "--maneuvers",
+      "/home/hasmorbyu/Projects/drona/tests/development/m06_ring.json"
+    ]
+  }
+]

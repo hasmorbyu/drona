@@ -86,3 +86,31 @@ The gate requires valid attitude, velocity, position, vertical estimates and
 active horizontal/absolute aiding, and rejects GNSS innovation and accelerometer
 faults. A grounded GNSS-aided sample is distinguishable from fake-only position;
 this is not a GPS-denied estimator acceptance rule for Phase 2.
+# Phase 2 verification
+
+The owner authorised localisation/mapping only. Run `make check` from the sourced
+native Lyrical environment for unit, geometry, firebreak and failure-detector
+regressions. Fixtures are not flight evidence. `tests/phase2_ros_node_check.py`
+additionally initializes actual ROS nodes in an isolated test domain74.
+
+Actual owned flights use `run_phase2.py`; see `mapping/README.md`. For a completed
+run, evaluate with:
+
+```sh
+python3 tests/phase2_metrics.py --run evidence/phase2/RUN \
+  --evaluator evidence/evaluator/phase2/RUN \
+  --thresholds tests/phase2_acceptance.json \
+  --output evidence/evaluator/phase2/RUN/accuracy.json
+python3 tests/phase2_visuals.py --run evidence/phase2/RUN \
+  --evaluator evidence/evaluator/phase2/RUN
+```
+
+Replace RUN with the actual fresh run name. Accuracy requires full-flight truth
+coverage, actual completion events for every prescribed development maneuver,
+no forbidden estimator aiding and the frozen numeric criteria. Runtime PASS and
+calibration-only results are insufficient. World geometry and physical truth are
+read only by evaluator tools; their outputs never feed flight or SLAM.
+
+`tests/phase2_fault_check.py` separately verifies expected low-texture/DDS-loss
+refusal or landing; the original runtime FAIL stays unchanged. Actual camera
+captures and Gazebo-window screenshots are visual evidence, never accuracy gates.

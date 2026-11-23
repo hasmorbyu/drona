@@ -1,0 +1,64 @@
+{
+  "profile": "gps_denied",
+  "commands": [
+    [
+      "gz",
+      "sim",
+      "-r",
+      "-s",
+      "--seed",
+      "71",
+      "-v",
+      "3",
+      "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/probe-05/m01_straight.sdf",
+      "--headless-rendering"
+    ],
+    [
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4",
+      "-d",
+      "/home/hasmorbyu/Projects/drona/.cache/PX4-Autopilot/build/px4_sitl_default/etc"
+    ]
+  ],
+  "pids": [
+    48970,
+    48971
+  ],
+  "partition": "drona_phase2_48944",
+  "ros_domain": 72,
+  "world": "m01_straight",
+  "seed": 71,
+  "world_file": "/home/hasmorbyu/Projects/drona/evidence/phase2/px4/probe-05/m01_straight.sdf",
+  "world_sha256": "ec3ec8f7a3bf1891666da7e772e01feec9badbf08318771d2b92bf6f15f590e3",
+  "model_sha256": "a1633a05af7956a7368ce7012cb38077db2c94153f833da65617d890c930915c",
+  "effective_px4_parameters": {
+    "SYS_HAS_GPS": 0,
+    "SIM_GPS_USED": 0,
+    "EKF2_GPS_CTRL": 0,
+    "EKF2_EV_CTRL": 0,
+    "EKF2_AGP_CTRL": 0,
+    "EKF2_OF_CTRL": 1,
+    "EKF2_OF_QMIN": 1,
+    "EKF2_OF_QMIN_GND": 1,
+    "EKF2_RNG_CTRL": 2,
+    "EKF2_HGT_REF": 2,
+    "EKF2_MIN_RNG": 0.03,
+    "EKF2_OF_POS_X": 0.025,
+    "EKF2_OF_POS_Z": 0.045,
+    "EKF2_RNG_POS_Z": 0.045,
+    "SENS_FLOW_MINHGT": 0.02,
+    "UXRCE_DDS_SYNCT": 0,
+    "MPC_THR_HOVER": 0.5,
+    "COM_RC_IN_MODE": 4,
+    "COM_RCL_EXCEPT": 4,
+    "CA_ROTOR0_PX": 0.095,
+    "CA_ROTOR0_PY": 0.095,
+    "CA_ROTOR1_PX": -0.095,
+    "CA_ROTOR1_PY": -0.095,
+    "CA_ROTOR2_PX": 0.095,
+    "CA_ROTOR2_PY": -0.095,
+    "CA_ROTOR3_PX": -0.095,
+    "CA_ROTOR3_PY": 0.095
+  },
+  "development_baseline": "GPS-denied sensor-only Phase2; no GNSS or external-pose aiding; no mission autonomy",
+  "warning": "Started processes only; no readiness or flight claim"
+}

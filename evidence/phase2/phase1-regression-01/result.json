@@ -1,0 +1,117 @@
+{
+  "profile": "GNSS-assisted Phase1 simulator development regression; not GPS-denied acceptance",
+  "pass": true,
+  "errors": [],
+  "fallback_child_cleanup": [],
+  "assessment": {
+    "profile": "GNSS-assisted Phase1 simulator development regression; not GPS-denied acceptance",
+    "pass": true,
+    "checks": {
+      "owned_gnss_phase1_profile": true,
+      "pilot_exit_zero": true,
+      "actual_completed_flight_record": true,
+      "sensor_probe_passed": true,
+      "fresh_final_disarm": true,
+      "fresh_final_ground": true,
+      "gnss_aiding_observed": true,
+      "evaluator_identity_and_records": true,
+      "physical_takeoff": true,
+      "physical_translation": true,
+      "physical_yaw": true,
+      "physical_return_to_ground": true,
+      "complete_flight_truth_coverage": true
+    },
+    "observed": {
+      "pilot_exit_code": 0,
+      "sensor_probe_exit_code": 0,
+      "final_pilot_record": {
+        "wall_elapsed": 78.92293645299924,
+        "phase": "land",
+        "result": "PASS_PX4_FLIGHT_SEQUENCE",
+        "limitations": "No truth comparison or sensor acceptance inferred"
+      },
+      "truth_samples": 691,
+      "max_physical_rise_m": 1.2496348891707,
+      "max_physical_xy_displacement_m": 0.4537742371070296,
+      "physical_yaw_excursion_rad": 0.6421701218494171,
+      "final_physical_height_above_initial_m": -1.4900856534771911e-08,
+      "truth_maximum_gap_sim_s": 0.11700000000000443,
+      "matched_flight_position_fraction": 1.0,
+      "flight_source_start_sim_s": 19.2,
+      "flight_source_end_sim_s": 72.203
+    },
+    "failed_checks": []
+  },
+  "duration_wall_s": 81.78067748600006,
+  "interrupted_by": null,
+  "processes": [
+    {
+      "name": "runtime",
+      "pid": 70264,
+      "command": [
+        "/usr/bin/python3",
+        "infra/run_sim.py",
+        "--world",
+        "test_chamber",
+        "--headless",
+        "--duration",
+        "210",
+        "--evidence",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/phase1-regression-01/runtime"
+      ],
+      "exit_code": 130
+    },
+    {
+      "name": "physics-evaluator",
+      "pid": 70294,
+      "command": [
+        "/usr/bin/python3",
+        "tests/evaluate_physics.py",
+        "--partition",
+        "drona_phase1_70264",
+        "--world",
+        "test_chamber",
+        "--model",
+        "drona_quad_0",
+        "--duration",
+        "190",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/evaluator/phase2/phase1-regression-01"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "sensor-probe",
+      "pid": 70295,
+      "command": [
+        "/usr/bin/python3",
+        "tests/run_sensor_probe.py",
+        "--partition",
+        "drona_phase1_70264",
+        "--world",
+        "test_chamber",
+        "--ros-domain",
+        "71",
+        "--duration",
+        "12",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/phase1-regression-01/sensors"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "development-pilot",
+      "pid": 70296,
+      "command": [
+        "/home/hasmorbyu/Projects/drona/.cache/px4-venv/bin/python",
+        "infra/flight_probe.py",
+        "--execute-sitl-flight",
+        "--launch",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/phase1-regression-01/runtime/launch.json",
+        "--output",
+        "/home/hasmorbyu/Projects/drona/evidence/phase2/phase1-regression-01/flight"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

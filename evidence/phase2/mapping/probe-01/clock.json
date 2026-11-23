@@ -1,0 +1,9 @@
+{
+  "scope": "Raw sensor-estimator DDS/clock only; no flight or mapping verdict",
+  "samples": [],
+  "flags": [],
+  "local_positions": [],
+  "matching_sim_clock": false,
+  "skew_min_s": null,
+  "skew_max_s": null
+}

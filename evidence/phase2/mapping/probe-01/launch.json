@@ -1,0 +1,32 @@
+{
+  "commands": [
+    [
+      ".cache/dds/agent-build/MicroXRCEAgent",
+      "udp4",
+      "-p",
+      "8888"
+    ],
+    [
+      "ros2",
+      "run",
+      "ros_gz_bridge",
+      "parameter_bridge",
+      "--ros-args",
+      "-p",
+      "config_file:=/home/hasmorbyu/Projects/drona/interfaces/ros_gz_bridge.yaml",
+      "-p",
+      "use_sim_time:=true"
+    ],
+    [
+      "bash",
+      "-c",
+      "source .cache/ros_ws/install/local_setup.bash; exec python3 localization/px4_odometry.py --calibration simulation/phase2/vehicle_manifest.json --evidence evidence/phase2/mapping/probe-01/adapter"
+    ]
+  ],
+  "pids": [
+    40825,
+    40826,
+    40827
+  ],
+  "partition": "drona_phase2_39820"
+}

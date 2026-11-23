@@ -1,0 +1,13 @@
+{
+  "ready": false,
+  "message": "DEGRADED: PX4 estimator reset; restart localisation and SLAM with a clean map",
+  "level": 2,
+  "received": 9334,
+  "published": 8245,
+  "rejected": 1089,
+  "clock_ns": 96364000000,
+  "clock_skew_min_s": -0.004,
+  "clock_skew_max_s": 0.008,
+  "reset_counter": 9,
+  "latched_fault": "PX4 estimator reset; restart localisation and SLAM with a clean map"
+}

@@ -1,0 +1,7 @@
+usage: run_phase2.py [-h]
+                     [--world {test_chamber,m01_straight,m02_l_bend,m03_t_junction,m06_ring,m08_symmetric}]
+                     [--duration DURATION] --output OUTPUT [--headless]
+                     [--low-texture] [--execute-development-flight]
+                     [--maneuvers MANEUVERS] [--check] [--require-offline]
+                     [--inject-fault {dds-stop}]
+run_phase2.py: error: offline verification requires only loopback and no external route

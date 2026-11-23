@@ -1,0 +1,55 @@
+{
+  "scope": "EVALUATOR_ONLY expected-negative Phase2 test; not a normal flight PASS",
+  "kind": "low-texture",
+  "runtime_pass": false,
+  "expected_negative_pass": true,
+  "pass": true,
+  "checks": {
+    "runtime_retains_failure": true,
+    "gps_denied_profile": true,
+    "low_texture_scene_selected": true,
+    "sufficient_actual_flow_records": true,
+    "all_flow_below_quality_gate": true,
+    "all_observed_heartbeats_unarmed": true,
+    "no_maneuver_completed": true,
+    "initial_no_gnss_parameters_verified": true
+  },
+  "observed": {
+    "pilot_records": 4804,
+    "heartbeat_records": 39,
+    "maneuvers_completed": 0,
+    "armed_heartbeat_records": 0,
+    "flow_records": 730,
+    "valid_quality_records": 730,
+    "minimum_flow_quality": 0,
+    "maximum_flow_quality": 0,
+    "initial_parameter_verification": {
+      "pass": true,
+      "actual": {
+        "SYS_HAS_GPS": 0,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_EV_CTRL": 0,
+        "EKF2_AGP_CTRL": 0,
+        "EKF2_OF_CTRL": 1,
+        "EKF2_RNG_CTRL": 2,
+        "UXRCE_DDS_SYNCT": 0,
+        "SIM_GPS_USED": 0,
+        "EKF2_HGT_REF": 2,
+        "EKF2_OF_QMIN": 100,
+        "EKF2_OF_QMIN_GND": 100,
+        "EKF2_MIN_RNG": 0.2750000059604645,
+        "EKF2_OF_POS_X": 0.02500000037252903,
+        "EKF2_OF_POS_Z": 0.23000000417232513,
+        "EKF2_RNG_POS_Z": 0.04500000178813934
+      },
+      "errors": {}
+    }
+  },
+  "failed_checks": [],
+  "run": "/home/hasmorbyu/Projects/drona/evidence/phase2/negative-03-current-low-texture",
+  "input_sha256": {
+    "runtime": "ad6254dfab9cc1c287c41c9e657c8306c01a7e8f2b65fb7c782c0caa594d0cbb",
+    "launch": "10781e543367c7a42ee21c11b3155812c709ab8c2c9d9e739e7931c83ff0cb21",
+    "pilot": "a7ac070504b2352367c59615d95719e7560501a1bf15f78c1857718e0acb39f2"
+  }
+}

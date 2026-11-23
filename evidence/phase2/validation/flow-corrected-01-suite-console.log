@@ -1,0 +1,15 @@
+Starting flow-corrected-01-m01 (fresh Phase2 component run)
+flow-corrected-01-m01: PASS
+Starting flow-corrected-01-m02 (fresh Phase2 component run)
+flow-corrected-01-m02: PASS
+Starting flow-corrected-01-m03 (fresh Phase2 component run)
+flow-corrected-01-m03: PASS
+Starting flow-corrected-01-m06 (fresh Phase2 component run)
+flow-corrected-01-m06: PASS
+Starting flow-corrected-01-m08 (fresh Phase2 component run)
+flow-corrected-01-m08: FAIL (preserved)
+{
+  "status": "FAIL",
+  "pass": false,
+  "aggregate": "/home/hasmorbyu/Projects/drona/evidence/evaluator/phase2/flow-corrected-01-suite.json"
+}

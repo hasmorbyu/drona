@@ -1,6 +1,6 @@
 # DRONA — Self-contained Coding-Agent Handoff (v1.0)
 
-**Instruction to lead coding agent:** Read `AGENTS.md`, all files in `docs/`, and the three original reference attachments. The complete product and six-phase roadmap are supplied now so architecture is consistent from the start. **ONLY PHASE 1 IS AUTHORISED.** No end-to-end bulk implementation and no later-phase feature development. After completing and verifying Phase 1, STOP for owner approval.
+**Instruction to lead coding agent:** Read `AGENTS.md`, all files in `docs/`, and the three original reference attachments. The complete product and six-phase roadmap are supplied now so architecture is consistent from the start. **PHASE 1 IS VERIFIED; PHASE 2 WAS AUTHORISED ON 22 NOVEMBER 2026 AND IS NOW IMPLEMENTED/VERIFIED WITHIN DOCUMENTED SIMULATION LIMITS. AWAITING OWNER REVIEW.** No end-to-end bulk implementation or Phases3–6 feature development. Stop after Phase2 verification for owner review. No Git commit/push/GitHub write without explicit owner permission.
 
 ## Product mission
 Build DRONA, a realistic, offline-capable digital twin and software testbench for NIDAR AirMouse, an autonomous GPS-denied indoor drone that maps an initially unknown ≤15×15 m covered arena, locates up to six survivors by grid box, provides live map and video in the designated GCS, and returns/exits through the same entry. The competition requires corridors ≥1 m clear, standard rooms 2×2 m, clearance ≥8 ft, launch area 2×2 ft, mission ≤30 min after takeoff, setup ≤5 min, no external network, no manual navigation/tagging, and start/abort-only operator actions. Actual competition rules are in `reference/Nidar_Airmouse_Project_Req.txt`; they override illustrative defaults.
@@ -17,8 +17,8 @@ Build DRONA, a realistic, offline-capable digital twin and software testbench fo
 Gazebo physical truth + sensors → PX4 SITL and ROS sensor bridge → state odometry / SLAM Toolbox occupancy map → mission manager → one selected exploration policy → shared A* → bounded safety-guidance → PX4 offboard control. Camera → survivor detector → 3D-relative location/grid association → live GCS. Simulator ground truth → physically and logically separate test evaluator only. `docs/ARCHITECTURE.md` defines message/frame and failure contracts.
 
 ## Phase roadmap, dependencies and verification
-1. **Simulation foundation (ONLY AUTHORISED):** inspect system; prove or reject native compatible PX4/Gazebo/ROS setup; fall back to isolated supported stack if needed; launch stock PX4 x500, then configurable generic quadrotor and simple worlds, simulated horizontal LiDAR/camera/optical-flow/down-range interfaces. Prove arming (test-only), takeoff, hover, bounded translation, turn, landing, Gazebo/PX4/QGC connectivity, sensor topics, simulation time, restart/cleanup. Tests and evidence mandatory. No SLAM/navigation/dual-algorithm code.
-2. **GPS-denied mapping (NOT authorised):** realistic non-GPS sensing, EKF2, bridge, TF and SLAM Toolbox; mapping across varied basic mazes with no privileged pose.
+1. **Simulation foundation (VERIFIED):** inspect system; prove or reject native compatible PX4/Gazebo/ROS setup; fall back to isolated supported stack if needed; launch stock PX4 x500, then configurable generic quadrotor and simple worlds, simulated horizontal LiDAR/camera/optical-flow/down-range interfaces. Prove arming (test-only), takeoff, hover, bounded translation, turn, landing, Gazebo/PX4/QGC connectivity, sensor topics, simulation time, restart/cleanup. Tests and evidence mandatory. No SLAM/navigation/dual-algorithm code.
+2. **GPS-denied mapping (IMPLEMENTED / VERIFIED; awaiting owner review):** realistic non-GPS sensing, EKF2, bridge, TF and SLAM Toolbox; mapping across varied basic mazes with no privileged pose.
 3. **Shared navigation (NOT authorised):** occupancy-grid A*, clearance envelopes, velocity/trajectory controller, blocked-path recovery, mission safety interface and controlled goal tests.
 4. **Dual exploration (NOT authorised):** implement Frontier and faithful V7 behind frozen strategy interface; known/unknown/loop maze tests, randomized scenarios and paired runs.
 5. **Rescue mission (NOT authorised):** onboard survivor detection/localisation, dedup, 2D grid tagging, QGC integrated map/video/status, return/exit, mission management and time/battery failsafes.
@@ -52,3 +52,23 @@ Confirmed choices are authoritative; substitute versions/hardware defaults only 
 
 ## Implementation checkpoint update — 19 November 2026
 Phase1 foundation is implemented and verified on the experimentally tested native stack. Read docs/PHASE1_REPORT.md, docs/TESTING.md and docs/DECISIONS.md before resuming. The system is stopped for owner review; Phase2 is NOT authorised. Development flights use simulated GNSS; no GPS-denied autonomy or physical flight readiness is claimed.
+
+## Current authorisation — 22 November 2026
+Owner explicitly authorised Phase2 localisation/mapping, superseding the earlier Phase1-only handoff boundary. Phases3–6 are not authorised. No Git commit/push/GitHub write without a separate explicit owner request. interfaces/phase2.md is the current integration contract.
+
+## Phase 2 verification handoff
+Read docs/PHASE2_REPORT.md before resuming. The current five-world matrix, current
+negative safety tests, combined offline mapping/yaw flight, original Phase1 actual
+regression,180 static/unit tests, actual ROS reset/convergence fixtures, SDF and
+integrity checks pass within stated simulation limits. Source truth remains
+evaluator-only; no SLAM feedback enters EKF2. Sensor model/calibration changes and
+all earlier failures are documented. This does not certify safe autonomous flight
+or physical hardware. No Phase3 code was implemented. STOP pending explicit
+owner Phase3 approval. Never stage/commit/push/write to GitHub without a separate
+explicit owner request; no automatic checkpoint was created.
+
+
+## Phase 2 checkpoint permission — 23 November 2026
+Owner requested a local Phase2 commit before continuing Phase3. This checkpoint
+contains only verified Phase2 implementation/documentation/evidence. Phase3 work
+is excluded; no GitHub push is authorised.

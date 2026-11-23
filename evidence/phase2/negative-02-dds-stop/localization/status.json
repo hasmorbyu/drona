@@ -1,0 +1,13 @@
+{
+  "ready": false,
+  "message": "DEGRADED: PX4 local position missing/stale",
+  "level": 2,
+  "received": 3938,
+  "published": 3865,
+  "rejected": 73,
+  "clock_ns": 59476000000,
+  "clock_skew_min_s": -0.005,
+  "clock_skew_max_s": 0.008,
+  "reset_counter": 9,
+  "latched_fault": null
+}

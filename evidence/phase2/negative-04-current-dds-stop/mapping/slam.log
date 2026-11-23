@@ -1,0 +1,24 @@
+[INFO] [launch]: All log files can be found below /home/hasmorbyu/.ros/log/2026-11-23-00-15-57-032473-Vella-85186
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [85435]
+[async_slam_toolbox_node-1] [INFO] [1795373157.346596915] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1795373157.503664349] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1795373157.526028560] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1795373157.526133568] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1795373157.570968451] [slam_toolbox]: Activating
+[async_slam_toolbox_node-1] [INFO] [1795373163.396098684] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 2.400 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795373165.911978929] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 4.900 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] Registering sensor: [Custom Described Lidar : lidar_link]
+[async_slam_toolbox_node-1] [INFO] [1795373206.110304145] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 43.600 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795373208.716075211] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 46.100 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795373211.401365813] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 48.700 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795373214.001124852] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 51.200 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795373216.604202863] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 53.700 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795373219.305013154] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 56.300 for reason 'discarding message because the queue is full'
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [async_slam_toolbox_node-1]: sending signal 'SIGINT' to process[async_slam_toolbox_node-1]
+[async_slam_toolbox_node-1] [INFO] [1795373221.121916502] [rclcpp]: signal_handler(signum=2)
+[async_slam_toolbox_node-1] Unregistering sensor: Custom Described Lidar : lidar_link
+[async_slam_toolbox_node-1] [WARN] [1795373221.128756507] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(3) in destructor
+[ERROR] [async_slam_toolbox_node-1]: process has died [pid 85435, exit code -2, cmd '/opt/ros/lyrical/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /tmp/launch_params_1kasf7dk --params-file /tmp/launch_params_gt170bho'].

@@ -1,0 +1,12 @@
+{
+  "unchanged": true,
+  "before_packages": 3278,
+  "after_packages": 3278,
+  "before_sha256": "52280e9a24c0c67ec14c2510826db22184213ea4b299c9b885bbf8d351a1ba5d",
+  "after_sha256": "52280e9a24c0c67ec14c2510826db22184213ea4b299c9b885bbf8d351a1ba5d",
+  "changed_lines": {
+    "removed": [],
+    "added": []
+  },
+  "scope": "Identical dpkg Package+Version format, matching original audit; private project builds do not install host packages"
+}

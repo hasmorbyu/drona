@@ -1,0 +1,22 @@
+{
+  "ready": true,
+  "message": "READY",
+  "level": 0,
+  "received": 18029,
+  "published": 17731,
+  "rejected": 93,
+  "clock_ns": 182360000000,
+  "clock_skew_min_s": -0.005,
+  "clock_skew_max_s": 0.009000000000000001,
+  "reset_counter": 9,
+  "latched_fault": null,
+  "initializing_samples": 205,
+  "initialization": {
+    "minimum_clock_sim_s": 5.0,
+    "required_continuous_health_sim_s": 2.0,
+    "candidate_reset_counter": 9,
+    "candidate_start_source_ns": 2952000000,
+    "latest_validated_source_ns": 5000000000,
+    "continuous_health_sim_s": 2.048
+  }
+}

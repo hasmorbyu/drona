@@ -1,0 +1,12 @@
+test_process_group_descendant_blocks_continuation_even_after_launcher_exits (test_phase2_suite.CleanupGateChecks.test_process_group_descendant_blocks_continuation_even_after_launcher_exits) ... ok
+test_simulator_detection_matches_arguments_not_incidental_text (test_phase2_suite.CleanupGateChecks.test_simulator_detection_matches_arguments_not_incidental_text) ... ok
+test_only_one_sigint_reaches_owned_root_even_for_repeated_termination (test_phase2_suite.CooperativeStopChecks.test_only_one_sigint_reaches_owned_root_even_for_repeated_termination) ... ok
+test_stop_before_spawn_is_forwarded_after_child_is_owned (test_phase2_suite.CooperativeStopChecks.test_stop_before_spawn_is_forwarded_after_child_is_owned) ... ok
+test_existing_even_empty_run_or_evaluator_and_sidecars_are_preserved (test_phase2_suite.SuitePlanChecks.test_existing_even_empty_run_or_evaluator_and_sidecars_are_preserved) ... ok
+test_fixed_five_component_worlds_have_manual_plans_and_separate_outputs (test_phase2_suite.SuitePlanChecks.test_fixed_five_component_worlds_have_manual_plans_and_separate_outputs) ... ok
+test_prefix_cannot_escape_evidence_or_create_shell_fragments (test_phase2_suite.SuitePlanChecks.test_prefix_cannot_escape_evidence_or_create_shell_fragments) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+OK

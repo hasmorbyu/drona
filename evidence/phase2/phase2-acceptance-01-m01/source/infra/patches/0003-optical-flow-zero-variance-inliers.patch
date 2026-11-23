@@ -1,0 +1,13 @@
+--- a/src/flow_opencv.cpp
++++ b/src/flow_opencv.cpp
+@@ -159,8 +159,8 @@
+ 					float temp_flow_y = features_current[i].y - features_previous[i].y;
+ 					//check if inside confidence interval
+ 
+-					if (fabsf(temp_flow_x - pixel_flow_x_mean) < pixel_flow_x_stddev * confidence_multiplier &&
+-					    fabsf(temp_flow_y - pixel_flow_y_mean) < pixel_flow_y_stddev * confidence_multiplier) {
++					if (fabsf(temp_flow_x - pixel_flow_x_mean) <= pixel_flow_x_stddev * confidence_multiplier &&
++					    fabsf(temp_flow_y - pixel_flow_y_mean) <= pixel_flow_y_stddev * confidence_multiplier) {
+ 						temp_flow_x_mean += temp_flow_x;
+ 						temp_flow_y_mean += temp_flow_y;
+ 						meancount++;

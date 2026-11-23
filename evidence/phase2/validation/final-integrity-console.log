@@ -1,0 +1,103 @@
+{
+  "scope": "Read-only current Phase2 release provenance; no Git mutations",
+  "pass": true,
+  "errors": [],
+  "suite_source_mismatches": [],
+  "runs": {
+    "phase2-acceptance-01-m01": {
+      "source_mismatches": [],
+      "model_matches_suite": true,
+      "cleanup": {
+        "pass": true,
+        "live_processes": [],
+        "occupied_udp_ports": [],
+        "launch_lock_free": true,
+        "errors": []
+      }
+    },
+    "phase2-acceptance-01-m02": {
+      "source_mismatches": [],
+      "model_matches_suite": true,
+      "cleanup": {
+        "pass": true,
+        "live_processes": [],
+        "occupied_udp_ports": [],
+        "launch_lock_free": true,
+        "errors": []
+      }
+    },
+    "phase2-acceptance-01-m03": {
+      "source_mismatches": [],
+      "model_matches_suite": true,
+      "cleanup": {
+        "pass": true,
+        "live_processes": [],
+        "occupied_udp_ports": [],
+        "launch_lock_free": true,
+        "errors": []
+      }
+    },
+    "phase2-acceptance-01-m06": {
+      "source_mismatches": [],
+      "model_matches_suite": true,
+      "cleanup": {
+        "pass": true,
+        "live_processes": [],
+        "occupied_udp_ports": [],
+        "launch_lock_free": true,
+        "errors": []
+      }
+    },
+    "phase2-acceptance-01-m08": {
+      "source_mismatches": [],
+      "model_matches_suite": true,
+      "cleanup": {
+        "pass": true,
+        "live_processes": [],
+        "occupied_udp_ports": [],
+        "launch_lock_free": true,
+        "errors": []
+      }
+    },
+    "negative-03-current-low-texture": {
+      "source_mismatches": [],
+      "model_matches_suite": true,
+      "cleanup": {
+        "pass": true,
+        "live_processes": [],
+        "occupied_udp_ports": [],
+        "launch_lock_free": true,
+        "errors": []
+      }
+    },
+    "negative-04-current-dds-stop": {
+      "source_mismatches": [],
+      "model_matches_suite": true,
+      "cleanup": {
+        "pass": true,
+        "live_processes": [],
+        "occupied_udp_ports": [],
+        "launch_lock_free": true,
+        "errors": []
+      }
+    },
+    "offline-05-current-mapping-yaw": {
+      "source_mismatches": [],
+      "model_matches_suite": true,
+      "cleanup": {
+        "pass": true,
+        "live_processes": [],
+        "occupied_udp_ports": [],
+        "launch_lock_free": true,
+        "errors": []
+      }
+    }
+  },
+  "reference_mismatches": [],
+  "phase1_original_assets_unchanged": true,
+  "packages_byte_identical": true,
+  "package_inventory_sha256": "52280e9a24c0c67ec14c2510826db22184213ea4b299c9b885bbf8d351a1ba5d",
+  "head": "f6191f6768d2f74d909f7acfbcf097c18a659ab9",
+  "staged_paths": [],
+  "git_diff_check_pass": true
+}

@@ -1,0 +1,100 @@
+{
+  "scope": "Read-only PX4 sensor/health probe; no flight verdict",
+  "counts": {
+    "ATTITUDE": 201,
+    "LOCAL_POSITION_NED": 197,
+    "OPTICAL_FLOW_RAD": 197,
+    "DISTANCE_SENSOR": 197,
+    "HEARTBEAT": 10,
+    "ESTIMATOR_STATUS": 197,
+    "STATUSTEXT": 3
+  },
+  "latest": {
+    "ATTITUDE": {
+      "mavpackettype": "ATTITUDE",
+      "time_boot_ms": 13696,
+      "roll": 6.308085175987799e-06,
+      "pitch": -3.5626828321255744e-05,
+      "yaw": 1.6155098676681519,
+      "rollspeed": 0.0001668667100602761,
+      "pitchspeed": -6.147345993667841e-05,
+      "yawspeed": -0.00021945891785435379
+    },
+    "LOCAL_POSITION_NED": {
+      "mavpackettype": "LOCAL_POSITION_NED",
+      "time_boot_ms": 13684,
+      "x": -3.4553930163383484e-05,
+      "y": 0.0002886566217057407,
+      "z": -0.19021865725517273,
+      "vx": -0.00014250715321395546,
+      "vy": 0.0004650194605346769,
+      "vz": 0.00029156540404073894
+    },
+    "OPTICAL_FLOW_RAD": {
+      "mavpackettype": "OPTICAL_FLOW_RAD",
+      "time_usec": 13700000,
+      "sensor_id": 0,
+      "integration_time_us": 40000,
+      "integrated_x": 0.0,
+      "integrated_y": 0.0,
+      "integrated_xgyro": 2.450627789585269e-06,
+      "integrated_ygyro": -1.361160570922948e-07,
+      "integrated_zgyro": -3.6757489851879654e-07,
+      "temperature": 0,
+      "quality": 0,
+      "time_delta_distance_us": 0,
+      "distance": 0.14831842482089996
+    },
+    "DISTANCE_SENSOR": {
+      "mavpackettype": "DISTANCE_SENSOR",
+      "time_boot_ms": 13697,
+      "min_distance": 2,
+      "max_distance": 600,
+      "current_distance": 14,
+      "type": 0,
+      "id": 0,
+      "orientation": 25,
+      "covariance": 0,
+      "horizontal_fov": 0.0,
+      "vertical_fov": 0.0,
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "signal_quality": 0
+    },
+    "HEARTBEAT": {
+      "mavpackettype": "HEARTBEAT",
+      "type": 2,
+      "autopilot": 12,
+      "base_mode": 29,
+      "custom_mode": 50593792,
+      "system_status": 0,
+      "mavlink_version": 3
+    },
+    "ESTIMATOR_STATUS": {
+      "mavpackettype": "ESTIMATOR_STATUS",
+      "time_usec": 13716000,
+      "flags": 175,
+      "vel_ratio": null,
+      "pos_horiz_ratio": null,
+      "pos_vert_ratio": 0.0064673470333218575,
+      "mag_ratio": 0.0003846068284474313,
+      "hagl_ratio": null,
+      "tas_ratio": null,
+      "pos_horiz_accuracy": 0.01175311766564846,
+      "pos_vert_accuracy": 0.10005934536457062
+    },
+    "STATUSTEXT": {
+      "mavpackettype": "STATUSTEXT",
+      "severity": 4,
+      "text": "Preflight Fail: No connection to the GCS",
+      "id": 2,
+      "chunk_seq": 0
+    }
+  },
+  "flow_quality_max": 0,
+  "flow_positive_samples": 0
+}

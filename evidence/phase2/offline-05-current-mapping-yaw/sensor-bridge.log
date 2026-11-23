@@ -1,0 +1,9 @@
+[INFO] [1795373282.322278486] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[INFO] [1795373282.322992739] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/drona/sensors/lidar (gz.msgs.LaserScan) -> /drona/sensors/lidar (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1795373282.325451944] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/drona/sensors/camera (gz.msgs.Image) -> /drona/sensors/camera (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1795373282.325901480] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/drona/sensors/camera_info (gz.msgs.CameraInfo) -> /drona/sensors/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[INFO] [1795373282.326233484] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/m01_straight/model/drona_quad_0/link/lidar_sensor_link/sensor/lidar/scan (gz.msgs.LaserScan) -> /drona/sensors/down_range (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[INFO] [1795373282.326443689] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/m01_straight/model/drona_quad_0/link/flow_link/sensor/flow_camera/image (gz.msgs.Image) -> /drona/sensors/flow_camera (sensor_msgs/msg/Image)] (Lazy 0)
+[INFO] [1795373445.994512482] [rclcpp]: signal_handler(signum=2)
+[ros2run]: Received signal:  Interrupt
+[INFO] [1795373445.995185268] [rclcpp]: signal_handler(signum=2)

@@ -1,0 +1,45 @@
+{
+  "scope": "Evaluator-only Phase2 simulation accuracy; no hardware certification",
+  "run": "evidence/phase2/calibration-07",
+  "world": "m01_straight",
+  "world_sha256": "2c90a82eba2694b37e126a7661bc650146de2decce4257e88ea5d56f13d2fcb8",
+  "trajectory": {
+    "pairs": 1292,
+    "duration_sim_s": 75.447,
+    "relative_2s_position_p95_m": 0.06644230229810162,
+    "initial_alignment_yaw_rad": 0.044807361776860566,
+    "initial_alignment_translation_m": [
+      -4.179897426221021e-05,
+      -0.0003655879595556751
+    ],
+    "horizontal_rmse_m": 0.07473798729700534,
+    "horizontal_p95_m": 0.10503921850777907,
+    "horizontal_max_m": 0.1875953106244171,
+    "final_horizontal_error_m": 0.05858763532861096,
+    "xy_covariance_95percent_consistency_fraction": 1.0,
+    "heading_p95_rad": 0.02756017919378928
+  },
+  "map": {
+    "resolution_m": 0.05000000074505806,
+    "known_cells": 2506,
+    "occupied_cells": 364,
+    "occupied_iou_on_known_cells": 0.517426273458445,
+    "truth_wall_observed_fraction_in_map_extent": 0.4622425629290618,
+    "occupied_wall_distance_p95_m": 0.05276234332003442,
+    "occupied_wall_distance_rmse_m": 0.022120528476616275,
+    "false_free_wall_cells": 9,
+    "alignment": "Fixed first observed pose and first ready map->odom; no fitting to walls/final trajectory",
+    "robot_position_pairs": 79,
+    "robot_position_p95_m": 0.10408261355820082,
+    "robot_position_max_m": 0.12205258410284041
+  },
+  "no_forbidden_aiding": true,
+  "flow_aided_flag_records": 80,
+  "loop_closure_events": 0,
+  "checks": {
+    "runtime": true,
+    "no_forbidden_aiding": true
+  },
+  "pass": null,
+  "qualification": "CALIBRATION ONLY; no frozen accuracy gate supplied"
+}

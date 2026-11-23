@@ -1,0 +1,173 @@
+(2026-11-22 22:34:07.364) [info] [gz.cc:407] Gazebo Sim Server v10.5.0
+(2026-11-22 22:34:07.365) [info] [gz.cc:495] Setting seed value: 71
+(2026-11-22 22:34:07.379) [info] [ServerPrivate.cc:697] Loading SDF world file[/home/hasmorbyu/Projects/drona/simulation/worlds/test_chamber.sdf].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="imu_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2322]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="air_pressure_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2370]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="magnetometer_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2384]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="navsat_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2410]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2446]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="camera"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2479]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="lidar_sensor_link"]/sensor[@name="lidar"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2805]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="flow_link"]/sensor[@name="flow_camera"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2855]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="flow_link"]/sensor[@name="optical_flow"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2874]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+(2026-11-22 22:34:09.366) [info] [SystemManager.cc:54] Serving entity system service on [/entity/system/add]
+(2026-11-22 22:34:09.367) [info] [SimulationRunner.cc:347] Serving world controls on [/world/test_chamber/control], [/world/test_chamber/control/state] and [/world/test_chamber/playback/control]
+(2026-11-22 22:34:09.367) [info] [SimulationRunner.cc:373] Serving GUI information on [/world/test_chamber/gui/info]
+(2026-11-22 22:34:09.367) [info] [SimulationRunner.cc:376] World [test_chamber] initialized with [1ms] physics profile.
+(2026-11-22 22:34:09.368) [info] [SimulationRunner.cc:383] Serving world SDF generation service on [/world/test_chamber/generate_world_sdf]
+(2026-11-22 22:34:09.368) [info] [ServerPrivate.cc:357] Serving world names on [/gazebo/worlds]
+(2026-11-22 22:34:09.368) [info] [ServerPrivate.cc:370] Resource path add service on [/gazebo/resource_paths/add].
+(2026-11-22 22:34:09.368) [info] [ServerPrivate.cc:383] Resource path get service on [/gazebo/resource_paths/get].
+(2026-11-22 22:34:09.368) [info] [ServerPrivate.cc:398] Resource path resolve service on [/gazebo/resource_paths/resolve].
+(2026-11-22 22:34:09.368) [info] [ServerPrivate.cc:412] Resource paths published on [/gazebo/resource_paths].
+(2026-11-22 22:34:09.368) [info] [ServerPrivate.cc:425] Server control service on [/server_control].
+(2026-11-22 22:34:09.368) [info] [SimulationRunner.cc:868] Found no publishers on /stats, adding root stats topic
+(2026-11-22 22:34:09.368) [info] [SimulationRunner.cc:902] Found no publishers on /clock, adding root clock topic
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="imu_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2322]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="air_pressure_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2370]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="magnetometer_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2384]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="navsat_sensor"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2410]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2446]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="base_link"]/sensor[@name="camera"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2479]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="lidar_sensor_link"]/sensor[@name="lidar"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2805]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="flow_link"]/sensor[@name="flow_camera"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2855]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad"]/link[@name="flow_link"]/sensor[@name="optical_flow"]/gz_frame_id:/home/hasmorbyu/Projects/drona/simulation/models/drona_quad/model.sdf:L2874]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+(2026-11-22 22:34:09.474) [debug] [Physics.cc:1053] Loaded [gz::physics::dartsim::Plugin] from library [/opt/ros/lyrical/opt/gz_physics_vendor/lib/gz-physics-9/engine-plugins/libgz-physics-dartsim-plugin.so]
+(2026-11-22 22:34:09.474) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::Physics] for entity [1]
+(2026-11-22 22:34:09.475) [info] [UserCommands.cc:751] Create service on [/world/test_chamber/create_multiple] (async)
+(2026-11-22 22:34:09.475) [info] [UserCommands.cc:753] Create service on [/world/test_chamber/create_multiple/blocking] (blocking)
+(2026-11-22 22:34:09.476) [info] [UserCommands.cc:751] Remove service on [/world/test_chamber/remove] (async)
+(2026-11-22 22:34:09.476) [info] [UserCommands.cc:753] Remove service on [/world/test_chamber/remove/blocking] (blocking)
+(2026-11-22 22:34:09.476) [info] [UserCommands.cc:751] Pose service on [/world/test_chamber/set_pose] (async)
+(2026-11-22 22:34:09.476) [info] [UserCommands.cc:753] Pose service on [/world/test_chamber/set_pose/blocking] (blocking)
+(2026-11-22 22:34:09.476) [info] [UserCommands.cc:751] Pose service on [/world/test_chamber/set_pose_vector] (async)
+(2026-11-22 22:34:09.476) [info] [UserCommands.cc:753] Pose service on [/world/test_chamber/set_pose_vector/blocking] (blocking)
+(2026-11-22 22:34:09.476) [info] [UserCommands.cc:751] Light configuration service on [/world/test_chamber/light_config] (async)
+(2026-11-22 22:34:09.476) [info] [UserCommands.cc:753] Light configuration service on [/world/test_chamber/light_config/blocking] (blocking)
+(2026-11-22 22:34:09.477) [info] [UserCommands.cc:751] Physics service on [/world/test_chamber/set_physics] (async)
+(2026-11-22 22:34:09.477) [info] [UserCommands.cc:753] Physics service on [/world/test_chamber/set_physics/blocking] (blocking)
+(2026-11-22 22:34:09.477) [info] [UserCommands.cc:751] SphericalCoordinates service on [/world/test_chamber/set_spherical_coordinates] (async)
+(2026-11-22 22:34:09.477) [info] [UserCommands.cc:753] SphericalCoordinates service on [/world/test_chamber/set_spherical_coordinates/blocking] (blocking)
+(2026-11-22 22:34:09.477) [info] [UserCommands.cc:751] Enable collision service on [/world/test_chamber/enable_collision] (async)
+(2026-11-22 22:34:09.477) [info] [UserCommands.cc:753] Enable collision service on [/world/test_chamber/enable_collision/blocking] (blocking)
+(2026-11-22 22:34:09.477) [info] [UserCommands.cc:751] Disable collision service on [/world/test_chamber/disable_collision] (async)
+(2026-11-22 22:34:09.477) [info] [UserCommands.cc:753] Disable collision service on [/world/test_chamber/disable_collision/blocking] (blocking)
+(2026-11-22 22:34:09.478) [info] [UserCommands.cc:751] Material service on [/world/test_chamber/visual_config] (async)
+(2026-11-22 22:34:09.478) [info] [UserCommands.cc:753] Material service on [/world/test_chamber/visual_config/blocking] (blocking)
+(2026-11-22 22:34:09.478) [info] [UserCommands.cc:751] Material service on [/world/test_chamber/wheel_slip] (async)
+(2026-11-22 22:34:09.478) [info] [UserCommands.cc:753] Material service on [/world/test_chamber/wheel_slip/blocking] (blocking)
+(2026-11-22 22:34:09.478) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::UserCommands] for entity [1]
+(2026-11-22 22:34:09.478) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::SceneBroadcaster] for entity [1]
+(2026-11-22 22:34:09.479) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::Imu] for entity [1]
+(2026-11-22 22:34:09.479) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::AirPressure] for entity [1]
+(2026-11-22 22:34:09.480) [debug] [Magnetometer.cc:261] Magnetometer: using param [use_units_gauss: 1].
+(2026-11-22 22:34:09.480) [debug] [Magnetometer.cc:269] Magnetometer: using param [use_earth_frame_ned: 1].
+(2026-11-22 22:34:09.480) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::Magnetometer] for entity [1]
+(2026-11-22 22:34:09.484) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::NavSat] for entity [1]
+(2026-11-22 22:34:09.492) [debug] [SystemManager.cc:80] Loaded system [custom::OpticalFlowSystem] for entity [1]
+(2026-11-22 22:34:09.498) [debug] [Sensors.cc:697] Configuring Sensors system
+(2026-11-22 22:34:09.498) [debug] [Sensors.cc:557] SensorsPrivate::Run
+(2026-11-22 22:34:09.498) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::Sensors] for entity [1]
+(2026-11-22 22:34:09.499) [warning] [MulticopterMotorModel.cc:257] No robotNamespace set using entity name.
+(2026-11-22 22:34:09.499) [warning] [MulticopterMotorModel.cc:295] <motorNumber> is deprecated, please use <actuator_number>.
+(2026-11-22 22:34:09.499) [debug] [MulticopterMotorModel.cc:386] Listening to topic: drona_quad_0/command/motor_speed
+(2026-11-22 22:34:09.499) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::MulticopterMotorModel] for entity [168]
+(2026-11-22 22:34:09.499) [warning] [MulticopterMotorModel.cc:257] No robotNamespace set using entity name.
+(2026-11-22 22:34:09.499) [warning] [MulticopterMotorModel.cc:295] <motorNumber> is deprecated, please use <actuator_number>.
+(2026-11-22 22:34:09.499) [debug] [MulticopterMotorModel.cc:386] Listening to topic: drona_quad_0/command/motor_speed
+(2026-11-22 22:34:09.499) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::MulticopterMotorModel] for entity [168]
+(2026-11-22 22:34:09.498) [debug] [Sensors.cc:532] SensorsPrivate::RenderThread started
+(2026-11-22 22:34:09.499) [debug] [Sensors.cc:337] Waiting for init
+(2026-11-22 22:34:09.499) [warning] [MulticopterMotorModel.cc:257] No robotNamespace set using entity name.
+(2026-11-22 22:34:09.499) [warning] [MulticopterMotorModel.cc:295] <motorNumber> is deprecated, please use <actuator_number>.
+(2026-11-22 22:34:09.499) [debug] [MulticopterMotorModel.cc:386] Listening to topic: drona_quad_0/command/motor_speed
+(2026-11-22 22:34:09.500) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::MulticopterMotorModel] for entity [168]
+(2026-11-22 22:34:09.500) [warning] [MulticopterMotorModel.cc:257] No robotNamespace set using entity name.
+(2026-11-22 22:34:09.500) [warning] [MulticopterMotorModel.cc:295] <motorNumber> is deprecated, please use <actuator_number>.
+(2026-11-22 22:34:09.500) [debug] [MulticopterMotorModel.cc:386] Listening to topic: drona_quad_0/command/motor_speed
+(2026-11-22 22:34:09.500) [debug] [SystemManager.cc:80] Loaded system [gz::sim::systems::MulticopterMotorModel] for entity [168]
+(2026-11-22 22:34:09.501) [info] [LevelManager.cc:646] Loaded level [default]
+(2026-11-22 22:34:09.501) [debug] [ServerConfig.cc:1042] Loading (3) plugins from file [/home/hasmorbyu/.gz/sim/10/server.config]
+(2026-11-22 22:34:09.501) [debug] [SimulationRunner.cc:1926] Additional plugins to load:
+(2026-11-22 22:34:09.506) [debug] [SimulationRunner.cc:655] Creating PostUpdate worker threads: 8
+(2026-11-22 22:34:09.506) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (0)
+(2026-11-22 22:34:09.506) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (1)
+(2026-11-22 22:34:09.506) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (2)
+(2026-11-22 22:34:09.506) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (3)
+(2026-11-22 22:34:09.506) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (4)
+(2026-11-22 22:34:09.506) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (5)
+(2026-11-22 22:34:09.506) [debug] [SimulationRunner.cc:666] Creating postupdate worker thread (6)
+(2026-11-22 22:34:09.506) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-22 22:34:09.507) [debug] [OpticalFlowSensor.cpp:57] Advertising optical flow data on: world/test_chamber/model/drona_quad_0/link/flow_link/sensor/optical_flow/optical_flow
+(2026-11-22 22:34:09.507) [debug] [OpticalFlowSensor.cpp:88] Camera parameters:
+  image_width: 64
+  image_height: 64
+  update_rate: 50
+  hfov: 1.39626
+(2026-11-22 22:34:09.507) [debug] [OpticalFlowSensor.cpp:94] Subscribing to camera topic for flow: world/test_chamber/model/drona_quad_0/link/flow_link/sensor/flow_camera/image
+(2026-11-22 22:34:09.507) [debug] [OpticalFlowSystem.cpp:89] OpticalFlowSystem PreUpdate
+(2026-11-22 22:34:09.516) [debug] [Sensors.cc:953] Initialization needed
+(2026-11-22 22:34:09.516) [debug] [Sensors.cc:349] Initializing render context
+(2026-11-22 22:34:09.516) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-22 22:34:09.516) [info] [RenderEngineManager.cc:513] Loading plugin [gz-rendering-ogre2]
+(2026-11-22 22:34:09.517) [debug] [MagnetometerSensor.cc:117] Magnetometer data for [drona_quad_0::base_link::magnetometer_sensor] advertised on [world/test_chamber/model/drona_quad_0/link/base_link/sensor/magnetometer_sensor/magnetometer]
+(2026-11-22 22:34:09.517) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-22 22:34:09.517) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-22 22:34:09.517) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-22 22:34:09.517) [debug] [AirPressureSensor.cc:126] Air pressure for [drona_quad_0::base_link::air_pressure_sensor] advertised on [world/test_chamber/model/drona_quad_0/link/base_link/sensor/air_pressure_sensor/air_pressure]
+(2026-11-22 22:34:09.518) [debug] [ImuSensor.cc:150] IMU data for [drona_quad_0::base_link::imu_sensor] advertised on [world/test_chamber/model/drona_quad_0/link/base_link/sensor/imu_sensor/imu]
+(2026-11-22 22:34:09.522) [info] [SceneBroadcaster.cc:654] Serving scene information on [/world/test_chamber/scene/info]
+(2026-11-22 22:34:09.522) [info] [SceneBroadcaster.cc:663] Serving graph information on [/world/test_chamber/scene/graph]
+(2026-11-22 22:34:09.522) [info] [SceneBroadcaster.cc:674] Serving full state on [/world/test_chamber/state]
+(2026-11-22 22:34:09.523) [info] [SceneBroadcaster.cc:683] Serving full state (async) on [/world/test_chamber/state_async]
+(2026-11-22 22:34:09.523) [info] [SceneBroadcaster.cc:691] Publishing scene information on [/world/test_chamber/scene/info]
+(2026-11-22 22:34:09.523) [info] [SceneBroadcaster.cc:700] Publishing entity deletions on [/world/test_chamber/scene/deletion]
+(2026-11-22 22:34:09.523) [info] [SceneBroadcaster.cc:709] Publishing state changes on [/world/test_chamber/state]
+(2026-11-22 22:34:09.523) [info] [SceneBroadcaster.cc:720] Publishing pose messages on [/world/test_chamber/pose/info]
+(2026-11-22 22:34:09.523) [info] [SceneBroadcaster.cc:731] Publishing dynamic pose messages on [/world/test_chamber/dynamic_pose/info]
+libEGL warning: pci id for fd 57: 10de:25ad, driver (null)
+
+pci id for fd 59: 10de:25ad, driver (null)
+pci id for fd 60: 10de:25ad, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 57: 10de:25ad, driver (null)
+
+pci id for fd 59: 10de:25ad, driver (null)
+pci id for fd 60: 10de:25ad, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 57: 10de:25ad, driver (null)
+
+(2026-11-22 22:34:11.716) [debug] [RenderUtil.cc:2646] Create scene [scene]
+(2026-11-22 22:34:11.740) [debug] [Sensors.cc:391] Rendering Thread initialized
+(2026-11-22 22:34:11.740) [debug] [Sensors.cc:953] Initialization needed
+(2026-11-22 22:34:11.777) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-22 22:34:11.778) [debug] [CameraSensor.cc:339] Camera images for [drona_quad_0::base_link::camera] advertised on [/drona/sensors/camera]
+(2026-11-22 22:34:11.778) [debug] [CameraSensor.cc:629] Camera info for [drona_quad_0::base_link::camera] advertised on [/drona/sensors/camera_info]
+(2026-11-22 22:34:11.778) [warning] [Ogre2Camera.cc:423] Ogre2Camera::SetVisibilityMask: Mask bits c0000000 are set but will be ignored as they conflict with the reserved bits used internally by the ogre2 backend.
+(2026-11-22 22:34:11.778) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-22 22:34:11.778) [debug] [CameraSensor.cc:339] Camera images for [drona_quad_0::flow_link::flow_camera] advertised on [world/test_chamber/model/drona_quad_0/link/flow_link/sensor/flow_camera/image]
+(2026-11-22 22:34:11.778) [debug] [CameraSensor.cc:629] Camera info for [drona_quad_0::flow_link::flow_camera] advertised on [/drona/sensors/flow_camera_info]
+(2026-11-22 22:34:11.778) [warning] [Ogre2Camera.cc:423] Ogre2Camera::SetVisibilityMask: Mask bits c0000000 are set but will be ignored as they conflict with the reserved bits used internally by the ogre2 backend.
+(2026-11-22 22:34:11.778) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-22 22:34:11.778) [debug] [Lidar.cc:139] Laser scans for [drona_quad_0::base_link::lidar] advertised on [/drona/sensors/lidar]
+(2026-11-22 22:34:11.778) [debug] [GpuLidarSensor.cc:159] Lidar points for [drona_quad_0::base_link::lidar] advertised on [/drona/sensors/lidar/points]
+(2026-11-22 22:34:11.778) [warning] [Sensor.cc:189] //sensor/gz_frame_id is deprecated. Please use //sensor/frame_id instead. 
+(2026-11-22 22:34:11.778) [debug] [Lidar.cc:139] Laser scans for [drona_quad_0::lidar_sensor_link::lidar] advertised on [world/test_chamber/model/drona_quad_0/link/lidar_sensor_link/sensor/lidar/scan]
+(2026-11-22 22:34:11.778) [debug] [GpuLidarSensor.cc:159] Lidar points for [drona_quad_0::lidar_sensor_link::lidar] advertised on [world/test_chamber/model/drona_quad_0/link/lidar_sensor_link/sensor/lidar/scan/points]
+(2026-11-22 22:34:11.783) [debug] [CameraSensor.cc:438] Enabling camera sensor: 'drona_quad_0::base_link::camera' data generation.
+(2026-11-22 22:34:11.806) [debug] [CameraSensor.cc:438] Enabling camera sensor: 'drona_quad_0::flow_link::flow_camera' data generation.
+Number of good matches: 2, desired: 15
+Number of good matches: 1, desired: 9
+(2026-11-22 22:35:28.446) [debug] [SignalHandler.cc:278] Received signal[15].
+(2026-11-22 22:35:28.446) [debug] [ServerPrivate.cc:129] Server received signal[15]
+(2026-11-22 22:35:28.446) [debug] [Sensors.cc:565] SensorsPrivate::Stop
+(2026-11-22 22:35:28.531) [debug] [Sensors.cc:551] SensorsPrivate::RenderThread stopped
+(2026-11-22 22:35:28.532) [debug] [sim_main.cc:584] Shutting down gz-sim-server
+(2026-11-22 22:35:28.536) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (1)
+(2026-11-22 22:35:28.536) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (2)
+(2026-11-22 22:35:28.536) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (0)
+(2026-11-22 22:35:28.536) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (4)
+(2026-11-22 22:35:28.536) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (3)
+(2026-11-22 22:35:28.536) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (5)
+(2026-11-22 22:35:28.536) [debug] [SimulationRunner.cc:682] Exiting postupdate worker thread (6)
+(2026-11-22 22:35:28.545) [debug] [Sensors.cc:565] SensorsPrivate::Stop

@@ -1,0 +1,28 @@
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="base_link"]/sensor[@name="imu_sensor"]/gz_frame_id:<data-string>:L3167]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="base_link"]/sensor[@name="air_pressure_sensor"]/gz_frame_id:<data-string>:L3181]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="base_link"]/sensor[@name="magnetometer_sensor"]/gz_frame_id:<data-string>:L3207]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L3240]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="base_link"]/sensor[@name="camera"]/gz_frame_id:<data-string>:L3260]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="lidar_sensor_link"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L3626]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="flow_link"]/sensor[@name="flow_camera"]/gz_frame_id:<data-string>:L3668]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="flow_link"]/sensor[@name="optical_flow"]/gz_frame_id:<data-string>:L3674]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="base_link"]/sensor[@name="imu_sensor"]/gz_frame_id:<data-string>:L3167]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="base_link"]/sensor[@name="air_pressure_sensor"]/gz_frame_id:<data-string>:L3181]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="base_link"]/sensor[@name="magnetometer_sensor"]/gz_frame_id:<data-string>:L3207]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="base_link"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L3240]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="base_link"]/sensor[@name="camera"]/gz_frame_id:<data-string>:L3260]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="lidar_sensor_link"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L3626]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="flow_link"]/sensor[@name="flow_camera"]/gz_frame_id:<data-string>:L3668]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="drona_quad_0"]/link[@name="flow_link"]/sensor[@name="optical_flow"]/gz_frame_id:<data-string>:L3674]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+libEGL warning: pci id for fd 82: 10de:25ad, driver (null)
+
+pci id for fd 83: 10de:25ad, driver (null)
+pci id for fd 84: 10de:25ad, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 82: 10de:25ad, driver (null)
+
+pci id for fd 83: 10de:25ad, driver (null)
+pci id for fd 84: 10de:25ad, driver (null)
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: pci id for fd 82: 10de:25ad, driver (null)
+

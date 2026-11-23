@@ -1,0 +1,74 @@
+{
+  "scope": "ROS sensor structure and freshness only; optical flow measurement NOT tested",
+  "pass": true,
+  "duration_wall_s": 12.000191522000023,
+  "clock_fresh": true,
+  "clock_errors": [],
+  "streams": {
+    "lidar": {
+      "pass": true,
+      "valid_messages": 81,
+      "errors": [],
+      "last_wall_age_s": 0.029377545999523136,
+      "last_sim_age_s": 0.034000000000000696,
+      "max_observed_wall_gap_s": 0.12244202900001255,
+      "max_observed_sim_gap_s": 0.10000000000000053,
+      "sim_duration_s": 7.958,
+      "observed_hz_sim": 10.052777079668259,
+      "expected_frame": "lidar_link",
+      "kind": "scan"
+    },
+    "camera": {
+      "pass": true,
+      "valid_messages": 122,
+      "errors": [],
+      "last_wall_age_s": 0.03564055599963467,
+      "last_sim_age_s": 0.04800000000000093,
+      "max_observed_wall_gap_s": 0.08841711300010502,
+      "max_observed_sim_gap_s": 0.06600000000000072,
+      "sim_duration_s": 7.944,
+      "observed_hz_sim": 15.231621349446122,
+      "expected_frame": "camera_optical_frame",
+      "kind": "image"
+    },
+    "camera_info": {
+      "pass": true,
+      "valid_messages": 122,
+      "errors": [],
+      "last_wall_age_s": 0.04718375700031174,
+      "last_sim_age_s": 0.04800000000000093,
+      "max_observed_wall_gap_s": 0.08731241500026954,
+      "max_observed_sim_gap_s": 0.06600000000000072,
+      "sim_duration_s": 7.944,
+      "observed_hz_sim": 15.231621349446122,
+      "expected_frame": "camera_optical_frame",
+      "kind": "camera_info"
+    },
+    "down_range": {
+      "pass": true,
+      "valid_messages": 243,
+      "errors": [],
+      "last_wall_age_s": 0.01371338300032221,
+      "last_sim_age_s": 0.015000000000000568,
+      "max_observed_wall_gap_s": 0.051427059000161535,
+      "max_observed_sim_gap_s": 0.03300000000000036,
+      "sim_duration_s": 7.977,
+      "observed_hz_sim": 30.33721950607998,
+      "expected_frame": "rangefinder_link",
+      "kind": "scan"
+    },
+    "flow_camera": {
+      "pass": true,
+      "valid_messages": 400,
+      "errors": [],
+      "last_wall_age_s": 0.011521911000272667,
+      "last_sim_age_s": 0.014000000000001123,
+      "max_observed_wall_gap_s": 0.039054145999216416,
+      "max_observed_sim_gap_s": 0.020000000000000462,
+      "sim_duration_s": 7.978,
+      "observed_hz_sim": 50.01253446979193,
+      "expected_frame": "optical_flow_optical_frame",
+      "kind": "image"
+    }
+  }
+}

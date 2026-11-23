@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "frozen_before": "formal-01-m01",
+  "scope": "Provisional simulation-only Phase2 data quality; not hardware accuracy or navigation safety certification",
+  "rationale": "0.05m grid: p95 mapped-wall error <= two cells; bounded robot map error and conservative center-clearance reported independently. Local odometry may drift; the distinct SLAM map must remain usable. Textured floor and prescribed development exposure only. Thresholds fixed before five formal scenarios; failures cannot tune them retroactively.",
+  "maximum": {
+    "trajectory.relative_2s_position_p95_m": 0.15,
+    "trajectory.horizontal_rmse_m": 0.3,
+    "trajectory.horizontal_max_m": 0.6,
+    "trajectory.final_horizontal_error_m": 0.4,
+    "trajectory.heading_p95_rad": 0.15,
+    "trajectory.maneuver_endpoint_max_error_m": 0.35,
+    "map.occupied_wall_distance_p95_m": 0.1,
+    "map.robot_position_p95_m": 0.2,
+    "map.robot_position_max_m": 0.3
+  },
+  "minimum": {
+    "trajectory.xy_covariance_95percent_consistency_fraction": 0.9,
+    "map.occupied_iou_on_known_cells": 0.35,
+    "map.truth_wall_observed_fraction_in_map_extent": 0.3,
+    "map.known_cells": 1500
+  }
+}

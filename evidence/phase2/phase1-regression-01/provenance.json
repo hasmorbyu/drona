@@ -1,0 +1,28 @@
+{
+  "profile": "GNSS-assisted Phase1 simulator development regression; not GPS-denied acceptance",
+  "utc_started": "2026-11-22T17:04:06.956923+00:00",
+  "host": "Linux-7.0.0-43-generic-x86_64-with-glibc2.43",
+  "ros_distro": "lyrical",
+  "source_sha256": {
+    "tests/run_phase1_regression.py": "cfe75fa91e6fac7488c181e49dac79f970b3b443153483090fd29a3a73eb62e7",
+    "infra/run_sim.py": "2fdfa234e9e4c89934f3aa805d4ecff7cc9f479e2735ffcff3c6bede4eeeea88",
+    "infra/flight_probe.py": "739d2123a52cd880478600c300d27d39a246135eb3b1b27ccf8914589073e112",
+    "infra/flight_health.py": "2675e28a7cea890d832d8aafd1321cfddb804df63fe255abbeb51c99c18ee1a7",
+    "tests/evaluate_physics.py": "c44ca0f345395b53e90963a47aa380d8d01b433c8281164b80b95ddd589d31e0",
+    "tests/run_sensor_probe.py": "daa55b674b148a946e1d2d151eb28241365ef5f0799b591236c5cac1e2ddf99f",
+    "tests/sensor_health.py": "d64c6d26ef9b7309848f0e75c887d377a397f8efca422252c57041c5058473c9",
+    "interfaces/ros_gz_bridge.yaml": "d86fa255e7aa298177fe894fb7ce192841324b5d430a6e5101f11fd03d6827ba",
+    "interfaces/fastdds-local.xml": "f37929ac4209e9be1ba773b76270a88721a60294ad500e5d6d62a422dbb0ae4e",
+    "simulation/worlds/test_chamber.sdf": "a2014421a3b59cee9570ee13ef3f51a54389c0190339de8600c90a1368756f93",
+    "simulation/models/drona_quad/model.sdf": "a5eb06a8138d9ff5eb154f4b2a6813127b22d97f49e1b8a6967b279cd2b5e57d",
+    "simulation/manifest.json": "0a5cb038b1d5c4c41a6946885fbc725265f22d661ec5942a74f3e0a8edf6dd98",
+    ".cache/PX4-Autopilot/build/px4_sitl_default/bin/px4": "8f79da28c7f061a3b28ee309e23768f2ea65d19a1b31aba877e2c0e2469ffed7",
+    ".cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/lib/libOpticalFlow.so": "3ee7b4fe4f0f3e6030e06f06747eef1c5954a2732dc874095d139b7110300b44",
+    ".cache/PX4-Autopilot/build/px4_sitl_default/src/modules/simulation/gz_plugins/libOpticalFlowSystem.so": "f6c364662e1248e51ce467b04ac1335c0ae847cc8f4ae6c4766487f26b93e82d"
+  },
+  "px4_revision": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4",
+  "gazebo_version": {
+    "exit_code": 0,
+    "output": "10.5.0"
+  }
+}

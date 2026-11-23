@@ -1,0 +1,6 @@
+image: map.pgm
+resolution: 0.05000000074505806
+origin: [-0.7035696115392973, -0.8185119717570803, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.196

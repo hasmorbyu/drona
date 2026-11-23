@@ -1,0 +1,88 @@
+{
+  "purpose": "development_mapping_test",
+  "qualification": "Manually authored operator test maneuvers, not autonomous planning or exploration; no simulator data consumed",
+  "max_displacement_m": 8,
+  "maneuvers": [
+    {
+      "enu_offset_m": [
+        1.2,
+        0
+      ],
+      "yaw_offset_rad": 0,
+      "dwell_s": 10
+    },
+    {
+      "enu_offset_m": [
+        2.4,
+        0
+      ],
+      "yaw_offset_rad": 0,
+      "dwell_s": 10
+    },
+    {
+      "enu_offset_m": [
+        3.6,
+        0
+      ],
+      "yaw_offset_rad": 0,
+      "dwell_s": 10
+    },
+    {
+      "enu_offset_m": [
+        3.6,
+        1.2
+      ],
+      "yaw_offset_rad": 0,
+      "dwell_s": 10
+    },
+    {
+      "enu_offset_m": [
+        3.6,
+        2.4
+      ],
+      "yaw_offset_rad": 0,
+      "dwell_s": 10
+    },
+    {
+      "enu_offset_m": [
+        2.4,
+        2.4
+      ],
+      "yaw_offset_rad": 0,
+      "dwell_s": 10
+    },
+    {
+      "enu_offset_m": [
+        1.2,
+        2.4
+      ],
+      "yaw_offset_rad": 0,
+      "dwell_s": 10
+    },
+    {
+      "enu_offset_m": [
+        0,
+        2.4
+      ],
+      "yaw_offset_rad": 0,
+      "dwell_s": 10
+    },
+    {
+      "enu_offset_m": [
+        0,
+        1.2
+      ],
+      "yaw_offset_rad": 0,
+      "dwell_s": 10
+    },
+    {
+      "enu_offset_m": [
+        0,
+        0
+      ],
+      "yaw_offset_rad": 0,
+      "dwell_s": 10
+    }
+  ],
+  "frame": "launch_aligned_enu"
+}

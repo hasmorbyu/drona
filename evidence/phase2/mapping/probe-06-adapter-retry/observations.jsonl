@@ -1,0 +1,2 @@
+{"event": "configuration", "wall_monotonic_s": 34866.09855838, "clock_ns": null, "source_clock": "raw_simulation_microseconds; UXRCE_DDS_SYNCT=0 required", "pose_frame": "odom/ENU", "child_frame": "base_link/FLU", "calibration": "simulation/phase2/vehicle_manifest.json", "covariance_assumptions": "PX4 diagonal blocks rotated; cross-block independence assumed; angular-rate variance unavailable and represented conservatively as 1e6"}
+{"event": "shutdown", "wall_monotonic_s": 34866.19902762, "clock_ns": 70072000000, "published": 0, "rejected": 0}

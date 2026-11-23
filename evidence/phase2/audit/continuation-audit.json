@@ -1,0 +1,8 @@
+{
+  "os": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo",
+  "kernel": "7.0.0-43-generic",
+  "packages": "ros-lyrical-gz-sim-vendor\t0.4.6-1resolute.20260930.002648\nros-lyrical-ros-gz-bridge\t3.0.10-1resolute.20260915.142616\nros-lyrical-slam-toolbox\t2.10.0-2resolute.20260921.014246",
+  "graphics": "NVIDIA GeForce RTX 2050, 595.99.02",
+  "git_head": "f6191f6768d2f74d909f7acfbcf097c18a659ab9",
+  "changes": "No host installs, firmware switch, physical hardware actions, Git commits/staging/push/GitHub writes performed during Phase2."
+}

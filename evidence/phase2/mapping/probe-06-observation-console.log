@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/hasmorbyu/Projects/drona/mapping/monitor.py", line 202, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/hasmorbyu/Projects/drona/mapping/monitor.py", line 183, in main
+    monitor = MappingMonitor(args.output)
+  File "/home/hasmorbyu/Projects/drona/mapping/monitor.py", line 41, in __init__
+    self.subscriptions = [self.create_subscription(OccupancyGrid, '/map', self.on_map, map_qos),
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: property 'subscriptions' of 'MappingMonitor' object has no setter

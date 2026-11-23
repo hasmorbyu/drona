@@ -1,0 +1,15 @@
+test_blank_frames_remain_zero_quality (test_phase2_optical_flow.OpticalFlowRegression.test_blank_frames_remain_zero_quality) ... ok
+test_camera_tilt_center_motion_remains_available_for_gyro_compensation (test_phase2_optical_flow.OpticalFlowRegression.test_camera_tilt_center_motion_remains_available_for_gyro_compensation) ... ok
+test_centered_rotations_do_not_become_centroid_translation (test_phase2_optical_flow.OpticalFlowRegression.test_centered_rotations_do_not_become_centroid_translation) ... ok
+test_combined_rotation_and_translation_retains_center_translation (test_phase2_optical_flow.OpticalFlowRegression.test_combined_rotation_and_translation_retains_center_translation) ... ok
+test_explicit_camera_principal_point_is_used (test_phase2_optical_flow.OpticalFlowRegression.test_explicit_camera_principal_point_is_used) ... ok
+test_invalid_frame_invalidates_whole_window_then_clean_window_recovers (test_phase2_optical_flow.OpticalFlowRegression.test_invalid_frame_invalidates_whole_window_then_clean_window_recovers) ... ok
+test_missing_insufficient_and_line_like_geometry_remain_invalid (test_phase2_optical_flow.OpticalFlowRegression.test_missing_insufficient_and_line_like_geometry_remain_invalid) ... ok
+test_stationary_textured_frames_have_tracked_zero_motion (test_phase2_optical_flow.OpticalFlowRegression.test_stationary_textured_frames_have_tracked_zero_motion) ... ok
+test_translated_texture_retains_measured_motion (test_phase2_optical_flow.OpticalFlowRegression.test_translated_texture_retains_measured_motion) ... ok
+test_translation_only_control_remains_accurate (test_phase2_optical_flow.OpticalFlowRegression.test_translation_only_control_remains_accurate) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 5.062s
+
+OK

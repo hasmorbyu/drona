@@ -1,0 +1,11 @@
+test_boundary_wall_faces_leave_full_corridor_width (test_phase2_scenarios.Phase2Scenarios.test_boundary_wall_faces_leave_full_corridor_width) ... ok
+test_five_connected_distinct_geometries_and_loop (test_phase2_scenarios.Phase2Scenarios.test_five_connected_distinct_geometries_and_loop) ... ok
+test_generator_repeat_matches_generated_assets (test_phase2_scenarios.Phase2Scenarios.test_generator_repeat_matches_generated_assets) ... ok
+test_manifest_hashes_and_actual_texture_assets (test_phase2_scenarios.Phase2Scenarios.test_manifest_hashes_and_actual_texture_assets) ... ok
+test_no_wall_intrudes_into_free_cells_and_clear_height (test_phase2_scenarios.Phase2Scenarios.test_no_wall_intrudes_into_free_cells_and_clear_height) ... ok
+test_worlds_exclude_gnss_and_truth_aiding (test_phase2_scenarios.Phase2Scenarios.test_worlds_exclude_gnss_and_truth_aiding) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.607s
+
+OK

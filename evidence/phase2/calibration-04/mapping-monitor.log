@@ -1,0 +1,45 @@
+Exception ignored while calling deallocator <function Future.__del__ at 0x77a78e13c460>:
+Traceback (most recent call last):
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/task.py", line 62, in __del__
+    def __del__(self) -> None:
+KeyboardInterrupt: 
+Traceback (most recent call last):
+  File "/home/hasmorbyu/Projects/drona/mapping/monitor.py", line 223, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/hasmorbyu/Projects/drona/mapping/monitor.py", line 208, in main
+    rclpy.spin_once(monitor,timeout_sec=.1)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/__init__.py", line 303, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1033, in spin_once
+    self._spin_once_impl(timeout_sec)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 1013, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        timeout_sec, None, wait_condition)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 983, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 738, in _wait_for_ready_callbacks
+    timeout_timer = Timer(
+        None, timeout_nsec, self._clock, context=self._context
+    )
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/timer.py", line 207, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        callback=callback,
+        ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        on_destroy=on_destroy
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/timer.py", line 99, in __init__
+    self.__timer = _rclpy.Timer(
+                   ~~~~~~~~~~~~^
+        self._clock.handle, self._context.handle, timer_period_ns, autostart)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to create timer: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/guard_condition.c:60

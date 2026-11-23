@@ -1,0 +1,18 @@
+[INFO] [launch]: All log files can be found below /home/hasmorbyu/.ros/log/2026-11-22-15-06-53-019300-Vella-16113
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [16387]
+[async_slam_toolbox_node-1] [INFO] [1795340213.339904492] [slam_toolbox]: Node using stack size 40000000
+[async_slam_toolbox_node-1] [INFO] [1795340213.752156681] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-1] [INFO] [1795340213.766279679] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[async_slam_toolbox_node-1] [INFO] [1795340213.766381931] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-1] [INFO] [1795340213.831737422] [slam_toolbox]: Activating
+[async_slam_toolbox_node-1] [INFO] [1795340219.547061008] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 2.400 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795340222.062330313] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 4.900 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795340224.672827284] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 7.500 for reason 'discarding message because the queue is full'
+[async_slam_toolbox_node-1] [INFO] [1795340227.184948328] [slam_toolbox]: Message Filter dropping message: frame 'lidar_link' at time 10.000 for reason 'discarding message because the queue is full'
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [async_slam_toolbox_node-1]: sending signal 'SIGINT' to process[async_slam_toolbox_node-1]
+[async_slam_toolbox_node-1] [INFO] [1795340228.242718712] [rclcpp]: signal_handler(signum=2)
+[async_slam_toolbox_node-1] [WARN] [1795340228.247635979] [rclcpp_lifecycle]: LifecycleNode is not shut down: Node still in state(3) in destructor
+[ERROR] [async_slam_toolbox_node-1]: process has died [pid 16387, exit code -2, cmd '/opt/ros/lyrical/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /tmp/launch_params_ivmtnham --params-file /tmp/launch_params_bjt6mt2s'].

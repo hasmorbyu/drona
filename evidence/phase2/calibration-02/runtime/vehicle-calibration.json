@@ -1,0 +1,109 @@
+{
+  "profile": "gps_denied",
+  "phase": 2,
+  "seed": 71,
+  "model": "drona_quad",
+  "instance": "drona_quad_0",
+  "source_config_sha256": "ba1e743d08f3aa2993d435ebacf984e34904ba662160314c96d22fc63e79f61c",
+  "model_sha256": "459a62ab203e05c2bf51a83614efb9445e4d6500176f4d2dfcd2f02de04bb18a",
+  "profile_parameters": {
+    "mass_kg": 1.5,
+    "guarded_width_m": 0.35,
+    "rotor_radius_m": 0.065,
+    "motor_constant": 8.54858e-06,
+    "max_rotor_rad_s": 1000.0,
+    "lidar_rate_hz": 10.0,
+    "lidar_samples": 720,
+    "lidar_stddev_m": 0.02,
+    "camera_width": 1280,
+    "camera_height": 720,
+    "camera_rate_hz": 15.0,
+    "flow_camera_width": 100,
+    "flow_camera_height": 100,
+    "flow_camera_rate_hz": 50.0,
+    "range_stddev_m": 0.01,
+    "seed": 71,
+    "baro_stddev_pa": 3.0,
+    "gnss_velocity_stddev_m_s": 0.05,
+    "magnetic_field_x_tesla": 6e-06,
+    "magnetic_field_y_tesla": 2.3e-05,
+    "magnetic_field_z_tesla": -4.2e-05,
+    "mag_stddev_native_gauss": 0.0001,
+    "gnss_horizontal_stddev_deg": 9e-07,
+    "gnss_vertical_stddev_m": 0.1
+  },
+  "gnss_sensor_present": false,
+  "ground_truth_aiding": false,
+  "ground_contact_height_m": 0.32,
+  "spawn_xyz_m": [
+    0,
+    0,
+    0.32
+  ],
+  "camera_photometric_noise_stddev_normalized": 0.003,
+  "flow_camera_near_clip_m": 0.005,
+  "sensor_extrinsics": {
+    "lidar_link": {
+      "xyz_m": [
+        0,
+        0,
+        0.1
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ]
+    },
+    "camera_link": {
+      "xyz_m": [
+        0.085,
+        0,
+        0.015
+      ],
+      "rpy_rad": [
+        0,
+        0,
+        0
+      ]
+    },
+    "rangefinder_link": {
+      "xyz_m": [
+        0,
+        0,
+        -0.045
+      ],
+      "rpy_rad": [
+        3.141592653589793,
+        1.5707963267948966,
+        0
+      ]
+    },
+    "optical_flow_link": {
+      "xyz_m": [
+        0.025,
+        0,
+        -0.23
+      ],
+      "rpy_rad": [
+        0,
+        1.5707963267948966,
+        0
+      ]
+    }
+  },
+  "camera_convention": "Gazebo +X-forward FLU; ROS optical frame needs explicit transform",
+  "sensor_offsets_frd_m": {
+    "range": [
+      0,
+      0,
+      0.045
+    ],
+    "flow": [
+      0.025,
+      0,
+      0.23
+    ]
+  },
+  "purpose": "GPS-denied Phase2 sensor/estimator validation, not hardware sensor certification"
+}

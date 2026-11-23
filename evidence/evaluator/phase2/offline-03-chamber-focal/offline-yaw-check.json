@@ -1,0 +1,113 @@
+{
+  "scope": "Evaluator-only offline GPS-denied flight and physical NED/ENU yaw validation; no hardware certification",
+  "checks": {
+    "loopback_only_interfaces": true,
+    "no_external_routes": true,
+    "network_namespace_recorded": true,
+    "runtime_passed": true,
+    "frozen_accuracy_passed": false,
+    "accuracy_uses_frozen_thresholds": true,
+    "accuracy_scene_matches": true,
+    "prescribed_four_yaw_plan": true,
+    "four_completion_records": true,
+    "physical_heading_timestamps_valid": true,
+    "all_yaw_endpoints_observed": true,
+    "yaw_endpoint_error_within_frozen_criterion": true,
+    "physical_unwrapped_yaw_span_at_least_3rad": true,
+    "physical_return_to_initial_heading": true,
+    "accuracy_run_matches": true
+  },
+  "pass": false,
+  "criteria": {
+    "heading_error_parameter": "maximum.trajectory.heading_p95_rad",
+    "heading_error_source": "tests/phase2_acceptance.json",
+    "maximum_wrapped_yaw_error_rad": 0.15,
+    "minimum_unwrapped_yaw_span_rad": 3.0,
+    "nearest_truth_tolerance_sim_s": 0.075
+  },
+  "physical_yaw": {
+    "initial_world_yaw_rad": 0.0,
+    "unwrapped_span_rad": 3.553472815159127,
+    "final_initial_wrapped_error_rad": 0.006703903998308825,
+    "maximum_endpoint_wrapped_error_rad": 0.002001564508825604,
+    "endpoints": [
+      {
+        "index": 0,
+        "paired": true,
+        "source_sim_s": 56.248000000000005,
+        "truth_sim_s": 56.261,
+        "planned_ned_yaw_offset_rad": 1.5707963267948966,
+        "expected_world_yaw_rad": -1.5707963267948966,
+        "actual_world_yaw_rad": -1.568794762286071,
+        "absolute_wrapped_error_rad": 0.002001564508825604
+      },
+      {
+        "index": 1,
+        "paired": true,
+        "source_sim_s": 64.0,
+        "truth_sim_s": 64.03,
+        "planned_ned_yaw_offset_rad": 3.141592653589793,
+        "expected_world_yaw_rad": -3.141592653589793,
+        "actual_world_yaw_rad": -3.1401251253334754,
+        "absolute_wrapped_error_rad": 0.001467528256317685
+      },
+      {
+        "index": 2,
+        "paired": true,
+        "source_sim_s": 71.696,
+        "truth_sim_s": 71.657,
+        "planned_ned_yaw_offset_rad": 1.5707963267948966,
+        "expected_world_yaw_rad": -1.5707963267948966,
+        "actual_world_yaw_rad": -1.5721024833182546,
+        "absolute_wrapped_error_rad": 0.0013061565233580816
+      },
+      {
+        "index": 3,
+        "paired": true,
+        "source_sim_s": 79.44800000000001,
+        "truth_sim_s": 79.472,
+        "planned_ned_yaw_offset_rad": 0.0,
+        "expected_world_yaw_rad": 0.0,
+        "actual_world_yaw_rad": -0.001551861358340261,
+        "absolute_wrapped_error_rad": 0.001551861358340261
+      }
+    ]
+  },
+  "network_namespace": "net:[4026532822]",
+  "run": "evidence/phase2/offline-03-chamber-focal",
+  "evaluator": "evidence/evaluator/phase2/offline-03-chamber-focal",
+  "inputs": {
+    "network": {
+      "path": "evidence/phase2/offline-03-chamber-focal/network.json",
+      "sha256": "f37961aa7d549ec29516baf147a3caef17f0bed1f04a2a90ec3724d3b11fc28f"
+    },
+    "runtime_result": {
+      "path": "evidence/phase2/offline-03-chamber-focal/result.json",
+      "sha256": "f9ca2c6419182ab981653dd3fbdc207c30dc3b5d1b515fbaef70c702bcc0d15f"
+    },
+    "accuracy": {
+      "path": "evidence/evaluator/phase2/offline-03-chamber-focal/accuracy.json",
+      "sha256": "6c43b68a7f1d5f7d19433dd82600c1370b42d4dbee955d40cdf5f8104934b620"
+    },
+    "launch": {
+      "path": "evidence/phase2/offline-03-chamber-focal/runtime/launch.json",
+      "sha256": "c5e24a420c06665e0817666d1bd11ebc3299349934c52fb1038e59972f0023b4"
+    },
+    "flight": {
+      "path": "evidence/phase2/offline-03-chamber-focal/flight/mavlink.jsonl",
+      "sha256": "ea22946573eb12d3b6ec5266246d116fef5f17d548df845ca44eb8718156c60d"
+    },
+    "truth": {
+      "path": "evidence/evaluator/phase2/offline-03-chamber-focal/trajectory.jsonl",
+      "sha256": "9885c8be3585fa5650d98c34d742ca1b33d79fd0a501a219c5a5a8e6f493c97c"
+    },
+    "thresholds": {
+      "path": "/home/hasmorbyu/Projects/drona/tests/phase2_acceptance.json",
+      "sha256": "7f1abfd4782a2776553f65ba0003a49033b786be6862388de88820267ae0e2ce"
+    },
+    "reference_plan": {
+      "path": "/home/hasmorbyu/Projects/drona/tests/development/yaw_check.json",
+      "sha256": "fd01a8c8c0aab24aff9778409b9574f2ceaa3f9b4006143c1a945a4b76b63746"
+    }
+  }
+}

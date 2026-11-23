@@ -1,0 +1,43 @@
+{
+  "git_commit": "f6191f6768d2f74d909f7acfbcf097c18a659ab9",
+  "world_source": "/home/hasmorbyu/Projects/drona/simulation/phase2/worlds/m02_l_bend.sdf",
+  "world_sha256": "49d09c0178e8d6d320f09b60331c743e87a428812ef415a26a186c666a59f7a8",
+  "role": "EVALUATOR_ONLY; never navigation/control input",
+  "command": [
+    "gz",
+    "topic",
+    "-e",
+    "-t",
+    "/world/m02_l_bend/pose/info",
+    "--json-output",
+    "-d",
+    "270.0"
+  ],
+  "partition": "drona_phase2_57082",
+  "world": "m02_l_bend",
+  "model": "drona_quad_0",
+  "utc_finished": "2026-11-22T16:19:25.365919+00:00",
+  "wall_duration_s": 152.14382398999987,
+  "subprocess_exit_code": -15,
+  "json_bytes_read": 208367461,
+  "samples": 1324,
+  "errors": [],
+  "status": "INTERRUPTED",
+  "motion_metrics": {
+    "available": true,
+    "sim_duration_s": 143.67499999999998,
+    "baseline_model_z_m": 0.31999019335,
+    "max_rise_m": 1.1409237227254614,
+    "min_z_m": 0.31999019335,
+    "max_z_m": 1.4609139160754614,
+    "max_xy_displacement_from_first_m": 3.427291931828603,
+    "yaw_excursion_rad": 0.07315290620129443,
+    "final_height_above_first_m": 9.665420208970765e-06,
+    "hover_candidate": {
+      "start_sim_s": 35.286,
+      "end_sim_s": 36.804
+    },
+    "limitations": "Model origin z is not ground clearance. First/final samples require flight-log context. Hover candidate is geometric only; arming/PX4 state and sequence acceptance require separate telemetry."
+  },
+  "stderr": ""
+}

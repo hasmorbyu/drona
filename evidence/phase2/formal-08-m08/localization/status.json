@@ -1,0 +1,13 @@
+{
+  "ready": true,
+  "message": "READY",
+  "level": 0,
+  "received": 21485,
+  "published": 21377,
+  "rejected": 108,
+  "clock_ns": 217301000000,
+  "clock_skew_min_s": -0.005,
+  "clock_skew_max_s": 0.008,
+  "reset_counter": 9,
+  "latched_fault": null
+}
