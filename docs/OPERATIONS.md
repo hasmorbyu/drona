@@ -93,3 +93,23 @@ The correction scores intermediate steps by progress and clearance.
 The four additional virtual layouts are [recorded separately](virtual-pairs.json).
 V7 stalled on the loop after six goals. Neither policy has demonstrated
 complete coverage of every maze. These trials do not measure rescue success.
+
+## Full virtual maze coverage with version 4
+
+Run after generating the four layouts in separate directories with
+`python3 simulation/airmouse_arenas.py --family loop --seed 29 --output evidence/arenas/loop-29`
+and similarly branch 11, seeded 73 and seeded 101.
+
+```bash
+python3 tests/benchmark_exploration.py evidence/arenas/{branch-11,loop-29,seeded-73,seeded-101}/evaluator-layout.json --max-goals 50 --output "evidence/evaluator/phase6/replay-$(date +%s).json"
+```
+
+[All eight full virtual replays](full-maze-pairs.json) observed every free
+cell. The final policy status was NO_SAFE_GOAL in every case. The independent
+evaluator can see remaining unseen cells are walls. The policy cannot assume
+that. The route attempts include timeouts, followed by successful alternative
+routes or bounded retries. The 200 ms planner limit remains in effect.
+V7 now retains visited directions as fallback and the live adapter follows
+intermediate A* waypoints to backtrack around walls. This replay uses ideal
+virtual scans and complete planned segments. Live flight evidence above
+uses version 3, four moves and actual PX4/Gazebo dynamics.

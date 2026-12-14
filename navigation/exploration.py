@@ -2,6 +2,7 @@
 from collections import deque
 from dataclasses import dataclass, field
 import math
+import time
 
 from .grid import Grid
 from .planner import plan
@@ -16,6 +17,7 @@ class ExplorationGoal:
     revision: str
     reason: str
     score: float
+    path: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -144,7 +146,7 @@ def safe_step(grid, start, goal, radius):
 
 
 class Frontier:
-    version = 'frontier-v3'
+    version = 'frontier-v4'
 
     def __init__(self):
         self.attempted = deque(maxlen=12)
@@ -160,6 +162,8 @@ class Frontier:
         self.attempted.append((goal.xy, reached))
 
     def select(self, grid: Grid, position, yaw, radius):
+        began = time.monotonic()
+        self.trace = []
         if grid.clearance(*position) <= radius:
             return ExplorationDecision('DEGRADED')
         options = [v for v in viewpoints(grid, position, radius)
@@ -168,17 +172,37 @@ class Frontier:
         if not options:
             options = list(observation_steps(grid,position,radius,self.attempted))
         candidates = self.candidates(position, yaw, grid, options)
+        deadline = began+1.45
+        pending = deque(candidates)
         best = None
-        for candidate in candidates[:6]:
-            route = plan(grid, position, candidate.xy, radius)
+        retry = []
+        while pending or retry:
+            if not pending:
+                if best:
+                    break
+                pending.extend(retry)
+                retry.clear()
+            remaining = deadline-time.monotonic()
+            if remaining < .01:
+                break
+            candidate = pending.popleft()
+            route = plan(grid, position, candidate.xy, radius, timeout_s=min(.2,remaining))
+            self.trace.append((candidate.xy,route.status,route.elapsed_s))
+            if route.status == 'TIMEOUT' and sum(x[0]==candidate.xy for x in self.trace)<5:
+                retry.append(candidate)
             if route.status != 'SUCCESS':
                 continue
             score = self.score(candidate, route.cost_m, radius)
-            goal = ExplorationGoal(candidate.xy, candidate.heading, grid.revision, self.version, score)
+            goal = ExplorationGoal(candidate.xy,candidate.heading,grid.revision,
+                                   self.version,score,route.path)
             if best is None or goal.score > best.score:
                 best = goal
+            if isinstance(self,V7) or len(self.trace)>=6:
+                break
         if best is not None:
             return ExplorationDecision('RUNNING',best)
+        if pending or retry or any(t[1]=='TIMEOUT' for t in self.trace):
+            return ExplorationDecision('PLANNING_TIMEOUT')
         status = 'NO_SAFE_GOAL' if any(frontier_clusters(grid)) else 'EXHAUSTED'
         return ExplorationDecision(status)
 
@@ -193,7 +217,7 @@ class Node:
 
 class V7(Frontier):
     """Node-based policy with persistent left/right/straight-first state."""
-    version = 'v7-v3'
+    version = 'v7-v4'
     priorities = {'LFS': (1, -1, 0, 2), 'RFS': (-1, 1, 0, 2), 'SFS': (0, 1, -1, 2)}
 
     def __init__(self):
@@ -248,7 +272,9 @@ class V7(Frontier):
             self.last_decision = key
             self.mode = {'LFS': 'RFS', 'RFS': 'SFS', 'SFS': 'SFS'}[self.mode]
         order = self.priorities[self.mode]
-        return sorted(fresh or options, key=lambda c: (order.index(self.branch(position,c.xy,reference)),
+        # Visited directions remain available for A* backtracking to a
+        # remote unresolved branch when preferred goals are unreachable.
+        return sorted(options, key=lambda c: (c not in fresh, order.index(self.branch(position,c.xy,reference)),
                                                        math.dist(position,c.xy),c.xy))
 
     def score(self, candidate, length, radius):

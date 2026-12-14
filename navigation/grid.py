@@ -211,6 +211,8 @@ class Grid:
             return 0.
         if cutoff is not None and best <= cutoff:
             return best
+        # The nearest obstacle to either endpoint bounds the swept minimum.
+        best = min(best,self.clearance(*a),self.clearance(*b))
         # AABB expanded by current best: cells outside cannot reduce it.
         xlo = max(0, math.ceil((min(ax, bx)-best)/self.resolution)-1)
         xhi = min(self.width-1, math.floor((max(ax, bx)+best)/self.resolution))
@@ -220,6 +222,13 @@ class Grid:
         for row in self._row_ids[bisect_left(self._row_ids, ylo):bisect_right(self._row_ids, yhi)]:
             xs = self._rows[row]
             for col in xs[bisect_left(xs, xlo):bisect_right(xs, xhi)]:
+                # Distance between the bounding boxes is a lower bound.
+                # Skip exact intersection work only if it cannot improve best.
+                left, bottom = col*self.resolution, row*self.resolution
+                dx = max(left-max(ax,bx), min(ax,bx)-(col+1)*self.resolution, 0.)
+                dy = max(bottom-max(ay,by), min(ay,by)-(row+1)*self.resolution, 0.)
+                if dx*dx+dy*dy >= best_sq:
+                    continue
                 distance = _segment_rect_sq(ax, ay, bx, by, col*self.resolution,
                     row*self.resolution, (col+1)*self.resolution, (row+1)*self.resolution)
                 best_sq = min(best_sq, distance)

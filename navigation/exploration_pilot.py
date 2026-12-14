@@ -17,7 +17,7 @@ class ExplorationPilot(NavigationPilot):
         super().execute_targets(goals,targets,z)
         policy = {'frontier':Frontier,'v7':V7}[self.args.exploration_policy]()
         self.authority_until = time.monotonic()+230
-        scans = completed = rejected = 0
+        scans = completed = rejected = retries = 0
         for index in range(9):
             observation = self.observation()
             grid = self.current_grid(observation)
@@ -44,7 +44,11 @@ class ExplorationPilot(NavigationPilot):
                 self.pump(.03)
             decision = worker.result()
             self.record(event='EXPLORATION_DECISION',algorithm=policy.version,
-                        status=decision.status,map_revision=grid.revision)
+                        status=decision.status,map_revision=grid.revision,
+                        attempts=getattr(policy,'trace',[]))
+            if decision.status == 'PLANNING_TIMEOUT' and retries < 2:
+                retries += 1
+                continue
             goal = decision.goal
             if goal is None:
                 if decision.status == 'EXHAUSTED' and completed:
@@ -57,7 +61,8 @@ class ExplorationPilot(NavigationPilot):
                 heading = yaw + (.45 if scans == 1 else -.9)
             else:
                 # Reobserve before committing to a distant frontier.
-                target = safe_step(grid,(x,y),goal.xy,self.planning_radius)
+                waypoint = next((pt for pt in goal.path[1:] if math.dist((x,y),pt)>.08),goal.xy)
+                target = safe_step(grid,(x,y),waypoint,self.planning_radius)
                 if target is None:
                     policy.record(goal,False)
                     self.record(event='EXPLORATION_NO_PROGRESS',index=index)

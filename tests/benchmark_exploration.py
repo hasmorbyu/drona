@@ -61,12 +61,14 @@ def run(layout, policy_type, max_goals):
     position, yaw = (0.,0.), 0.
     distance = 0.
     path_history = []
+    attempts = []
     status = 'GOAL_BUDGET'
     for _ in range(max_goals):
         virtual_scan(geometry,truth,observed,position)
         payload = bytes(value+1 for value in observed)
         grid = Grid(**geometry,data=tuple(observed),revision=hashlib.sha256(payload).hexdigest())
         decision = policy.select(grid,position,yaw,RADIUS)
+        attempts.append(getattr(policy,'trace',[]))
         if decision.goal is None:
             status = decision.status
             break
@@ -86,7 +88,7 @@ def run(layout, policy_type, max_goals):
                              'path_m':route.cost_m,'planned_clearance_m':route.minimum_clearance_m})
     return {'algorithm':policy.version,'status':status,'goals':len(path_history),
             'distance_m':distance,'observed_free_fraction':observed.count(0)/truth.count(0),
-            'goal_records':path_history}
+            'goal_records':path_history,'planning_attempts':attempts}
 
 
 def main():

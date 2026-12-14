@@ -129,15 +129,13 @@ def plan(grid, start, goal, radius, *, max_expansions=100000, timeout_s=.2):
             if dx and dy and (grid.cell_clearance(ix+dx, iy) <= radius+1e-10 or
                               grid.cell_clearance(ix, iy+dy) <= radius+1e-10):
                 continue
-            if not grid.edge_clear(ix, iy, jx, jy, radius):
-                continue
             # Fixed nonnegative risk penalty biases routes away from obstacles.
             # cost_m in the public result remains physical simplified path length.
             distance = grid.resolution*math.hypot(dx, dy)
             risk = .02/max(clearance-radius, .05)
             total = cost+distance*(1+min(1., risk))
             other = jy*grid.width+jx
-            if total < costs.get(other, math.inf):
+            if total < costs.get(other, math.inf) and grid.edge_clear(ix, iy, jx, jy, radius):
                 costs[other], parents[other] = total, node
                 centre = grid.cell_to_world(jx, jy)
                 heapq.heappush(queue, (total+math.dist(centre, goal), total, serial, other))
@@ -155,15 +153,22 @@ def plan(grid, start, goal, radius, *, max_expansions=100000, timeout_s=.2):
     # Greedy visibility simplification is purely geometric, not a trajectory fit.
     simplified, index = [chain[0]], 0
     while index < len(chain)-1:
-        for following in range(len(chain)-1, index, -1):
+        # Bisect the interval to find a visible waypoint. A
+        # non-monotone visibility boundary may leave extra turns, but no
+        # shortcut is used without checking its entire swept footprint.
+        good, bad = index, len(chain)
+        while good+1 < bad:
             if expired():
                 return result('TIMEOUT', 'planning deadline during geometric simplification')
-            if grid.segment_clear(chain[index], chain[following], radius):
-                simplified.append(chain[following])
-                index = following
-                break
-        else:
+            following = (good+bad)//2
+            if grid.segment_clear(chain[index],chain[following],radius):
+                good = following
+            else:
+                bad = following
+        if good == index:
             return result('NO_PATH', 'internal route failed final swept-circle validation')
+        simplified.append(chain[good])
+        index = good
     minimum = math.inf
     for a, b in zip(simplified, simplified[1:]):
         minimum = min(minimum, grid.segment_clearance(a, b))

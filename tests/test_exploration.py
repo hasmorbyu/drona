@@ -53,3 +53,24 @@ class ExplorationFixtures(unittest.TestCase):
 
     def test_closed_map_exhaustion(self):
         self.assertEqual(Frontier().select(sample_grid(False),(1.,1.),0.,.46).status, 'EXHAUSTED')
+
+    def test_timeout_is_retried_and_never_reported_as_exhaustion(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        timeout = SimpleNamespace(status='TIMEOUT', elapsed_s=.2)
+        for policy in (Frontier(),V7()):
+            with patch('navigation.exploration.plan', return_value=timeout) as planner:
+                decision = policy.select(sample_grid(),(1.,1.),0.,.46)
+                self.assertEqual(decision.status,'PLANNING_TIMEOUT')
+                self.assertGreaterEqual(planner.call_count,2)
+                self.assertLessEqual(planner.call_count,5)
+
+    def test_v7_keeps_visited_branch_as_fallback(self):
+        from navigation.exploration import Node
+        policy = V7()
+        policy.nodes.append(Node((1.,1.),(True,True,True,True),visited={1}))
+        policy.active = 0
+        left = Viewpoint((1.,1.5),0.,10,1.)
+        right = Viewpoint((1.,.5),0.,10,1.)
+        ordered = policy.candidates((1.,1.),0.,sample_grid(),[left,right])
+        self.assertEqual(ordered,[right,left])
