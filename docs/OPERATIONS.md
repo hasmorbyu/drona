@@ -144,12 +144,19 @@ triggers cleanup and landing. The automated operator exercises the HTTP
 interface, including rejection of unauthorized, duplicate and waypoint
 requests. It cannot supply a path or target. This is a simulation test.
 
-On the provisioned host, generate the suite once, then run both policies
+For an existing pinned simulator installation, with no simulation running,
+apply the SITL-only estimator publication update using
+`bash infra/build_sitl_status.sh` from the checkout. Fresh installations
+use the same patch in `infra/provision_native.sh`. This rebuild changes
+the status reporting period to 250 ms in simulated time and preserves
+immediate status change reporting. The watchdog remains two wall seconds.
+
+On the provisioned host, generate the v3 suite once, then run both policies
 serially with a fresh label. Use just `1` instead of `{1..15}` for M01.
 
 ```bash
 cd /home/hasmorbyu/Projects/drona
-python3 simulation/rescue_suite.py evidence/arenas/rescue-v2
+python3 simulation/rescue_suite.py evidence/arenas/rescue-v3
 unshare --user --map-root-user --net bash -c '
   ip link set lo up && source /opt/ros/lyrical/setup.bash || exit 1
   export ROS_LOG_DIR=$(mktemp -d)

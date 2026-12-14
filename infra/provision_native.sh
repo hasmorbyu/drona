@@ -9,7 +9,7 @@ if [[ ! -d "$source_dir/.git" ]]; then
 fi
 [[ $(git -C "$source_dir" rev-parse HEAD) == d6f12ad1c4f70ad3230afd7d86e971421e02fef4 ]] || { echo 'PX4 source pin mismatch' >&2; exit 2; }
 git -C "$source_dir" submodule update --init --recursive --depth 1
-for patch_name in 0001-reject-invalid-optical-flow.patch 0002-default-sensor-temperature-celsius.patch; do
+for patch_name in 0001-reject-invalid-optical-flow.patch 0002-default-sensor-temperature-celsius.patch 0005-sitl-estimator-status.patch; do
  patch_file="$root/infra/patches/$patch_name"
  if git -C "$source_dir" apply --check "$patch_file"; then
   git -C "$source_dir" apply "$patch_file"

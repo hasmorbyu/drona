@@ -15,6 +15,10 @@ def request(method,path,status=200):
     try:
         conn.request(method,path,headers=headers)
         result=conn.getresponse()
+        if status is None:
+            if result.status not in (204,409):
+                raise RuntimeError((method,path,result.status))
+            return result.status
         assert result.status==status,(method,path,result.status)
         return result.read()
     finally:
@@ -39,10 +43,14 @@ while time.monotonic()<deadline+480:
         if started:break
         raise
     state=data['mission'] or {}
-    if not started and state.get('ready'):
-        assert data['map'] and data['state']['ready'] and data['rescue']
+    if (not started and state.get('ready') and data['map']
+            and (data['state'] or {}).get('ready') and data['rescue']):
         assert request('GET','/camera.jpg').startswith(b'\xff\xd8')
-        request('POST','/start',204)
+        # A readiness change between poll and POST must not authorize
+        # flight. Recheck all observations before a fresh request.
+        if request('POST','/start',None)==409:
+            time.sleep(.3)
+            continue
         request('POST','/start',409)
         started=True
         print('GCS start accepted, duplicate and unauthorized commands rejected',flush=True)

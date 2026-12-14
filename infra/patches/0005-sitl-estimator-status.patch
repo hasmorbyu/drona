@@ -1,0 +1,17 @@
+--- a/src/modules/ekf2/EKF2.cpp
++++ b/src/modules/ekf2/EKF2.cpp
+@@ -1879,8 +1879,14 @@
+ 
+ void EKF2::PublishStatusFlags(const hrt_abstime &timestamp)
+ {
++#if defined(CONFIG_ARCH_BOARD_PX4_SITL)
++	// Publish current flags at 4 Hz in lockstep simulation. Retain
++	// immediate publication on every control or fault status change.
++	bool update = (timestamp >= _last_status_flags_publish + 250_ms);
++#else
+ 	// publish at ~ 1 Hz (or immediately if filter control status or fault status changes)
+ 	bool update = (timestamp >= _last_status_flags_publish + 1_s);
++#endif
+ 
+ 	// filter control status
+ 	if (_ekf.control_status().value != _filter_control_status) {

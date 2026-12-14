@@ -213,3 +213,11 @@ takeoff clocks, concurrent map publication and altered grid contents.
 Exploration fixtures require a checked local route after remote timeouts
 and an explicit timeout when no route was verified. Run paired SITL tests
 separately from compute-heavy checks to avoid skewing simulation speed.
+
+### 15 December 2026
+
+The aperture regression checks all fifteen generated launch enclosures
+using actual collision boxes and 720 rays. The GCS fixture alternates ready
+and unhealthy observations around a rejected Start. Run make check before
+SITL. Inspect the per-run localization/observations.jsonl estimator_sources
+timestamps and mapping-observation/status.json independently of flight pass.

@@ -152,3 +152,10 @@ Validate paired M01 flights before promoting the integration to M02–M15.
 Keep launch failures, partial entry, recognition, landing and full returns
 separate. Check maximum grid size and exploration extent on large layouts.
 See PHASE6_REPORT.md for the evidence and OPERATIONS.md for reproduction.
+
+### 15 December 2026
+
+Use rescue-v3 and the status publication patch for new paired flights.
+Retain the earlier v2 trials and distinguish simulator geometry fixes from
+policy performance. Full physical entry, correct tags, return and landing
+remain required on each map for both policies.

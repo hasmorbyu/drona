@@ -168,7 +168,7 @@ class EstimatorAdapter(Node):
             return 'PX4 estimator source flags missing/stale'
         flags = self.last_flags[0]
         try:
-            # DDS source flags are published at ~1Hz or on source/fault changes (pinned EKF2::PublishStatusFlags).
+            # DDS source flags are published at 4 Hz in patched SITL or on source/fault changes (pinned EKF2::PublishStatusFlags).
             validate_stamp(flags.timestamp, self.clock_ns, max_sim_age=1.25)
         except ValueError as error:
             return str(error)

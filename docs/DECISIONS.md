@@ -250,3 +250,17 @@ Exploration drains at most 64 queued MAVLink records within an additional
 settle for 1.5 seconds on both clocks within 25 simulated and 40 wall
 seconds. The search reserves 250 ms of its original decision budget for
 checked local steps when distant routes fail.
+
+### 15 December 2026, launch scan support and simulation timing
+
+Keep v2 observations intact. Use v3 for new trials. Add two short return
+walls outside the one-metre entrance to connect the staging side panels
+to the corridor. Tests check simulated collision geometry independently
+of navigation. Neither occupancy values nor plan clearance are overridden.
+
+Source pin d6f12ad1c4f70ad3230afd7d86e971421e02fef4, patch 0005.
+On the loaded workstation, PX4 estimator status intervals reached 2.61
+wall seconds. Request current estimator flags at 4 Hz from the SITL build
+instead of 1 Hz. Retain the watchdog and immediate source/fault publication.
+The GCS test operator may retry an explicitly rejected Start only after a
+fresh ready observation, and still requires rejection of duplicate Start.
