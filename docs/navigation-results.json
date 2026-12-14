@@ -1,0 +1,103 @@
+{
+  "thresholds_sha256": "86819573cfaf1906f59b96bcbafe0652824be66dcc60b382681d2aac9ca94b5c",
+  "runs": [
+    {
+      "run": "d91-1214-t01",
+      "kind": "normal",
+      "checks": 25,
+      "failures": [],
+      "error": null,
+      "reached": 11,
+      "expected": 11,
+      "max_error_m": 0.047218458975262646,
+      "guard_m": 0.34813319055276226,
+      "plan_max_s": 0.003717545999961658,
+      "verdict_sha256": "02d98a0bf79efc4855ab76e0b5f9071b8c0f3ac413126021d345a5c0dd436741",
+      "passed": true
+    },
+    {
+      "run": "d91-1214-bend",
+      "kind": "normal",
+      "checks": 25,
+      "failures": [],
+      "error": null,
+      "reached": 8,
+      "expected": 8,
+      "max_error_m": 0.054794350480434705,
+      "guard_m": 0.3382626356296832,
+      "plan_max_s": 0.0023492989998885605,
+      "verdict_sha256": "9160b9b3db7ce31a358bad1e6e137454b63f66b26ebc6de3374f72d6945ce74c",
+      "passed": true
+    },
+    {
+      "run": "d91-1214-straight",
+      "kind": "normal",
+      "checks": 25,
+      "failures": [],
+      "error": null,
+      "reached": 7,
+      "expected": 7,
+      "max_error_m": 0.03317953639031457,
+      "guard_m": 0.3760037520303101,
+      "plan_max_s": 0.0028220960000453488,
+      "verdict_sha256": "40a4b7206353b52f130fcdba82e54b4be6ee95efdc8c6d9c1036251991e396ea",
+      "passed": true
+    },
+    {
+      "run": "render6-1214-wall",
+      "kind": "blocked-route",
+      "checks": 27,
+      "failures": [],
+      "error": null,
+      "reached": 1,
+      "expected": 2,
+      "max_error_m": 0.00916763341584237,
+      "guard_m": 0.37173042254888256,
+      "plan_max_s": 0.0006975849996706529,
+      "verdict_sha256": "3875e23d135d13f0461206e401b3e12e0f32dbcaa831ce26352a4b7e98c07619",
+      "passed": true
+    },
+    {
+      "run": "layer-1214-unreachable",
+      "kind": "unreachable-goal",
+      "checks": 22,
+      "failures": [],
+      "error": null,
+      "reached": 1,
+      "expected": 2,
+      "max_error_m": 0.02070492357742603,
+      "guard_m": 0.38246359492198445,
+      "plan_max_s": 0.0020670800001880707,
+      "verdict_sha256": "bfb115670e8c3045e0b96ca38f79cfff092a89d58727c7b8378febc2e8787349",
+      "passed": true
+    },
+    {
+      "run": "approach-1214-odom",
+      "kind": "odom-loss",
+      "checks": 22,
+      "failures": [],
+      "error": null,
+      "reached": 3,
+      "expected": 5,
+      "max_error_m": 0.025513674212112702,
+      "guard_m": 0.37906669622014677,
+      "plan_max_s": 0.0008878340004230267,
+      "verdict_sha256": "c490b94f7ba8f5dfdc34aaa7aa48c54945ff177ca33a045da304f51e784291f7",
+      "passed": true
+    },
+    {
+      "run": "default-1214-tf",
+      "kind": "tf-loss",
+      "checks": 22,
+      "failures": [],
+      "error": null,
+      "reached": 3,
+      "expected": 5,
+      "max_error_m": 0.023519902400913065,
+      "guard_m": 0.3708083966414436,
+      "plan_max_s": 0.0006572629999936908,
+      "verdict_sha256": "dbe598a71dcbd6378a7ee22b873f070532f78199cf3f7def80b351287bbca242",
+      "passed": true
+    }
+  ]
+}

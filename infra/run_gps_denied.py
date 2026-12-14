@@ -44,12 +44,34 @@ def chamber(output):
     ET.indent(root,space='  ');output.write_text(ET.tostring(root,encoding='unicode'))
 
 
+def wait_for_physics_clock(world, simulator, environment, *, minimum_s=1., wait_s=15.):
+    """Keep PX4 startup off the very first lockstep samples."""
+    deadline = time.monotonic()+wait_s
+    command = ['gz','topic','-e','-t',f'/world/{world}/stats','--json-output','-n','1']
+    while simulator.poll() is None and time.monotonic() < deadline:
+        try:
+            sample = subprocess.run(command,env=environment,capture_output=True,
+                                    text=True,timeout=min(2.,max(.1,deadline-time.monotonic())))
+            if sample.returncode == 0 and sample.stdout.strip():
+                stats = json.loads(sample.stdout)
+                stamp = stats.get('sim_time',stats.get('simTime',{}))
+                elapsed = float(stamp.get('sec',0))+float(stamp.get('nsec',0))*1e-9
+                if elapsed >= minimum_s and not stats.get('paused',False):
+                    return elapsed
+        except (subprocess.TimeoutExpired,ValueError,TypeError):
+            continue
+        time.sleep(.05)
+    raise RuntimeError('Gazebo did not reach the navigation startup clock gate')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--world',choices=WORLDS,default='test_chamber')
     parser.add_argument('--duration',type=float,default=180)
     parser.add_argument('--evidence',type=Path,required=True)
     parser.add_argument('--headless',action='store_true');parser.add_argument('--check',action='store_true')
+    parser.add_argument('--navigation-sitl-profile',action='store_true',
+                        help='Use navigation SITL estimator calibration and startup gate')
     parser.add_argument('--low-texture',action='store_true',help='Explicit development negative test: uniform floor albedo')
     a=parser.parse_args()
     if not 0<a.duration<=900:parser.error('duration must be (0,900]')
@@ -126,7 +148,12 @@ def main():
     env.pop('GZ_SIM_SERVER_CONFIG_PATH',None)
     env['GZ_SIM_RESOURCE_PATH']=str(resources)
     env['GZ_SIM_SYSTEM_PLUGIN_PATH']=str(ROOT/'.cache/PX4-Autopilot/build/px4_sitl_default/src/modules/simulation/gz_plugins')
-    for key,value in PARAMS.items():env['PX4_PARAM_'+key]=str(value)
+    parameters = dict(PARAMS)
+    if a.navigation_sitl_profile:
+        parameters['EKF2_HEAD_NOISE'] = .10
+        parameters['EKF2_OF_N_MIN'] = .08
+        env.setdefault('LP_NUM_THREADS','4')
+    for key,value in parameters.items():env['PX4_PARAM_'+key]=str(value)
     commands=[['gz','sim','-r','-s','--seed','71','-v','3',str(worldpath)]]
     if a.headless:commands[0].append('--headless-rendering')
     else:commands.append(['gz','sim','-g'])
@@ -135,13 +162,17 @@ def main():
     def stop(signum,frame):raise KeyboardInterrupt
     signal.signal(signal.SIGTERM,stop)
     try:
+        clock_at_px4_start = None
         for i,cmd in enumerate(commands):
+            if a.navigation_sitl_profile and i==len(commands)-1:
+                clock_at_px4_start = wait_for_physics_clock(a.world,children[0],env)
             log=(out/f'process-{i}.log').open('w');logs.append(log)
             children.append(subprocess.Popen(cmd,cwd=out,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True))
         manifest={'profile':'gps_denied','commands':commands,'pids':[x.pid for x in children],'partition':env['GZ_PARTITION'],'ros_domain':72,
                   'sensor_condition':'low_texture' if a.low_texture else 'textured_floor',
                   'world':a.world,'seed':71,'world_file':str(worldpath),'world_sha256':hashlib.sha256(worldpath.read_bytes()).hexdigest(),
-                  'model_sha256':hashlib.sha256(modelpath.read_bytes()).hexdigest(),'effective_px4_parameters':PARAMS,
+                  'clock_at_px4_start_sim_s':clock_at_px4_start,
+                  'model_sha256':hashlib.sha256(modelpath.read_bytes()).hexdigest(),'effective_px4_parameters':parameters,
                   'px4_binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest(),
                   'native_library_sha256':{str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest()
                     for path in [ROOT/'.cache/PX4-Autopilot/build/px4_sitl_default/OpticalFlow/install/lib/libOpticalFlow.so',
@@ -158,6 +189,9 @@ def main():
                    if command[:3]!=['gz','sim','-g']):code=3;break
             time.sleep(.2)
     except KeyboardInterrupt:code=130
+    except RuntimeError as error:
+        print(str(error),flush=True)
+        code=2
     finally:
         for child in reversed(children):
             try:os.killpg(child.pid,signal.SIGTERM)

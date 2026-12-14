@@ -12,7 +12,10 @@ class InitialReadiness:
     MAXIMUM_SAMPLE_GAP_NS=200_000_000
     MAXIMUM_WALL_GAP_S=1.
 
-    def __init__(self):
+    def __init__(self, *, navigation=False):
+        if navigation:
+            self.MINIMUM_CLOCK_NS=12_000_000_000
+            self.CONTINUOUS_HEALTH_NS=4_000_000_000
         self.invalidate('waiting for validated estimator samples')
 
     def invalidate(self,reason):
@@ -51,8 +54,8 @@ class InitialReadiness:
         stable_ns=stamp_ns-self.start_ns
         opened=clock_ns>=self.MINIMUM_CLOCK_NS and stable_ns>=self.CONTINUOUS_HEALTH_NS
         self.reason=('initial estimator convergence complete' if opened else
-            f'waiting for estimator convergence: clock {clock_ns*1e-9:.2f}/5.00s, '
-            f'healthy source {stable_ns*1e-9:.2f}/2.00s, reset counter {counter}')
+            f'waiting for estimator convergence: clock {clock_ns*1e-9:.2f}/{self.MINIMUM_CLOCK_NS*1e-9:.2f}s, '
+            f'healthy source {stable_ns*1e-9:.2f}/{self.CONTINUOUS_HEALTH_NS*1e-9:.2f}s, reset counter {counter}')
         return opened
 
     def snapshot(self):

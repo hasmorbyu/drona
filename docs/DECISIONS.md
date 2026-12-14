@@ -83,3 +83,158 @@ D76 (23 November 2026, checkpoint sequencing): Owner explicitly requested a loca
 Phase2-only commit before starting Phase3. Stage verified Phase2 source, tests,
 docs and retained evidence, excluding initial Phase3 work. This is a one-time
 checkpoint permission, not permission to push or automatically commit later work.
+
+D77 (23 November 2026): Owner explicitly authorised Phase3 shared safe navigation.
+Earlier Phase3-stop wording is historical. Phases4–6 remain unauthorised and all
+Git writes still need separate explicit permission. Keep tested native PX4/SLAM
+stack and separate Phase1/2 baselines; add one shared live-map planner/guidance/
+safety path with explicit development goal tests, not exploration or mission code.
+Contract and controlled file ownership are in interfaces/phase3.md.
+
+The requested Phase2-only local checkpoint is `2906110c11933df23b4aa74764298ed857b65c51`; verified no Phase3 files in its3705 paths. No push performed.
+
+D78 (Phase3 measured telemetry): Calibration02 returnedFAIL and verified LAND on
+a1.786s wall heartbeat gap spanning1.007s actualPX4 source time; high-rate local
+state resumed before the fixed1Hz heartbeat. Keep the1.5wallsecond watchdog and
+all source/quality limits. PinnedPX4 explicitly rejects HEARTBEAT interval
+changes; use supported MAV_CMD_REQUEST_MESSAGE for real heartbeat responses at
+bounded.4s requests in the Phase3 adapter. This changes observation frequency,
+not state, aiding, firmware or safety limits. Actual response/cadence verification
+remains required; no mock heartbeat is permitted.
+
+D79 (owner-requested Phase2 visual demo): The delayed-viewer demo also triggered
+the same fixed1Hz heartbeat wall-age limit while opening GUI windows. Apply
+supported MAV_CMD_REQUEST_MESSAGE heartbeat observations to the shared developer
+adapter at its existing.5s outgoing heartbeat cadence. All actual heartbeat,
+estimator, source and sensor limits remain unchanged; requests never fabricate
+received state. Original failures remain FAIL. Verify a fresh actual ring demo
+and unchanged frozen accuracy after this common telemetry-observation change.
+
+D80 (25 November 2026, navigation live-state planar tolerance): During flight in
+calibration03, translation and attitude tilt reached ~0.98 deg (ry = 0.00856),
+causing lookup of map->odom to trigger an overly tight planar tolerance of 0.001
+(0.057 deg) in navigation/observe.py. In ROS 2 tf, SLAM Toolbox derives map->odom
+as map->base_link * inv(odom->base_link); as the drone tilts to accelerate or brake,
+small out-of-plane components appear. Update the planar tolerance from 0.001 to 0.1
+(~11.48 deg), matching the quadrotor's documented 10-degree tilt envelope with a
+small margin, while strictly rejecting any non-planar corruption or tumbling.
+Re-verified with all 264 unit tests and ROS observer fixtures (run-04, 10/10 PASS).
+
+D81 (9 December 2026, Phase 3 source-time frame projection): D80's tolerance
+allowed tilted transforms while the pilot used yaw alone. Compose the full
+map←odom rotation with odometry position, body forward axis and velocity at the
+odometry stamp, then project onto map XY. Solve the horizontal projection for
+odom XY commands with fixed odom Z. Keep the continuous-odom command limits and
+the existing freshness and tilt checks. The evaluator uses the logged initial
+transform and fixed-altitude plane for endpoint alignment. Prior planar traces
+remain readable. The focused tilted-transform fixtures and the 266-test
+regression pass. The Phase 3 numeric acceptance limits remain proposed.
+
+D82 (9 December 2026, M01 terminal approach and evaluator agreement):
+Calibration 04 recorded delayed deceleration and about 0.07 m of physical
+overshoot past the return target. Use a provisional 1.5 s terminal approach
+horizon alongside the reaction-aware stopping-travel bound, to begin tapering
+earlier. Keep route geometry, tolerance, speed, acceleration and protected
+margin unchanged. Align the independent geometry digest with the live grid
+snapshot contract, compare TF publication stamps to the existing bounded
+positive-offset allowance, and accept the runtime's recorded odom/TF stop
+labels for their corresponding loss trials. The failed flight and original
+evaluation remain in evidence alongside the corrected recheck.
+
+D83 (9 December 2026, Phase 3 preflight ordering): Calibrations 06 and 07
+remained unarmed after the pilot's bounded initial heartbeat wait expired
+while the stack was starting. Start the Phase 3 pilot only after the existing
+mapping/TF readiness check and sensor check succeed, within the supervisor's
+existing 90 s startup budget. Keep the pilot's heartbeat wait, watchdog and
+prearm checks. A requested flight can only pass after its pilot has run and
+exited successfully. Phase 2 retains its existing launch order.
+
+D84 (9 December 2026, unreachable-goal evaluator clock): Measure the reaction
+from dispatch of the explicit unreachable goal and require independent evidence
+of a typed planner rejection. The asynchronous planner may report its result
+after guidance has already entered HOLD. Preserve the original verdict and
+save the corrected analysis separately. The frozen reaction-time limit remains
+0.5 s.
+
+D85 (9 December 2026, TF source time and delivery time): The observer snapshot
+from the second obstacle run had a valid TF timestamp and an expired
+timestamp-advancement timer. SLAM ToolBox publishes at 20 Hz and timestamps
+from a slower source scan. Measure wall freshness from actual dynamic
+map←odom message delivery, with the existing 0.2 s deadline. Independently
+require the scan underlying the latest transform to be at most 0.2 s old in
+simulation time after subtracting the pinned 0.2 s publication offset.
+Continued transmission of an old sample cannot satisfy the source-age check.
+Retain the stopped-publisher fixture and verify both duplicate delivery and
+source expiry in the isolated ROS fixture.
+
+D86 (12 December 2026, AirMouse source update): Use the locally archived
+NIDAR 26–27 v2.2 rulebook and Annexure 5 as the current competition source.
+Treat its sample route as a layout reference. Use independent authored and
+seeded layouts for development and evaluation, with one-metre scoring cells.
+Retain Phase 3 flight safety and frozen criteria during later component work.
+
+D87 (12 December 2026, navigation SITL heading calibration): The retained
+L-bend and T-junction PX4 logs had active magnetic heading fusion, a 0.30 rad
+configured measurement noise and less than 0.001 rad sample variation on the
+stationary simulated ground. The yaw variance remained about 0.035 rad² and
+lateral position uncertainty grew with distance. Test a conservative 0.15 rad
+noise setting for navigation SITL, with firmware readback and the same
+position-uncertainty, motion and guard clearance limits. Phase 2 mapping-only
+launches retain their original parameter profile.
+
+D88 (12 December 2026, obstacle timing and early hold): Check the active
+segment against fresh LiDAR before map reclassification. Keep the physical
+braking slew limit. For a witnessed injected collider, anchor the 0.5 s
+reaction/command stop limit to the evaluator's last absent sample, checking
+both source time and wall receipt. Reject malformed or wide arrival brackets.
+Keep original run outcomes and command histories in their own artifacts.
+
+D89 (12 December 2026, navigation startup and near-goal braking): The L-bend
+startup had a real PX4 reset at 9.55 s after odometry first published at 8.59 s.
+Require at least 12 s on the source clock and 4 s of continuous valid samples
+before the first navigation odometry publication. Resets after publication
+still latch. Verify progressing Gazebo statistics before starting PX4 and cap
+software-renderer threads for navigation runs. Start navigation after measured
+stable hover rather than holding the takeoff target for a fixed 25 seconds.
+Within 0.35 m of the active stopping point, reserve 0.20 s of the 0.50 s
+obstacle-stop budget for detection and control and cap the approach speed at
+0.09 m/s under the existing 0.30 m/s² braking limit. The wall fixture triggers
+on measured motion inside that approach envelope; other fault triggers retain
+their original speeds.
+
+D90 (12 December 2026, second navigation calibration candidate): T junction
+still exceeded 0.25 m² after eight goals with 0.15 rad heading measurement
+noise. The earlier same-profile run had 0.012 rad independent heading error
+at the 95th percentile. Test 0.10 rad in the simulated magnetic environment
+and retain the covariance gate. The wall run at 0.09 m/s achieved zero command
+in 0.407 source seconds and 0.574 wall seconds. Reserve 0.30 s for observed
+delivery delays, yielding a 0.06 m/s near-waypoint approach cap. The separate
+wall fixture still requires motion verified by the independent evaluator.
+
+D91 (12 December 2026, simulator optical-flow calibration): The 0.10 rad
+heading profile completed nine T-junction goals before the 0.25 m² gate.
+The saved PX4 optical-flow innovations were below 0.017 rad/s at the 99th
+percentile on both axes; the high-quality measurement floor was 0.15 rad/s.
+Test a 0.08 rad/s floor with actual parameter readback. Retain the low-quality
+noise of 0.50 rad/s, quality gates and position variance gate. Widen the
+near-goal speed-cap zone to 0.50 m. The wall fixture must observe the
+measured steady approach speed before injecting.
+
+## D92 — 14 December 2026, serial navigation trials
+The owner authorised continued work through Phase 6 and GitHub checkpoints for
+completed phases. Preserve independent acceptance before declaring a pass.
+The D91 approach cap makes the previous 0.25 m goal incapable of triggering
+the odometry and TF loss fixtures above 0.10 m/s. Use a 0.85 m approach for
+these two tests. Keep speed, measured motion and deadline checks unchanged.
+The obstacle test remains a low-speed exposure. Keep raw flight files local.
+
+## D93 — Local obstacles during a SLAM hold
+
+In d91-1214-wall the scan triggered HOLD and met both stopping deadlines.
+The SLAM motion filter had no new keyframe while stationary. There was no
+post-injection planning snapshot, so blocked-plan and observed-wall checks
+failed. Preserve that failure. After braking, retain a fresh centred planar
+scan as an additive obstacle layer for the current goal. Replan with the
+same A* clearance. Archive both the raw scan and the derived grid, keeping
+the original SLAM data intact. No world or fault coordinates enter the layer.
+The map uses the latest aligned pose within the sensor freshness window.

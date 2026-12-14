@@ -50,6 +50,14 @@ class InitialReadinessChecks(unittest.TestCase):
         for source_us in range(6_100_000,8_000_000,100_000):self.assertFalse(self.observe(gate,source_us))
         self.assertTrue(self.observe(gate,8_000_000))
 
+    def test_navigation_waits_for_late_reset_and_a_complete_window(self):
+        gate=module.InitialReadiness(navigation=True)
+        for stamp in range(6_500_000,9_600_000,100_000):
+            self.assertFalse(self.observe(gate,stamp))
+        for stamp in range(9_600_000,13_600_000,100_000):
+            self.assertFalse(self.observe(gate,stamp,counter=11))
+        self.assertTrue(self.observe(gate,13_600_000,counter=11))
+
     def test_wall_gap_or_wall_clock_reversal_restarts_candidate(self):
         for next_wall in [12.,9.]:
             with self.subTest(next_wall=next_wall):

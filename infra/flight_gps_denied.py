@@ -4,6 +4,7 @@
 Only accepts an owned local SITL manifest. Never use on physical hardware.
 """
 import argparse
+import fcntl
 import json
 import math
 import signal
@@ -34,6 +35,13 @@ class Abort(Exception): pass
 
 class Pilot:
     def __init__(self,args):
+        # Shared by Phase2 and Phase3 developer adapters. MAVLink UDP reuse alone
+        # is not authority arbitration; refuse a second local controller.
+        self._control_lock=(Path(__file__).resolve().parents[1]/'.cache/flight-authority.lock').open('a+')
+        try:fcntl.flock(self._control_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except OSError:
+            self._control_lock.close()
+            raise RuntimeError('another flight adapter owns control authority')
         self.args=args; self.state={}; self.start=time.monotonic();self.last_heartbeat=0;self.phase='preflight';self.cleaning=False
         args.output.mkdir(parents=True,exist_ok=False)
         self.log=(args.output/'mavlink.jsonl').open('w')
@@ -50,6 +58,13 @@ class Pilot:
             now=time.monotonic()
             if now-self.last_heartbeat>.5:
                 self.conn.mav.heartbeat_send(mavutil.mavlink.MAV_TYPE_GCS,mavutil.mavlink.MAV_AUTOPILOT_INVALID,0,0,0);self.last_heartbeat=now
+                # Pinned PX4 HEARTBEAT stream is fixed at1Hz. Request an actual
+                # firmware response too: preserve the1.5s wall watchdog even
+                # when simulator/GUI startup runs slower than real time.
+                # Reconcile with subclass: skip redundant polling if subclass already polls.
+                if not hasattr(self,'last_heartbeat_poll') or now-getattr(self,'last_heartbeat_poll',0)>.5:
+                    self.command(mavutil.mavlink.MAV_CMD_REQUEST_MESSAGE,0)
+                    self.record(event='HEARTBEAT_REQUEST',message_id=0)
             message=self.conn.recv_match(blocking=True,timeout=.025)
             if not message or message.get_srcSystem()!=1 or message.get_srcComponent()!=1:continue
             kind=message.get_type();self.state[kind]=(time.monotonic(),message)
@@ -138,6 +153,9 @@ class Pilot:
         expected={'SYS_HAS_GPS':0,'EKF2_GPS_CTRL':0,'EKF2_EV_CTRL':0,'EKF2_AGP_CTRL':0,'EKF2_OF_CTRL':1,'EKF2_RNG_CTRL':2,'UXRCE_DDS_SYNCT':0}
         for name in ['SIM_GPS_USED','EKF2_HGT_REF','EKF2_OF_QMIN','EKF2_OF_QMIN_GND','EKF2_MIN_RNG','EKF2_OF_POS_X','EKF2_OF_POS_Z','EKF2_RNG_POS_Z']:
             expected[name]=manifest['effective_px4_parameters'][name]
+        for name in ('EKF2_HEAD_NOISE','EKF2_OF_N_MIN'):
+            if name in manifest['effective_px4_parameters']:
+                expected[name]=manifest['effective_px4_parameters'][name]
         for name in expected:self.conn.mav.param_request_read_send(1,1,name.encode(),-1)
         self.pump(5)
         wrong={key:{'expected':value,'actual':self.params.get(key)} for key,value in expected.items() if self.params.get(key) is None or not math.isclose(self.params[key],value,rel_tol=1e-5,abs_tol=1e-6)}

@@ -8,3 +8,10 @@ build/
 evidence/**/dataman
 evidence/**/etc
 evidence/**/test_data
+
+# Local simulator replays, source snapshots and generated assets.
+# Preserve historical tracked evidence and explicitly curate release verdicts.
+/evidence/phase[2-6]/
+/evidence/evaluator/phase[2-6]/
+/evidence/arenas/
+/research.zip

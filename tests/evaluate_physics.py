@@ -79,6 +79,7 @@ def collect(args):
     selector.register(proc.stdout,selectors.EVENT_READ)
     selector.register(proc.stderr,selectors.EVENT_READ)
     buffer=b'';samples=[];errors=[];stderr=b'';total=0;last_sim=None;stop=False;interrupted=False
+    spawn_observation = {'last_absent': None, 'first_present': None}
     def request_stop(signum,frame):
         raise KeyboardInterrupt
     previous_term=signal.signal(signal.SIGTERM,request_stop)
@@ -103,6 +104,12 @@ def collect(args):
                         if not line.strip():continue
                         try:
                             message=json.loads(line)
+                            if args.watch_spawn and spawn_observation['first_present'] is None:
+                                header = message.get('header', {}).get('stamp', {})
+                                sim_s = float(header.get('sec', 0))+float(header.get('nsec', 0))*1e-9
+                                visible = any(p.get('name') == args.watch_spawn for p in message.get('pose', []))
+                                key = 'first_present' if visible else 'last_absent'
+                                spawn_observation[key] = {'sim_s': sim_s, 'receipt_wall_s': time.monotonic()}
                             sample=extract(message,args.model)
                             if last_sim is not None and sample['sim_s']<last_sim:
                                 raise ValueError('simulation timestamp reset during evaluator run')
@@ -142,6 +149,10 @@ def collect(args):
             'status':'INTERRUPTED' if interrupted else ('OBSERVED' if len(samples)>=2 and not errors else 'UNAVAILABLE_OR_INVALID'),
             'motion_metrics':metrics(samples),'stderr':stderr.decode(errors='replace')}
     (args.output/'summary.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
+    if args.watch_spawn:
+        spawn_observation['entity'] = args.watch_spawn
+        spawn_observation['scope'] = 'Evaluator-only first entity appearance; wall times are receipt times.'
+        (args.output/'obstacle-appearance.json').write_text(json.dumps(spawn_observation, indent=2)+'\n')
     return report
 
 
@@ -150,11 +161,14 @@ def main():
     p.add_argument('--partition',required=True)
     p.add_argument('--world',choices=['default','test_chamber','straight_corridor','m01_straight','m02_l_bend','m03_t_junction','m06_ring','m08_symmetric'],required=True)
     p.add_argument('--model',required=True)
+    p.add_argument('--watch-spawn')
     p.add_argument('--duration',type=float,default=60)
     p.add_argument('--rate',type=float,default=10)
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
-    if not re.fullmatch(r'[A-Za-z0-9_-]+',a.partition) or not re.fullmatch(r'[A-Za-z0-9_-]+',a.model):p.error('invalid partition/model name')
+    if any(not re.fullmatch(r'[A-Za-z0-9_-]+', name)
+           for name in (a.partition, a.model, a.watch_spawn) if name is not None):
+        p.error('invalid partition/model name')
     if not 0<a.duration<=600 or not 0<a.rate<=10:p.error('duration (0,600], rate (0,10] required')
     output=a.output.resolve()
     if not output.is_relative_to(ROOT/'evidence/evaluator'):p.error('truth output must remain under evidence/evaluator/')

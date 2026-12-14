@@ -53,7 +53,7 @@ def transform(parent, child, xyz, quaternion):
 
 
 class EstimatorAdapter(Node):
-    def __init__(self, calibration, evidence):
+    def __init__(self, calibration, evidence, *, navigation=False):
         super().__init__('drona_px4_odometry', parameter_overrides=[Parameter('use_sim_time', value=True)])
         self.evidence = evidence
         evidence.mkdir(parents=True, exist_ok=True)
@@ -71,7 +71,7 @@ class EstimatorAdapter(Node):
         self.last_rejection = None
         self.clock_skew = []
         self.ever_ready = False
-        self.initialization = InitialReadiness()
+        self.initialization = InitialReadiness(navigation=navigation)
         self.initializing_samples = 0
         self.reason = 'waiting for simulation clock and sensor-estimated state'
         self.latched_fault = None
@@ -272,11 +272,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--calibration', type=Path, required=True)
     parser.add_argument('--evidence', type=Path, required=True)
+    parser.add_argument('--navigation-readiness',action='store_true')
     args, ros_args = parser.parse_known_args()
     rclpy.init(args=ros_args)
     adapter = None
     try:
-        adapter = EstimatorAdapter(args.calibration, args.evidence)
+        adapter = EstimatorAdapter(args.calibration,args.evidence,navigation=args.navigation_readiness)
         rclpy.spin(adapter)
     except KeyboardInterrupt:
         pass

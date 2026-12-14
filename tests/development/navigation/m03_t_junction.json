@@ -1,0 +1,90 @@
+{
+  "purpose": "development_navigation_test",
+  "qualification": "Explicit development goals only. A* uses current live SLAM known-free map; no world layout imported. Not competition exploration.",
+  "frame": "initial_map",
+  "max_displacement_m": 8,
+  "goals": [
+    {
+      "goal_id": "m03_t_junction-initial",
+      "xy_m": [0.25, 0],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m03_t_junction-approach",
+      "xy_m": [0.6, 0],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m03_t_junction-0",
+      "xy_m": [
+        1.2,
+        0
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m03_t_junction-1",
+      "xy_m": [
+        2.4,
+        0
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m03_t_junction-2",
+      "xy_m": [
+        2.4,
+        1.2
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m03_t_junction-3",
+      "xy_m": [
+        2.4,
+        2.4
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m03_t_junction-4",
+      "xy_m": [
+        2.4,
+        0
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m03_t_junction-5",
+      "xy_m": [
+        2.4,
+        -1.2
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m03_t_junction-6",
+      "xy_m": [
+        2.4,
+        -2.4
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m03_t_junction-7",
+      "xy_m": [
+        2.4,
+        0
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m03_t_junction-8",
+      "xy_m": [
+        0,
+        0
+      ],
+      "timeout_s": 60
+    }
+  ]
+}

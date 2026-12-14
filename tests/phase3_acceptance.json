@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "status": "frozen",
+  "scope": "Provisional Phase3 simulation navigation; not hardware/contact certification",
+  "rationale": "Frozen unchanged after calibration-08 completed M01 offline and all 25 calibration checks passed. Protected .15m extra margin and .3m/s/.3m/s2 command limits; independent full-flight physics, fixed initial alignment and archived live-map swept-segment checks. Fault criteria are predeclared for formal verification.",
+  "limits": {
+    "max_endpoint_error_m": 0.2,
+    "min_guard_clearance_m": 0.15,
+    "max_command_speed_mps": 0.3,
+    "max_command_accel_mps2": 0.3,
+    "max_yaw_rate_radps": 0.3,
+    "max_command_gap_s": 0.2,
+    "max_physical_speed_mps": 0.4,
+    "max_truth_gap_s": 0.5,
+    "truth_pair_tolerance_s": 0.075,
+    "min_pair_fraction": 0.95,
+    "max_plan_elapsed_s": 0.2,
+    "fault_reaction_s": 0.5,
+    "max_odom_age_sim_s": 0.2,
+    "max_odom_age_wall_s": 1.0,
+    "max_scan_age_sim_s": 0.2,
+    "max_scan_age_wall_s": 1.0,
+    "max_tf_age_sim_s": 0.2,
+    "max_tf_age_wall_s": 1.0,
+    "max_map_age_sim_s": 2.5,
+    "max_map_age_wall_s": 2.5,
+    "max_health_age_sim_s": 1.25,
+    "max_health_age_wall_s": 2.0
+  }
+}

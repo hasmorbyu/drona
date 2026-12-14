@@ -1,0 +1,13 @@
+{
+  "purpose": "development_navigation_test",
+  "frame": "initial_map",
+  "max_displacement_m": 8,
+  "goals": [
+    {
+      "goal_id": "initial-stationary-scan",
+      "xy_m": [0, 0],
+      "yaw_rad": 0.3,
+      "timeout_s": 30
+    }
+  ]
+}

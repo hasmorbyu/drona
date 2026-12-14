@@ -33,7 +33,7 @@ def overlay_command(command):
     return ['bash', '-c', 'source "$1"; shift; exec "$@"', 'drona-ros', str(overlay), *map(str, command)]
 
 
-def latest_telemetry(path):
+def latest_telemetry(path,event=None):
     """Read a bounded tail; tolerate a concurrently appended partial JSON line."""
     try:
         with path.open('rb') as source:
@@ -42,7 +42,9 @@ def latest_telemetry(path):
             lines=source.read().splitlines()
     except OSError:return {}
     for line in reversed(lines):
-        try:return json.loads(line)
+        try:
+            value=json.loads(line)
+            if event is None or value.get('event')==event:return value
         except (ValueError,UnicodeDecodeError):continue
     return {}
 
@@ -56,13 +58,23 @@ def main():
     parser.add_argument('--low-texture', action='store_true', help='Development-only uniform-floor negative test')
     parser.add_argument('--execute-development-flight', action='store_true')
     parser.add_argument('--maneuvers', type=Path)
+    parser.add_argument('--navigation-goals',type=Path,help='Explicit Phase3 development navigation request; mutually exclusive with Phase2 pilot')
+    parser.add_argument('--exploration-policy',choices=('frontier','v7'),help='Bounded simulated Phase 4 component trial')
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--require-offline', action='store_true', help='Require loopback-only network namespace')
-    parser.add_argument('--inject-fault', choices=['dds-stop'], help='Explicit development-only link-loss test')
+    parser.add_argument('--inject-fault', choices=['dds-stop','odom-stop','tf-stop','blocked-route'], help='Explicit development-only link-loss test')
     args = parser.parse_args()
     if not math.isfinite(args.duration) or not 30 <= args.duration <= 840:
         parser.error('duration must be finite and in [30,840] seconds, preserving a 60s landing margin; evaluator horizon is 600s')
-    if args.inject_fault and not args.execute_development_flight:
+    if args.navigation_goals and (args.execute_development_flight or args.maneuvers):
+        parser.error('Phase3 navigation and Phase2 maneuver pilots are mutually exclusive')
+    if args.navigation_goals and not args.navigation_goals.is_file():
+        parser.error('navigation goal file missing')
+    if args.exploration_policy and (not args.navigation_goals or args.inject_fault):
+        parser.error('exploration requires an isolated stationary bootstrap and no fault injection')
+    if args.inject_fault in ('odom-stop','tf-stop','blocked-route') and not args.navigation_goals:
+        parser.error('odom/TF fault tests are Phase3 navigation only')
+    if args.inject_fault and not (args.execute_development_flight or args.navigation_goals):
         parser.error('fault injection requires the explicit development flight')
     if args.maneuvers and not args.execute_development_flight:
         parser.error('--maneuvers requires --execute-development-flight')
@@ -72,6 +84,8 @@ def main():
                 ROOT/'mapping/start_slam.py', ROOT/'mapping/monitor.py',
                 ROOT/'simulation/phase2/vehicle_manifest.json',
                 ROOT/'.cache/dds/agent-build/MicroXRCEAgent', ROOT/'.cache/ros_ws/install/local_setup.bash']
+    if args.navigation_goals:
+        required.extend([ROOT/'navigation/pilot.py',ROOT/'navigation/observe.py'])
     if args.execute_development_flight:
         required.append(ROOT/'infra/flight_gps_denied.py')
     missing = [str(path) for path in required if not path.is_file()]
@@ -85,14 +99,18 @@ def main():
     output = args.output.resolve()
     if output.exists() and any(output.iterdir()):
         parser.error('use a fresh output directory; prior maps/parameters are never reused')
-    evaluator_output=ROOT/'evidence/evaluator/phase2'/output.name
+    evaluator_output=ROOT/('evidence/evaluator/phase3' if args.navigation_goals else 'evidence/evaluator/phase2')/output.name
     if evaluator_output.exists() and any(evaluator_output.iterdir()):
         parser.error('evaluator run name already exists; choose a globally fresh output basename')
     output.mkdir(parents=True, exist_ok=True)
     source_paths=[ROOT/'run_phase2.py',ROOT/'tests/phase2_acceptance.json',
                   ROOT/'simulation/generate.py',ROOT/'simulation/phase2_scenarios.py',
                   ROOT/'simulation/config/default.json']
-    for directory in ['infra','interfaces','localization','mapping']:
+    if args.navigation_goals:
+        source_paths.extend([ROOT/'run_phase3.py',ROOT/'tests/phase3_acceptance.json',
+                             ROOT/'tests/phase3_metrics.py',ROOT/'tests/phase3_inject_obstacle.py',
+                             ROOT/'tests/evaluate_physics.py'])
+    for directory in ['infra','interfaces','localization','mapping']+(['navigation'] if args.navigation_goals else []):
         source_paths.extend(path for path in (ROOT/directory).rglob('*')
                             if path.is_file() and path.suffix in ['.py','.yaml','.xml','.sh','.patch'])
     source_hashes={}
@@ -109,12 +127,17 @@ def main():
         write_json(output/'network.json',network)
         if any(item['ifname']!='lo' for item in addresses) or routes.strip():
             parser.error('offline verification requires only loopback and no external route')
+    if args.navigation_goals:
+        shutil.copy2(args.navigation_goals,output/'navigation-goals.json')
     process_records, handles = [], []
     env = dict(os.environ, ROS_DOMAIN_ID='72', ROS_AUTOMATIC_DISCOVERY_RANGE='LOCALHOST',
                FASTDDS_DEFAULT_PROFILES_FILE=str(ROOT/'interfaces/fastdds-local.xml'))
     started = time.monotonic()
     interrupted = False
-    verdict = {'pass': False, 'scope': 'Phase 2 development localisation/mapping run', 'errors': []}
+    scope = 'Phase 2 development localisation/mapping run'
+    if args.navigation_goals:
+        scope = 'Phase 4 exploration component trial' if args.exploration_policy else 'Phase3 development navigation run'
+    verdict = {'pass': False, 'scope': scope, 'errors': []}
     pilot = None
 
     def interrupt(signum, frame):
@@ -153,6 +176,8 @@ def main():
             '--duration', str(args.duration+60), '--evidence', str(output/'runtime')]
         if args.headless:
             launch_command.append('--headless')
+        if args.navigation_goals:
+            launch_command.append('--navigation-sitl-profile')
         if args.low_texture:
             launch_command.append('--low-texture')
         launcher = start('runtime', launch_command)
@@ -177,19 +202,34 @@ def main():
         env.update(GZ_PARTITION=manifest['partition'], GZ_IP='127.0.0.1')
         bridge_path = output/'observation-bridge.yaml'
         bridge_path.write_text(render(args.world))
-        start('physics-evaluator', [sys.executable, 'tests/evaluate_physics.py', '--partition', manifest['partition'],
+        evaluator_command = [sys.executable, 'tests/evaluate_physics.py', '--partition', manifest['partition'],
               '--world', args.world, '--model', 'drona_quad_0', '--duration', str(min(args.duration,600)),
-              '--output', evaluator_output])
+              '--output', evaluator_output]
+        if args.inject_fault == 'blocked-route':
+            evaluator_command.extend(('--watch-spawn', 'phase3_test_blocking_wall'))
+        start('physics-evaluator', evaluator_command)
         start('dds-agent', [ROOT/'.cache/dds/agent-build/MicroXRCEAgent', 'udp4', '-p', '8888'])
         start('sensor-bridge', ['ros2', 'run', 'ros_gz_bridge', 'parameter_bridge', '--ros-args',
              '-p', 'config_file:='+str(bridge_path), '-p', 'use_sim_time:=true'])
         sensor_check=start('sensor-validation', [sys.executable, 'tests/sensor_health.py', '--phase2-optical-frames',
             '--duration', '12', '--output', output/'sensor-health.json'])
-        start('localization', overlay_command([sys.executable, 'localization/px4_odometry.py',
-             '--calibration', output/'runtime/vehicle_manifest.json', '--evidence', output/'localization']))
+        localization_command = [sys.executable, 'localization/px4_odometry.py',
+             '--calibration', output/'runtime/vehicle_manifest.json', '--evidence', output/'localization']
+        if args.navigation_goals:
+            localization_command.append('--navigation-readiness')
+        start('localization', overlay_command(localization_command))
         start('slam', [sys.executable, 'mapping/start_slam.py', '--evidence', output/'mapping'])
         monitor = start('mapping-monitor', overlay_command([sys.executable, 'mapping/monitor.py',
              '--duration', str(args.duration), '--output', output/'mapping-observation']))
+        navigation_command = None
+        if args.navigation_goals:
+            start('navigation-observer',overlay_command([sys.executable,'navigation/observe.py','--output',output/'navigation-observation']))
+            navigation_command = [ROOT/'.cache/px4-venv/bin/python','navigation/pilot.py',
+                '--launch',manifest_path,'--output',output/'flight','--execute-sitl-navigation',
+                '--mapping-health',output/'mapping-observation/status.json','--sensor-health',output/'sensor-health.json',
+                '--observations',output/'navigation-observation','--goals',output/'navigation-goals.json']
+            if args.exploration_policy:
+                navigation_command.extend(('--exploration-policy',args.exploration_policy))
         if args.execute_development_flight:
             command = [ROOT/'.cache/px4-venv/bin/python', 'infra/flight_gps_denied.py', '--launch',
                        manifest_path, '--output', output/'flight', '--execute-sitl-flight',
@@ -203,23 +243,55 @@ def main():
             if sensor_check.poll() not in (None,0):
                 raise RuntimeError('ROS sensor validation failed; flight progression inhibited')
             for record in process_records:
-                if record['name'] not in ['development-pilot', 'mapping-monitor', 'physics-evaluator', 'sensor-validation'] and not (fault_injected and record['name']=='dds-agent') and record['process'].poll() is not None:
+                if record['name'] not in ['development-pilot', 'mapping-monitor', 'physics-evaluator', 'sensor-validation'] and not (fault_injected and record['name']=={'dds-stop':'dds-agent','odom-stop':'localization','tf-stop':'slam'}.get(args.inject_fault)) and record['process'].poll() is not None:
                     raise RuntimeError(record['name']+' exited during active runtime')
             telemetry=latest_telemetry(output/'flight/mavlink.jsonl') if pilot is not None else {}
-            if args.inject_fault and not fault_injected and pilot is not None and telemetry.get('phase')=='hover':
-                agent_record=next(record for record in process_records if record['name']=='dds-agent')
-                stop(agent_record['process'])
+            nav_command=latest_telemetry(output/'flight/mavlink.jsonl','NAV_COMMAND') if args.navigation_goals else {}
+            moving=False
+            if nav_command:
+                try:
+                    observation=json.loads((output/'navigation-observation/state.json').read_text())
+                    # The physical wall trial exercises the near-waypoint
+                    # braking envelope. Other loss cases retain their original
+                    # moving exposure speeds.
+                    commanded_speed=math.hypot(*nav_command['velocity_odom_enu_mps'])
+                    measured_speed=math.hypot(*observation['odom_velocity'][:2])
+                    if args.inject_fault=='blocked-route':
+                        moving=.052<commanded_speed<=.060001 and .043<measured_speed<=.075
+                    else:
+                        moving=commanded_speed>.1 and measured_speed>.08
+                except (OSError,ValueError,KeyError,TypeError):pass
+            if args.inject_fault and not fault_injected and pilot is not None and ((args.navigation_goals and moving) or (not args.navigation_goals and telemetry.get('phase')=='hover')):
+                fault_component={'dds-stop':'dds-agent','odom-stop':'localization','tf-stop':'slam'}.get(args.inject_fault)
+                agent_record=next((record for record in process_records if record['name']==fault_component),None)
                 fault_injected=True
-                verdict['fault_injected']={'kind':args.inject_fault,'wall_elapsed_s':time.monotonic()-started,'wall_monotonic_s':time.monotonic()}
+                fault={'kind':args.inject_fault,'wall_elapsed_s':time.monotonic()-started,'wall_monotonic_s':time.monotonic()}
+                if args.navigation_goals:
+                    try:fault['source_sim_s']=json.loads((output/'navigation-observation/state.json').read_text())['clock_sim_s']
+                    except (OSError,ValueError,KeyError):fault['source_sim_s']=None
+                    write_json(output/'fault-injection.json',fault)
+                verdict['fault_injected']=fault
+                if args.inject_fault=='blocked-route':
+                    if args.world!='m01_straight':raise RuntimeError('physical obstruction fixture is M01-only')
+                    subprocess.run([sys.executable,'tests/phase3_inject_obstacle.py','--launch',manifest_path,
+                        '--output',evaluator_output/'physical-obstruction.json'],env=env,check=True,timeout=8)
+                else:stop(agent_record['process'])
             status_path = output/'mapping-observation/status.json'
             try:
                 status = json.loads(status_path.read_text())
                 ready = bool(status.get('ready')) and time.time()-status_path.stat().st_mtime <= 3
             except (FileNotFoundError, json.JSONDecodeError):
+                status = None
                 ready = False
             pilot_landing=telemetry.get('phase')=='land'
             if ready:
                 ready_seen, unhealthy_since = True, None
+                if navigation_command and pilot is None and sensor_check.poll() == 0:
+                    # A launch manifest only proves that processes were spawned.
+                    # Start the navigation pilot after actual PX4 odometry, TF,
+                    # mapping and sensors are available; its watchdogs stay active.
+                    verdict['navigation_pilot_started_after_readiness_s'] = time.monotonic()-started
+                    pilot = start('development-pilot', navigation_command)
             elif ready_seen and pilot_landing:
                 verdict['localization_degraded_during_landing']=True
                 # No XY progression is allowed: pilot is already in PX4 LAND
@@ -228,9 +300,12 @@ def main():
             elif ready_seen:
                 unhealthy_since = unhealthy_since or time.monotonic()
                 if time.monotonic()-unhealthy_since > 2:
+                    verdict['mapping_unhealthy_status'] = status
                     raise RuntimeError('Mapping/localisation became unhealthy after readiness')
             if not ready_seen and time.monotonic()-started > 90:
                 raise RuntimeError('No healthy localisation/map/TF observed within bounded startup')
+            if navigation_command and pilot is None and time.monotonic()-started > 90:
+                raise RuntimeError('Phase 3 sensors/mapping were not jointly ready within bounded startup')
             if pilot is not None and pilot.poll() is not None:
                 verdict['pilot_exit_code'] = pilot.returncode
                 if pilot.returncode:
@@ -245,7 +320,9 @@ def main():
             time.sleep(0.1)
         verdict['mapping_ready_observed'] = ready_seen
         verdict['sensor_check_exit_code'] = sensor_check.poll()
-        verdict['pass'] = ready_seen and sensor_check.poll() == 0 and (pilot is None or pilot.poll() == 0)
+        flight_complete = (pilot is not None and pilot.poll() == 0
+                           if args.navigation_goals or args.execute_development_flight else True)
+        verdict['pass'] = ready_seen and sensor_check.poll() == 0 and flight_complete
         if not verdict['pass']:
             verdict['errors'].append('Required mapping readiness or completed flight was not observed')
     except KeyboardInterrupt:

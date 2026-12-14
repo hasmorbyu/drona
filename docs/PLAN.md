@@ -1,6 +1,15 @@
 # DRONA Phased Implementation Plan — v1.0
 
-CURRENT STATE (23 November 2026): **PHASES1/2 VERIFIED WITHIN DOCUMENTED LIMITS; PHASE2 CHECKPOINT AUTHORISED BEFORE PHASE3 IMPLEMENTATION.** See docs/PHASE1_REPORT.md and docs/PHASE2_REPORT.md for actual evidence, results, deviations and dependencies.
+## 12 December continuation
+
+The owner authorised continuous development through Phase 6. Phases 1 and 2
+retain their verified checkpoints. Phase 3 straight-corridor acceptance passed
+in the live-view run, and the fresh L-bend and T-junction attempts both stopped
+on existing position-uncertainty limits. Phase 4 exploration, Phase 5 rescue and
+Phase 6 benchmarking now have development components. Track verified outcomes,
+remaining gates and reproduction steps in `PROJECT_CHANGES_MADE.md`.
+
+CURRENT STATE (23 November 2026): **PHASES1/2 VERIFIED AND CHECKPOINTED; PHASE3 AUTHORISED / IN PROGRESS; PHASES4–6 NOT AUTHORISED.** See docs/PHASE1_REPORT.md and docs/PHASE2_REPORT.md for actual evidence, results, deviations and dependencies.
 
 ## Phase 1 — Simulation foundation: AUTHORISED
 Dependencies: original source docs read, architecture contracts agreed. Work: environment diagnostic, native PX4/Lyrical/Jetty compatibility attempt with bounded fail decision, isolated 24.04/Jazzy/Harmonic/PX4 fallback, Gazebo+PX4 stock x500 smoke, configurable generic guarded quadrotor, test chamber and straight corridor, simulated LiDAR/camera/optical flow/downrange interfaces, operator-controlled flight safety tests, QGC connectivity, robust startup/cleanup and pinned versions. Acceptance: documented actual Gazebo physics/PX4 telemetry, takeoff hover move yaw land, sensor feeds with clock/frame/timestamps; repeatable documented tests, no accidental truth leakage; operator test only. Do NOT add SLAM, A*, V7, Frontier, camera inference, missions or fancy dashboard. Conclude test/visual inspection/fix/commit/report/STOP.
@@ -8,8 +17,20 @@ Dependencies: original source docs read, architecture contracts agreed. Work: en
 ## Phase 2 — GPS-denied localisation & mapping: IMPLEMENTED / VERIFIED
 Dependencies: Phase 1 verified. Integrate PX4 EKF2 + simulated PMW3901 and downrange, stable continuous odom; LiDAR ROS transforms, SLAM Toolbox online 2D grid and map alignment. Test no GNSS or Gazebo pose leakage and mapping across M01/M02/M03/M06/M08. Exit requires measured map/pose quality, drift and recovery; report actual accuracy thresholds and limitations; STOP.
 
-## Phase 3 — Shared safe navigation: NEXT AUTHORISED PHASE (after Phase2 checkpoint)
+## Phase 3 — Shared safe navigation: AUTHORISED / IN PROGRESS
 Dependencies: Phase 2 verified. A* clearance planner, trajectory guidance, timing/velocity safety, bounded-altitude operation, mission authority interface, known route test commands in developer mode, replanning/failsafe. Test blocked corridors, bad transforms, loss of odom and stop behavior on several worlds. STOP.
+
+9 December 2026 resumption order: verify the source-time frame correction,
+complete labelled M01 calibration, review and freeze the measured criteria,
+then run normal navigation, fault and preservation trials. See the Phase 3
+report for outcomes and outstanding acceptance gates.
+
+The calibration and freeze are complete. Remaining normal-flight blockers
+are intermittent PX4 estimator startup, loss of fresh SLAM TF while airborne,
+and horizontal position uncertainty during branching navigation. Preserve
+the frozen limits while diagnosing each source independently. Repeat the
+normal maze matrix after corrections and retain the remaining fault and
+preservation evidence before the Phase 4 approval boundary.
 
 ## Phase 4 — Dual exploration: NOT AUTHORISED
 Dependencies: Phase 3 stable shared contracts. Independent Frontier and V7 implementations, V7 graph and controller tests, frozen ExplorerGoal interfaces, maze discovery, cycles, backtracking, reachable unknown consistency. Run M01-M15 as applicable plus seeded random trials, report parity and failure rates. A and B specialists may work concurrently on disjoint files; lead integrates and validation specialist benchmarks. STOP.
@@ -104,3 +125,23 @@ Owner explicitly requested committing Phase2 first, then continuing Phase3. This
 local checkpoint excludes all initial Phase3 source/contracts/audit artifacts.
 The earlier no-commit wording records the original implementation boundary and
 is superseded only for this explicit Phase2 commit. No push/publication authorised.
+
+## Phase 3 execution start — 23 November 2026
+Owner explicitly requested Phase3. Phase2 checkpoint `2906110c11933df23b4aa74764298ed857b65c51` was created first as requested.
+No further staging/commits/GitHub writes are authorised. Host remains Ubuntu26.04.1,
+Lyrical/vendorJetty10.5/PX4v1.17; actual package/source/start audit is under
+evidence/phase3/audit. Second GUI demo completed actual flight; first stale-heartbeat
+demo remains a failure with verified landing. No simulation currently active.
+
+Plan: (1) publish interfaces/phase3.md; (2) parallel planner and guidance/safety
+cores plus independent validation, disjoint files; (3) lead integrates ROS/TF
+observations and single-owner PX4 velocity control; (4) labelled calibration,
+frozen navigation gates, actual multi-world/obstruction/fault/offline/regression
+flights and visual review; (5) update docs and STOP beforePhase4. Shared core must
+remain identical for futureFrontier/V7. Risks: insufficient known-free clearance,
+map/odom corrections, source/host stalls, covariance/fusion observability and
+stopping distance in1.2m corridors. No truth fallback or relaxed margin.
+
+## 14 December 2026
+
+The seven Phase 3 navigation cases passed across separate runs. See docs/navigation-results.json. Continue with live exploration and remaining regression checks.

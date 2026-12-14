@@ -1,8 +1,15 @@
-# DRONA — Phase 1 simulation foundation
+# DRONA indoor search and rescue simulator
 
-Only Phase 1 is authorised. Read HANDOFF.md, AGENTS.md and docs/ before changes.
-This is a simulator development testbench; it is not competition autonomy or a
-hardware flight system. Phase 1 acceptance passed for the documented development scope. Phase 2 is not authorised; see docs/PHASE1_REPORT.md and docs/TESTING.md.
+DRONA is a development testbench for navigating an unfamiliar building
+without GPS. It runs a simulated guarded quadrotor in Gazebo with PX4
+software in the loop (SITL). The normal controller sees sensor observations.
+A separate evaluator compares the result against simulated motion.
+
+Start with the [operator guide and capabilities](docs/OPERATIONS.md),
+[verification plan](docs/TESTING.md) and [navigation report](docs/PHASE3_REPORT.md).
+Real aircraft operation is outside the verified scope.
+
+## Phase 1 reference commands
 
 ## Local provisioning
 

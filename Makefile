@@ -16,5 +16,5 @@ phase2-models:
 	python3 simulation/phase2_scenarios.py
 
 check: test
-	python3 -m compileall -q infra interfaces simulation localization mapping tests run_phase2.py
+	python3 -m compileall -q infra interfaces simulation localization mapping navigation tests run_phase2.py run_phase3.py
 	bash -n infra/provision_native.sh infra/provision_dds.sh infra/provision_phase2_flow.sh

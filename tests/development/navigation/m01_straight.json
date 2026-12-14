@@ -1,0 +1,56 @@
+{
+  "purpose": "development_navigation_test",
+  "qualification": "Explicit development goals only. A* uses current live SLAM known-free map; no world layout imported. Not competition exploration.",
+  "frame": "initial_map",
+  "max_displacement_m": 8,
+  "goals": [
+    {
+      "goal_id": "m01_straight-initial-scan",
+      "xy_m": [0, 0],
+      "yaw_rad": 0.3,
+      "timeout_s": 30
+    },
+    {
+      "goal_id": "m01_straight-initial",
+      "xy_m": [0.25, 0],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m01_straight-approach",
+      "xy_m": [0.6, 0],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m01_straight-0",
+      "xy_m": [
+        1.2,
+        0
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m01_straight-1",
+      "xy_m": [
+        2.4,
+        0
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m01_straight-2",
+      "xy_m": [
+        3.6,
+        0
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "m01_straight-3",
+      "xy_m": [
+        0,
+        0
+      ],
+      "timeout_s": 60
+    }
+  ]
+}

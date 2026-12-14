@@ -1,0 +1,24 @@
+{
+  "purpose": "development_navigation_test",
+  "qualification": "Explicit development goals only. A* uses current live SLAM known-free map; no world layout imported. Not competition exploration.",
+  "frame": "initial_map",
+  "max_displacement_m": 8,
+  "goals": [
+    {
+      "goal_id": "blocked-0",
+      "xy_m": [
+        0.25,
+        0
+      ],
+      "timeout_s": 60
+    },
+    {
+      "goal_id": "blocked-1",
+      "xy_m": [
+        0.25,
+        1.2
+      ],
+      "timeout_s": 60
+    }
+  ]
+}

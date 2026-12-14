@@ -1,5 +1,26 @@
 # DRONA Verification and Benchmark Plan — v1.0
 
+## Phase 3 frame-transform regression — 9 December 2026
+
+`make check` passed 266 tests plus Python and shell syntax checks. The real
+ROS observer fixture `evidence/phase3/validation/ros-observer-fixtures/run-07`
+passed 12 checks, including coupled roll/pitch, nonzero altitude and vertical
+velocity, and excessive tilt. Adapter and evaluator fixtures separately cover
+fixed-altitude command projection and independent endpoint alignment. These
+fixtures exercise synthetic observations. See the Phase 3 report for physical
+calibration status.
+
+Calibration 08 then completed the offline M01 route, including three goals and
+fresh landing/disarm evidence. All 25 calibration checks cleared the proposed
+limits. The formal Phase 3 configuration freezes those numeric values unchanged.
+Calibrations 04–07 remain recorded as failed attempts.
+
+The first formal series refused all three unsafe initial plans. The staged
+series demonstrated live navigation in the L bend and T junction before
+the respective TF freshness and covariance safety stops. The odometry-loss
+trial and the unreachable-goal evaluator recheck passed the frozen fault
+checks. Check individual verdicts and remaining gates in the Phase 3 report.
+
 ## Principles
 No fabricated results. Separate unit, simulation integration, end-to-end, safety and visual acceptance. Record host/stack pins, scenario generator revision, random seed, reset behavior, wall/Sim time, control parameters and Git commit. No false success from ROS topics that publish stale or mock-only data. Development test pilots may control test goals; competition trial must be fully autonomous except start/abort.
 
@@ -150,3 +171,36 @@ overviews and real M08 flow/forward images were visually inspected.
 consistency, all eight run cleanups, unchanged immutable references/originalPhase1
 assets/3278 host packages, originalHEAD and empty Git index. Phase2 is verified
 within report limits. No Git checkpoint or Phase3 work without owner approval.
+
+### Owner-requested Phase2 graph viewer extension (uncommitted)
+`infra/demo_phase2.py` delays GUI/RViz startup until real sensor/map readiness
+and hover, while preserving strict sensor and flight limits. The RViz MarkerArray
+uses actual `/slam_toolbox/graph_visualization`, not an invented navigation graph.
+Four focused demo tests pass, including prevention of premature evidence output
+and no fabricated received state from real HEARTBEAT requests. Actual ROS graph
+fixture log: evidence/phase2/validation/demo-graph-ros-fixtures.log. Demo02 retains
+FAIL/verifiedLAND after viewer startup heartbeat gap; fresh demo03 verifies D79.
+Existing formal Phase2 evidence remains immutable historical acceptance.
+
+Final owner graph-demo observation: demo05 showed31nodes/30edges in actualRViz,
+actualGazebo overhead flight, then verified controlledSIGINTLAND and cleanup.
+`interrupted-demo-check.json` passes its explicit limited checks; runtime stays
+interrupted. Do not count it as normal ring completion/frozen accuracy acceptance.
+
+## Repeat the navigation trials on the provisioned Linux host
+
+From the checkout, run the following command. Each case starts a fresh
+simulation. The namespace has only loopback. Preserve the printed verdicts.
+
+```bash
+unshare --user --map-root-user --net bash -c '
+  ip link set lo up && source /opt/ros/lyrical/setup.bash || exit 1
+  export ROS_LOG_DIR=$(mktemp -d)
+  python3 tests/run_navigation_suite.py "verify-$(date +%s)" junction wall bend straight unreachable odom tf
+'
+```
+
+Expected faults must produce a controlled landing and disarm. The evaluator
+checks this independently of the pilot process exit code. A wall pass
+qualifies the slow approach only. Review every failed check in
+`evidence/evaluator/phase3/<label>-<case>/navigation-verdict.json`.
