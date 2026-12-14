@@ -156,6 +156,10 @@ def generate(output, family, seed, survivors=0, *, geometry=None, world_name=Non
         static_box(scene,'wall_apron_back',(WALL,1.5,HEIGHT),
                    (x0-apron-WALL/2,0,HEIGHT/2),'.7 .72 .76 1')
         for side in [-1,1]:
+            # Close the 15 cm open seams between the side panels and
+            # corridor walls, outside the one metre clear opening.
+            static_box(scene,f'wall_apron_return_{side}',(WALL,.2,HEIGHT),
+                       (x0+WALL/2,side*.65,HEIGHT/2),'.7 .72 .76 1')
             static_box(scene,f'wall_apron_side_{side}',(apron,WALL,HEIGHT),
                        (x0-apron/2,side*.725,HEIGHT/2),'.7 .72 .76 1')
     else:

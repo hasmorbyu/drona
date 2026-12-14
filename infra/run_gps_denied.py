@@ -91,7 +91,7 @@ def main():
     worldpath=ROOT/'simulation/phase2/worlds'/f'{a.world}.sdf'
     rescue = a.world in RESCUE_WORLDS
     if rescue:
-        folder=ROOT/'evidence/arenas/rescue-v2'/a.world
+        folder=ROOT/'evidence/arenas/rescue-v3'/a.world
         source=folder/f'{a.world}.sdf'
         if not source.is_file():
             parser.error('generate the rescue suite first')

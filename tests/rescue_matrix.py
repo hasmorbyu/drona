@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
-ARENAS=ROOT/'evidence/arenas/rescue-v2'
+ARENAS=ROOT/'evidence/arenas/rescue-v3'
 
 
 def read(path):

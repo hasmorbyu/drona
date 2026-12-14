@@ -135,7 +135,7 @@ def collect(args):
             os.killpg(proc.pid,signal.SIGKILL);proc.wait(timeout=2)
         proc.stdout.close();proc.stderr.close()
         signal.signal(signal.SIGTERM,previous_term)
-    worldpath=(ROOT/'evidence/arenas/rescue-v2'/args.world/f'{args.world}.sdf' if args.world.startswith('rescue_m') else ROOT/'.cache/PX4-Autopilot/Tools/simulation/gz/worlds/default.sdf'
+    worldpath=(ROOT/'evidence/arenas/rescue-v3'/args.world/f'{args.world}.sdf' if args.world.startswith('rescue_m') else ROOT/'.cache/PX4-Autopilot/Tools/simulation/gz/worlds/default.sdf'
                if args.world=='default' else (ROOT/'simulation/phase2/worlds'/f'{args.world}.sdf' if args.world.startswith('m0') else ROOT/'simulation/worlds'/f'{args.world}.sdf'))
     revision=subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,text=True,timeout=5)
     report={'git_commit':revision.stdout.strip() if revision.returncode==0 else None,
