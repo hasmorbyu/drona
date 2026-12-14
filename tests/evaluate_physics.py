@@ -135,7 +135,7 @@ def collect(args):
             os.killpg(proc.pid,signal.SIGKILL);proc.wait(timeout=2)
         proc.stdout.close();proc.stderr.close()
         signal.signal(signal.SIGTERM,previous_term)
-    worldpath=(ROOT/'.cache/PX4-Autopilot/Tools/simulation/gz/worlds/default.sdf'
+    worldpath=(ROOT/'evidence/arenas/rescue-v2'/args.world/f'{args.world}.sdf' if args.world.startswith('rescue_m') else ROOT/'.cache/PX4-Autopilot/Tools/simulation/gz/worlds/default.sdf'
                if args.world=='default' else (ROOT/'simulation/phase2/worlds'/f'{args.world}.sdf' if args.world.startswith('m0') else ROOT/'simulation/worlds'/f'{args.world}.sdf'))
     revision=subprocess.run(['git','rev-parse','HEAD'],cwd=ROOT,capture_output=True,text=True,timeout=5)
     report={'git_commit':revision.stdout.strip() if revision.returncode==0 else None,
@@ -159,7 +159,10 @@ def collect(args):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--partition',required=True)
-    p.add_argument('--world',choices=['default','test_chamber','straight_corridor','m01_straight','m02_l_bend','m03_t_junction','m06_ring','m08_symmetric'],required=True)
+    import sys
+    sys.path.insert(0,str(ROOT))
+    from interfaces.phase2_bridge import WORLDS
+    p.add_argument('--world',choices=('default','straight_corridor',*WORLDS),required=True)
     p.add_argument('--model',required=True)
     p.add_argument('--watch-spawn')
     p.add_argument('--duration',type=float,default=60)

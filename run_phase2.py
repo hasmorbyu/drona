@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 
-from interfaces.phase2_bridge import WORLDS, render
+from interfaces.phase2_bridge import WORLDS, RESCUE_WORLDS, render
 
 ROOT = Path(__file__).resolve().parent
 
@@ -60,6 +60,7 @@ def main():
     parser.add_argument('--maneuvers', type=Path)
     parser.add_argument('--navigation-goals',type=Path,help='Explicit Phase3 development navigation request; mutually exclusive with Phase2 pilot')
     parser.add_argument('--garment-fixture',action='store_true')
+    parser.add_argument('--gcs',action='store_true',help='Require interactive local Start and supervise the operator link')
     parser.add_argument('--rescue-demo',action='store_true',help='Offline camera observation and return trial')
     parser.add_argument('--exploration-policy',choices=('frontier','v7'),help='Bounded simulated Phase 4 component trial')
     parser.add_argument('--check', action='store_true')
@@ -72,6 +73,10 @@ def main():
         parser.error('Phase3 navigation and Phase2 maneuver pilots are mutually exclusive')
     if args.navigation_goals and not args.navigation_goals.is_file():
         parser.error('navigation goal file missing')
+    if args.world in RESCUE_WORLDS and not (args.gcs and args.rescue_demo and args.duration >= 540):
+        parser.error('rescue worlds require --gcs --rescue-demo and at least 540 s')
+    if args.gcs and not args.rescue_demo:
+        parser.error('GCS requires offline rescue demo')
     if args.garment_fixture and (not args.rescue_demo or args.world != 'm01_straight'):
         parser.error('garment panel is an M01 rescue demo fixture')
     if args.rescue_demo and not (args.exploration_policy and args.require_offline):
@@ -87,7 +92,7 @@ def main():
     if args.maneuvers and not args.maneuvers.is_file():
         parser.error('maneuver file does not exist')
     required = [ROOT/'infra/run_gps_denied.py', ROOT/'localization/px4_odometry.py',
-                ROOT/'mapping/start_slam.py', ROOT/'mapping/monitor.py',
+                ROOT/'mapping/scan_filter.py', ROOT/'mapping/start_slam.py', ROOT/'mapping/monitor.py',
                 ROOT/'simulation/phase2/vehicle_manifest.json',
                 ROOT/'.cache/dds/agent-build/MicroXRCEAgent', ROOT/'.cache/ros_ws/install/local_setup.bash']
     if args.navigation_goals:
@@ -226,7 +231,9 @@ def main():
         if args.navigation_goals:
             localization_command.append('--navigation-readiness')
         start('localization', overlay_command(localization_command))
-        start('slam', [sys.executable, 'mapping/start_slam.py', '--evidence', output/'mapping'])
+        if args.world in RESCUE_WORLDS and args.exploration_policy:
+            start('scan-filter', [sys.executable, 'mapping/scan_filter.py'])
+        start('slam', [sys.executable, 'mapping/start_slam.py', '--evidence', output/'mapping'] + (['--scan-turns'] if args.exploration_policy else []) + (['--narrow-arena'] if args.world in RESCUE_WORLDS else []))
         monitor = start('mapping-monitor', overlay_command([sys.executable, 'mapping/monitor.py',
              '--duration', str(args.duration), '--output', output/'mapping-observation']))
         if args.rescue_demo:
@@ -234,7 +241,7 @@ def main():
             start('rescue-observer',overlay_command([sys.executable,'navigation/rescue_observer.py',
                   '--output',output/'rescue','--scoring-origin','0','0']))
             start('rescue-monitor',[sys.executable,'infra/rescue_monitor.py',
-                  '--navigation',output/'navigation-observation','--rescue',output/'rescue'])
+                  '--navigation',output/'navigation-observation','--rescue',output/'rescue']+(['--control',output/'gcs'] if args.gcs else []))
         navigation_command = None
         if args.navigation_goals:
             start('navigation-observer',overlay_command([sys.executable,'navigation/observe.py','--output',output/'navigation-observation']))
@@ -244,6 +251,8 @@ def main():
                 '--observations',output/'navigation-observation','--goals',output/'navigation-goals.json']
             if args.rescue_demo:
                 navigation_command.append('--rescue-demo')
+                if args.world in RESCUE_WORLDS:
+                    navigation_command.append('--mission')
             if args.exploration_policy:
                 navigation_command.extend(('--exploration-policy',args.exploration_policy))
         if args.execute_development_flight:
@@ -256,6 +265,9 @@ def main():
             pilot = start('development-pilot', command)
         ready_seen, unhealthy_since, fault_injected = False, None, False
         while time.monotonic()-started < args.duration:
+            if args.gcs and (output/'gcs/abort').exists():
+                verdict['operator_abort']=True
+                raise KeyboardInterrupt
             if sensor_check.poll() not in (None,0):
                 raise RuntimeError('ROS sensor validation failed; flight progression inhibited')
             for record in process_records:
@@ -300,9 +312,32 @@ def main():
                 status = None
                 ready = False
             pilot_landing=telemetry.get('phase')=='land'
+            permitted=True
+            if args.gcs:
+                control=output/'gcs'
+                def fresh_file(path,seconds):
+                    try:return 0 <= time.time()-path.stat().st_mtime <= seconds
+                    except OSError:return False
+                linked=fresh_file(control/'link',5)
+                requested=(control/'start').exists()
+                nav_path=output/'navigation-observation/state.json'
+                try:
+                    nav_ready=fresh_file(nav_path,1) and json.loads(nav_path.read_text()).get('ready') is True
+                except (OSError,ValueError,AttributeError):
+                    nav_ready=False
+                available=(ready and linked and nav_ready and sensor_check.poll()==0
+                           and fresh_file(output/'rescue/current.json',1)
+                           and fresh_file(output/'rescue/camera.jpg',1))
+                permitted=requested and available
+                if pilot is not None and not linked:
+                    raise RuntimeError('GCS link lost, requesting landing')
+                if control.is_dir():
+                    write_json(control/'state.json',dict(ready=available and not requested and pilot is None,
+                        phase=telemetry.get('phase','STARTING' if pilot else 'READY' if available else 'INITIALIZING'),
+                        policy=args.exploration_policy,elapsed=time.monotonic()-started,battery=telemetry.get('battery_percent')))
             if ready:
                 ready_seen, unhealthy_since = True, None
-                if navigation_command and pilot is None and sensor_check.poll() == 0:
+                if navigation_command and pilot is None and permitted and sensor_check.poll() == 0:
                     # A launch manifest only proves that processes were spawned.
                     # Start the navigation pilot after actual PX4 odometry, TF,
                     # mapping and sensors are available; its watchdogs stay active.
@@ -320,7 +355,7 @@ def main():
                     raise RuntimeError('Mapping/localisation became unhealthy after readiness')
             if not ready_seen and time.monotonic()-started > 90:
                 raise RuntimeError('No healthy localisation/map/TF observed within bounded startup')
-            if navigation_command and pilot is None and time.monotonic()-started > 90:
+            if navigation_command and pilot is None and time.monotonic()-started > (min(300,args.duration-90) if args.gcs else 90):
                 raise RuntimeError('Phase 3 sensors/mapping were not jointly ready within bounded startup')
             if pilot is not None and pilot.poll() is not None:
                 verdict['pilot_exit_code'] = pilot.returncode

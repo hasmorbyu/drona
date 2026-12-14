@@ -50,6 +50,9 @@ class Pilot:
         self.arm_requested=False
 
     def record(self,**record):
+        battery=self.state.get('SYS_STATUS')
+        if battery and time.monotonic()-battery[0]<3 and 0 <= battery[1].battery_remaining <= 100:
+            record['battery_percent']=int(battery[1].battery_remaining)
         self.log.write(json.dumps(clean({'wall_elapsed':time.monotonic()-self.start,'wall_monotonic_s':time.monotonic(),'phase':self.phase,**record}),allow_nan=False)+'\n');self.log.flush()
 
     def pump(self,seconds):

@@ -5,6 +5,8 @@ from pathlib import Path
 
 WORLDS = ('test_chamber', 'm01_straight', 'm02_l_bend', 'm03_t_junction', 'm06_ring', 'm08_symmetric')
 
+RESCUE_WORLDS = tuple(f'rescue_m{i:02d}' for i in range(1,16))
+WORLDS += RESCUE_WORLDS
 
 def render(world):
     if world not in WORLDS:

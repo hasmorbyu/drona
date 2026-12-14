@@ -425,6 +425,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['launch','output','mapping-health','sensor-health','observations','goals']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--execute-sitl-navigation',action='store_true',required=True)
+    p.add_argument('--mission',action='store_true')
     p.add_argument('--rescue-demo',action='store_true')
     p.add_argument('--exploration-policy',choices=('frontier','v7'))
     a=p.parse_args()

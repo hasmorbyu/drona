@@ -111,14 +111,14 @@ def validate(cells, rooms):
     return area
 
 
-def generate(output, family, seed, survivors=0):
-    rooms, edges = layout(family, seed)
+def generate(output, family, seed, survivors=0, *, geometry=None, world_name=None):
+    rooms, edges = geometry or layout(family, seed)
     cells = free_cells(rooms, edges)
     arena = validate(cells, rooms)
     if not 0 <= survivors <= min(6,len(rooms)-1):
         raise ValueError('survivors need distinct rooms, excluding the entry room')
     output.mkdir(parents=True, exist_ok=False)
-    name = f'airmouse_{family}_{seed}'
+    name = world_name or f'airmouse_{family}_{seed}'
     sdf = world(name, (1, 1, HEIGHT))
     scene = sdf.find('world')
     for node in list(scene):
@@ -127,8 +127,9 @@ def generate(output, family, seed, survivors=0):
     scene.find('include/pose').text = numbers((*ORIGIN, .32, 0., 0., 0.))
     x0, y0 = (min(axis)*STEP for axis in zip(*cells))
     x1, y1 = ((max(axis)+1)*STEP for axis in zip(*cells))
-    cx, cy = (x0-PAD+x1)/2, (y0+y1)/2
-    size = (x1-x0+PAD+2*WALL, y1-y0+2*WALL)
+    apron = 1.1 if world_name else PAD
+    cx, cy = (x0-apron+x1)/2, (y0+y1)/2
+    size = (x1-x0+apron+2*WALL, y1-y0+2*WALL)
     floor = static_box(scene, 'floor', (*size, .1), (cx, cy, -.05), '1 1 1 1')
     visual = floor.find('link/visual')
     visual.find('pose').text = '0 0 0.05 0 0 0'
@@ -144,8 +145,22 @@ def generate(output, family, seed, survivors=0):
     static_box(scene, 'ceiling_net_proxy', (*size, .02), (cx, cy, HEIGHT+.01), '.55 .65 .7 .35')
     for i, (center, dimensions) in enumerate(wall_runs(cells)):
         static_box(scene, f'wall_{i}', (*dimensions, HEIGHT), (*center, HEIGHT/2), '.7 .72 .76 1')
-    pad = static_box(scene, 'launch_pad', (PAD, PAD, .001), (*ORIGIN, .001), '.25 .6 .3 1')
-    pad.find('link').remove(pad.find('link/collision'))
+    if world_name:
+        # A solid coloured plate hides the texture from the flow camera.
+        # Keep the marked pad open and bound the external staging area.
+        for i,(dx,dy) in enumerate(FOUR):
+            sizes=(.012,PAD) if dx else (PAD,.012)
+            pad=static_box(scene,f'launch_edge_{i}',(*sizes,.001),
+                (ORIGIN[0]+dx*PAD/2,dy*PAD/2,.001),'.25 .6 .3 1')
+            pad.find('link').remove(pad.find('link/collision'))
+        static_box(scene,'wall_apron_back',(WALL,1.5,HEIGHT),
+                   (x0-apron-WALL/2,0,HEIGHT/2),'.7 .72 .76 1')
+        for side in [-1,1]:
+            static_box(scene,f'wall_apron_side_{side}',(apron,WALL,HEIGHT),
+                       (x0-apron/2,side*.725,HEIGHT/2),'.7 .72 .76 1')
+    else:
+        pad = static_box(scene, 'launch_pad', (PAD, PAD, .001), (*ORIGIN, .001), '.25 .6 .3 1')
+        pad.find('link').remove(pad.find('link/collision'))
     dummy_rooms = random.Random(seed).sample(sorted(rooms-{(0,0)}),survivors)
     dummy_positions = []
     for i,(x,y) in enumerate(dummy_rooms):

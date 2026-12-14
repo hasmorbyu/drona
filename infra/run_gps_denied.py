@@ -14,7 +14,10 @@ import time
 import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-WORLDS=['test_chamber','m01_straight','m02_l_bend','m03_t_junction','m06_ring','m08_symmetric']
+import sys
+sys.path.insert(0,str(ROOT))
+from interfaces.phase2_bridge import WORLDS, RESCUE_WORLDS
+
 PARAMS={'SYS_HAS_GPS':0,'SIM_GPS_USED':0,'EKF2_GPS_CTRL':0,'EKF2_EV_CTRL':0,'EKF2_AGP_CTRL':0,
         'EKF2_OF_CTRL':1,'EKF2_OF_QMIN':100,'EKF2_OF_QMIN_GND':100,'EKF2_RNG_CTRL':2,'EKF2_HGT_REF':2,
         'EKF2_MIN_RNG':.275,'EKF2_OF_POS_X':.025,'EKF2_OF_POS_Z':.23,'EKF2_RNG_POS_Z':.045,
@@ -86,7 +89,15 @@ def main():
     binary=ROOT/'.cache/PX4-Autopilot/build/px4_sitl_default/bin/px4'
     modelpath=ROOT/'simulation/phase2/models/drona_quad/model.sdf'
     worldpath=ROOT/'simulation/phase2/worlds'/f'{a.world}.sdf'
-    if a.world=='test_chamber':
+    rescue = a.world in RESCUE_WORLDS
+    if rescue:
+        folder=ROOT/'evidence/arenas/rescue-v2'/a.world
+        source=folder/f'{a.world}.sdf'
+        if not source.is_file():
+            parser.error('generate the rescue suite first')
+        worldpath=out/source.name
+        shutil.copy2(source,worldpath)
+    elif a.world=='test_chamber':
         worldpath=out/'test_chamber.sdf';chamber(worldpath)
     elif worldpath.is_file():
         copied=out/(a.world+'.sdf')
@@ -134,11 +145,13 @@ def main():
     resources=out/'resources'
     shutil.copytree(modelpath.parent,resources/'drona_quad')
     material_source=ROOT/'simulation/phase2/worlds/phase2_floor_materials'
-    material_output=resources/'phase2_floor_materials'
+    if rescue:
+        material_source=folder/'airmouse_floor'
+    material_output=resources/material_source.name
     material_output.mkdir()
     shutil.copy2(material_source/'model.config',material_output/'model.config')
     for texture in ET.parse(worldpath).getroot().iter('albedo_map'):
-        prefix='model://phase2_floor_materials/'
+        prefix=f'model://{material_source.name}/'
         if not texture.text.startswith(prefix):raise ValueError('unapproved material URI')
         relative=Path(texture.text[len(prefix):])
         source=(material_source/relative).resolve()

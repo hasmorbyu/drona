@@ -16,10 +16,21 @@ class ExplorationPilot(NavigationPilot):
             raise ValueError('exploration bootstrap accepts stationary scan turns only')
         super().execute_targets(goals,targets,z)
         policy = {'frontier':Frontier,'v7':V7}[self.args.exploration_policy]()
-        self.authority_until = time.monotonic()+230
+        mission = getattr(self.args,'mission',False)
+        self.authority_until = time.monotonic()+(320 if mission else 230)
         self.next_index = len(targets)
         scans = completed = rejected = retries = 0
-        for index in range(9):
+        for index in range(40 if mission else 9):
+            if mission:
+                self.check_camera()
+                battery=self.state.get('SYS_STATUS')
+                if not battery or time.monotonic()-battery[0]>3 or not 0<=battery[1].battery_remaining<=100:
+                    raise RuntimeError('battery data unavailable')
+                if battery[1].battery_remaining <= 12:
+                    raise RuntimeError('critical battery')
+                if battery[1].battery_remaining<=35 or time.monotonic()+40>=self.authority_until:
+                    self.record(event='RETURN_TRIGGER',reason='reserve')
+                    return
             observation = self.observation()
             grid = self.current_grid(observation)
             x,y,yaw = observation['map_pose']
@@ -52,6 +63,9 @@ class ExplorationPilot(NavigationPilot):
                 continue
             goal = decision.goal
             if goal is None:
+                if mission and completed and decision.status=='NO_SAFE_GOAL' and scans>=2:
+                    self.record(event='RETURN_TRIGGER',reason='no reachable observation after scans')
+                    return
                 if decision.status == 'EXHAUSTED' and completed:
                     return
                 if decision.status != 'NO_SAFE_GOAL' or scans >= 2:
@@ -96,6 +110,6 @@ class ExplorationPilot(NavigationPilot):
                 if math.dist(target,goal.xy)<.01:
                     policy.record(goal,True)
                 completed += 1
-                if completed == 4:
+                if completed == 4 and not mission:
                     return
         raise RuntimeError('bounded exploration observation budget exhausted')

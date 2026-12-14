@@ -200,7 +200,7 @@ def trajectory_metrics(pairs):
 def truth_walls(path):
     world=ET.parse(path).getroot().find('world');boxes=[]
     for model in world.findall('model'):
-        if not model.get('name','').startswith(('wall_','corner_','sensor_target')):continue
+        if not model.get('name','').startswith(('wall_','corner_','sensor_target','survivor_','garment_panel')):continue
         pose=list(map(float,model.findtext('pose','0 0 0 0 0 0').split()))
         if any(abs(x)>1e-9 for x in pose[3:]):raise ValueError('rotated truth walls require explicit oriented-box evaluation')
         for collision in model.findall('link/collision'):
