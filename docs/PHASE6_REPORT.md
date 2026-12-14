@@ -83,3 +83,25 @@ unknown-cell exclusion and swept footprint. Check the 250,000-cell limit
 and 8 m exploration extent before claiming large-map coverage. Preserve
 the original evidence under evidence/phase6 and evidence/evaluator/phase6.
 No competition readiness, hardware endurance or human detection is implied.
+
+### Follow-up M01 tests
+
+Each row uses physical maximum horizontal displacement in metres from the
+independent evaluator. Runtime changes were staged between trials. These
+are integration diagnostics, not a controlled comparison of algorithms.
+
+| Trial | Frontier | V7 |
+|---|---|---|
+| suite07 | 1.196, stale optical flow | 0.009, hover acquisition timeout |
+| suite08 | 0.009, map publication race | 1.886, planning timeout |
+| suite09 | 2.932, no safe path | 0.696, no safe path |
+
+Both suite09 flights entered through the doorway, failed to return and
+reported landing and disarm. The physical return evaluator failed both.
+Replay of suite08 V7 map b90129b2 from approximately (1.846, 0.2) with
+fresh policy state yielded a checked 0.5 m step for both policies after
+reserving local search time. On the last successful segments before the
+suite09 stops, fine steering improved estimated swept clearance from
+0.4637 to 0.4643 m for Frontier and from 0.4638 to 0.4661 m for V7.
+These small differences are replay measurements only. A subsequent map
+update can still invalidate a segment. See DECISIONS.md and TESTING.md.

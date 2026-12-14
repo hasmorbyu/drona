@@ -57,8 +57,17 @@ class Pilot:
 
     def pump(self,seconds):
         deadline=time.monotonic()+seconds
-        while time.monotonic()<deadline:
+        # A planner can yield the interpreter with a batch of MAVLink
+        # samples already queued. Drain a bounded tail without waiting for
+        # another datagram. Preserve source timestamps and freshness gates.
+        tail=64 if getattr(self,'drain_navigation_queue',False) else 0
+        while True:
             now=time.monotonic()
+            remaining=deadline-now
+            if remaining<=0:
+                if not tail or now-deadline>=.008:
+                    break
+                tail-=1
             if now-self.last_heartbeat>.5:
                 self.conn.mav.heartbeat_send(mavutil.mavlink.MAV_TYPE_GCS,mavutil.mavlink.MAV_AUTOPILOT_INVALID,0,0,0);self.last_heartbeat=now
                 # Pinned PX4 HEARTBEAT stream is fixed at1Hz. Request an actual
@@ -68,7 +77,12 @@ class Pilot:
                 if not hasattr(self,'last_heartbeat_poll') or now-getattr(self,'last_heartbeat_poll',0)>.5:
                     self.command(mavutil.mavlink.MAV_CMD_REQUEST_MESSAGE,0)
                     self.record(event='HEARTBEAT_REQUEST',message_id=0)
-            message=self.conn.recv_match(blocking=True,timeout=.025)
+            if remaining>0:
+                message=self.conn.recv_match(blocking=True,timeout=min(.025,remaining))
+            else:
+                message=self.conn.recv_match(blocking=False)
+                if message is None:
+                    break
             if not message or message.get_srcSystem()!=1 or message.get_srcComponent()!=1:continue
             kind=message.get_type();self.state[kind]=(time.monotonic(),message)
             if kind in ['HEARTBEAT','LOCAL_POSITION_NED','ATTITUDE','ESTIMATOR_STATUS','OPTICAL_FLOW_RAD','DISTANCE_SENSOR','EXTENDED_SYS_STATE','STATUSTEXT','COMMAND_ACK']:

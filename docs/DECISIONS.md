@@ -238,3 +238,15 @@ scan as an additive obstacle layer for the current goal. Replan with the
 same A* clearance. Archive both the raw scan and the derived grid, keeping
 the original SLAM data intact. No world or fault coordinates enter the layer.
 The map uses the latest aligned pose within the sensor freshness window.
+
+### 14 December 2026, live rescue integration
+
+The rescue profile samples SLAM at a 0.15 s minimum interval with 0.024 m
+cells. Retain raw scan braking, blocked unknowns, and the original planning
+radius. A two-slot publication protocol pairs each state with its validated
+map revision. The public map.json alias remains available to the GCS.
+Exploration drains at most 64 queued MAVLink records within an additional
+8 ms window. Source freshness checks are unchanged. Mission hover must
+settle for 1.5 seconds on both clocks within 25 simulated and 40 wall
+seconds. The search reserves 250 ms of its original decision budget for
+checked local steps when distant routes fail.

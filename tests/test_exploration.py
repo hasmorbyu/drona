@@ -62,6 +62,34 @@ class ExplorationFixtures(unittest.TestCase):
             self.assertTrue(grid.segment_clear((1.,1.), decision.goal.xy, .46))
             self.assertLessEqual(math.dist((1.,1.), decision.goal.xy), .651)
 
+    def test_distant_timeout_keeps_time_for_checked_nearby_goal(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from navigation.planner import plan
+        grid = sample_grid()
+        start = (1., 1.)
+        def timed_plan(grid, position, goal, radius, **kwargs):
+            if math.dist(position, goal) > .7:
+                return SimpleNamespace(status='TIMEOUT', elapsed_s=.2)
+            return plan(grid, position, goal, radius, **kwargs)
+        for policy in (Frontier(), V7()):
+            with patch('navigation.exploration.plan', side_effect=timed_plan):
+                result = policy.select(grid, start, 0., .46)
+            self.assertEqual(result.status, 'RUNNING')
+            self.assertEqual(policy.trace[0][1], 'TIMEOUT')
+            self.assertEqual(policy.trace[-1][1], 'SUCCESS')
+            self.assertTrue(grid.segment_clear(start, result.goal.xy, .46))
+
+    def test_subcell_corridor_centring_preserves_swept_clearance(self):
+        from navigation.exploration import safe_step
+        grid = Grid(width=120,height=40,resolution=.025,origin_x=0,
+                    origin_y=0,origin_yaw=0,data=[0]*4800,revision='corridor')
+        start=(1.,.5)
+        goal=(1.6,.47)
+        step=safe_step(grid,start,goal,.46258)
+        self.assertGreater(grid.segment_clearance(start,step),.49)
+        self.assertLess(math.dist(step,goal),math.dist(start,goal))
+
     def test_closed_map_exhaustion(self):
         self.assertEqual(Frontier().select(sample_grid(False),(1.,1.),0.,.46).status, 'EXHAUSTED')
 

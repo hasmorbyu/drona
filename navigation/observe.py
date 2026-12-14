@@ -8,7 +8,7 @@ from pathlib import Path
 import time
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from navigation.grid import Grid
+from navigation.grid import Grid, MAX_CELLS
 from localization.frames import quaternion_matrix_wxyz
 
 import numpy as np
@@ -61,6 +61,7 @@ class Observer(Node):
         super().__init__('drona_navigation_observer',parameter_overrides=[Parameter('use_sim_time',value=True)])
         self.output=output;output.mkdir(parents=True,exist_ok=True)
         self.odom=self.scan=self.map_state=self.health=None
+        self.map_slot=0
         self.revision=None;self.previous_clock=None;self.clock_reset=False
         self.buffer=Buffer();self.listener=NavigationTransformListener(self.buffer,self)
         durable=QoSProfile(depth=1,reliability=ReliabilityPolicy.RELIABLE,durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -75,9 +76,9 @@ class Observer(Node):
         now=time.monotonic()
         try:
             values=list(m.data);p=m.info.origin.position;q=m.info.origin.orientation
-            if m.header.frame_id!='map' or not 0<m.info.width*m.info.height<=250000 or len(values)!=m.info.width*m.info.height:
+            if m.header.frame_id!='map' or not 0<m.info.width*m.info.height<=MAX_CELLS or len(values)!=m.info.width*m.info.height:
                 raise ValueError('invalid grid dimensions/frame')
-            if not math.isfinite(m.info.resolution) or not .01<=m.info.resolution<=.5 or any(v not in range(-1,101) for v in values):
+            if not math.isfinite(m.info.resolution) or not .01<=m.info.resolution<=.5:
                 raise ValueError('invalid grid resolution/data')
             if not all(math.isfinite(v) for v in [p.x,p.y,p.z]) or abs(p.z)>.01:raise ValueError('nonplanar grid')
             yaw=yaw_of(q)
@@ -88,7 +89,16 @@ class Observer(Node):
                   'source':'Live SLAM Toolbox, no world geometry'}
             revision=Grid.from_snapshot(data).revision
             data['revision']=revision
-            atomic(self.output/'map.json',data)
+            # Publish a complete slot before advertising it in state.json.
+            # Keep the prior slot readable during the callback/timer gap.
+            slot = 1-self.map_slot
+            path = self.output/f'map-{slot}.json'
+            atomic(path,data)
+            alias = self.output/'map.link'
+            alias.unlink(missing_ok=True)
+            alias.hardlink_to(path)
+            alias.replace(self.output/'map.json')
+            self.map_slot = slot
             self.revision=revision;self.map_state=(m,now,None)
         except (ValueError,TypeError) as e:self.map_state=(m,now,str(e))
 
@@ -101,7 +111,7 @@ class Observer(Node):
         if self.previous_clock is not None and clock<self.previous_clock:self.clock_reset=True
         self.previous_clock=clock
         result={'schema_version':1,'wall_monotonic_s':wall,'clock_sim_s':clock,
-                'ready':False,'clock_reset':self.clock_reset,'map_revision':self.revision,'reasons':[]}
+                'ready':False,'clock_reset':self.clock_reset,'map_revision':self.revision,'map_slot':self.map_slot,'reasons':[]}
         reasons=result['reasons']
         if self.clock_reset:reasons.append('clock reset requires clean restart')
         for name,item,maximum in [('odom',self.odom,.2),('scan',self.scan,.2),('map',self.map_state,2.5)]:

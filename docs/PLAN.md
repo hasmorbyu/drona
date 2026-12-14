@@ -145,3 +145,10 @@ stopping distance in1.2m corridors. No truth fallback or relaxed margin.
 ## 14 December 2026
 
 The seven Phase 3 navigation cases passed across separate runs. See docs/navigation-results.json. Continue with live exploration and remaining regression checks.
+
+### Live rescue acceptance
+
+Validate paired M01 flights before promoting the integration to M02–M15.
+Keep launch failures, partial entry, recognition, landing and full returns
+separate. Check maximum grid size and exploration extent on large layouts.
+See PHASE6_REPORT.md for the evidence and OPERATIONS.md for reproduction.

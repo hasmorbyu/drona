@@ -101,12 +101,17 @@ class Grid:
         if not hasattr(self.data, '__len__') or len(self.data) != self.width*self.height:
             raise ValueError('occupancy data length differs from grid dimensions')
         values = tuple(self.data)
-        if any(not isinstance(v, Integral) or isinstance(v, bool) or not -1 <= v <= 100 for v in values):
+        # JSON and ROS deliver native ints. Avoid ABC dispatch per cell
+        # while preserving Integral support and rejecting booleans.
+        if not all(type(v) is int for v in values):
+            if any(not isinstance(v, Integral) or isinstance(v, bool) for v in values):
+                raise ValueError('occupancy values must be integer -1 or 0..100')
+            values = tuple(map(int, values))
+        if min(values) < -1 or max(values) > 100:
             raise ValueError('occupancy values must be integer -1 or 0..100')
-        values = tuple(map(int, values))
-        rows = tuple(tuple(x for x in range(self.width)
-                           if values[y*self.width+x] < 0 or values[y*self.width+x] >= OCCUPIED_THRESHOLD)
-                     for y in range(self.height))
+        rows = tuple(tuple(x for x,v in enumerate(values[i:i+self.width])
+                           if v < 0 or v >= OCCUPIED_THRESHOLD)
+                     for i in range(0,len(values),self.width))
         object.__setattr__(self, 'data', values)
         object.__setattr__(self, '_rows', rows)
         object.__setattr__(self, '_row_ids', tuple(y for y, row in enumerate(rows) if row))

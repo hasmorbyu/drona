@@ -36,17 +36,21 @@ class Viewpoint:
 
 def frontier_clusters(grid):
     """Group free grid cells adjacent to explicit unknown space."""
-    def unknown(x, y):
-        return 0 <= x < grid.width and 0 <= y < grid.height and grid.data[y*grid.width+x] < 0
-
+    width, values = grid.width, grid.data
+    last_row = len(values) - width
     boundary = set()
-    for index, value in enumerate(grid.data):
+    for index, value in enumerate(values):
         if 0 <= value < 50:
-            x, y = index%grid.width, index//grid.width
-            if any(unknown(x+dx, y+dy) for dx, dy in CARDINAL):
-                boundary.add((x, y))
-    while boundary:
-        first = min(boundary)
+            x = index % width
+            if ((x and values[index-1] < 0)
+                    or (x+1 < width and values[index+1] < 0)
+                    or (index >= width and values[index-width] < 0)
+                    or (index < last_row and values[index+width] < 0)):
+                boundary.add((x, index//width))
+    # Preserve lexicographic root order without a full scan per cluster.
+    for first in sorted(boundary):
+        if first not in boundary:
+            continue
         boundary.remove(first)
         cluster, queue = [first], deque([first])
         while queue:
@@ -142,7 +146,29 @@ def safe_step(grid, start, goal, radius):
                 continue
             spare = grid.clearance(*xy)-radius
             options.append((progress+4*min(.12,spare),xy))
-    return max(options)[1] if options else None
+    if not options:
+        return None
+    target = max(options)[1]
+    if grid.clearance(*target) >= radius+.06:
+        return target
+    # A 15 degree heading step skips the centre of narrow passages.
+    # Refine across the corridor, checking the entire swept segment.
+    length = math.dist(start,target)
+    nx,ny = (start[1]-target[1])/length,(target[0]-start[0])/length
+    best = None
+    for index in range(-6,7):
+        shift = index*min(.006,grid.resolution/4)
+        xy = target[0]+shift*nx,target[1]+shift*ny
+        if distance-math.dist(xy,goal) < .08:
+            continue
+        minimum = grid.segment_clearance(start,xy,cutoff=radius)
+        if minimum <= radius:
+            continue
+        clearance = grid.clearance(*xy)
+        rank = (minimum,clearance,-abs(shift))
+        if best is None or rank>best[0]:
+            best = rank,xy
+    return best[1] if best else target
 
 
 class Frontier:
@@ -174,7 +200,17 @@ class Frontier:
             options = list(observation_steps(grid,position,radius,self.attempted))
         candidates = self.candidates(position, yaw, grid, options)
         deadline = began+1.45
-        pending = deque(candidates)
+        # Adjacent frontier fragments often request nearly identical A*
+        # searches. Give spatially distinct candidates the first pass.
+        pending = deque()
+        nearby = []
+        for candidate in candidates:
+            if any(math.dist(candidate.xy,other.xy)<.15 for other in pending):
+                nearby.append(candidate)
+            else:
+                pending.append(candidate)
+        pending.extend(nearby)
+        search_until = deadline-(.25 if remote_options else 0.)
         best = None
         retry = []
         while pending or retry:
@@ -183,13 +219,13 @@ class Frontier:
                     break
                 pending.extend(retry)
                 retry.clear()
-            remaining = deadline-time.monotonic()
+            remaining = search_until-time.monotonic()
             if remaining < .01:
                 break
             candidate = pending.popleft()
             route = plan(grid, position, candidate.xy, radius, timeout_s=min(.2,remaining))
             self.trace.append((candidate.xy,route.status,route.elapsed_s))
-            if route.status == 'TIMEOUT' and sum(x[0]==candidate.xy for x in self.trace)<5:
+            if route.status == 'TIMEOUT' and sum(x[0]==candidate.xy for x in self.trace)<(4 if remote_options else 5):
                 retry.append(candidate)
             if route.status != 'SUCCESS':
                 continue
@@ -202,8 +238,7 @@ class Frontier:
                 break
         if best is not None:
             return ExplorationDecision('RUNNING',best)
-        if pending or retry or any(t[1]=='TIMEOUT' for t in self.trace):
-            return ExplorationDecision('PLANNING_TIMEOUT')
+        incomplete = bool(pending or retry or any(t[1]=='TIMEOUT' for t in self.trace))
         # A valid distant viewpoint may be disconnected. Try short, visible
         # steps before declaring the entire neighbourhood inaccessible.
         if remote_options:
@@ -219,6 +254,8 @@ class Frontier:
                     return ExplorationDecision('RUNNING',ExplorationGoal(
                         candidate.xy,candidate.heading,grid.revision,self.version,
                         self.score(candidate,route.cost_m,radius),route.path))
+        if incomplete:
+            return ExplorationDecision('PLANNING_TIMEOUT')
         status = 'NO_SAFE_GOAL' if any(frontier_clusters(grid)) else 'EXHAUSTED'
         return ExplorationDecision(status)
 

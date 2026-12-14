@@ -86,7 +86,11 @@ class NavigationPilot(Pilot):
 
     def current_grid(self,s):
         if self.grid is None or self.grid.revision!=s['map_revision']:
-            raw=(self.args.observations/'map.json').read_bytes();m=json.loads(raw)
+            slot=s.get('map_slot')
+            if 'map_slot' in s and (type(slot) is not int or slot not in (0,1)):
+                raise RuntimeError('invalid map slot')
+            name='map.json' if slot is None else f'map-{slot}.json'
+            raw=(self.args.observations/name).read_bytes();m=json.loads(raw)
             if m.get('revision')!=s['map_revision']:raise RuntimeError('atomic map/state revision convergence pending')
             grid=Grid.from_snapshot(m)
             if grid.revision!=s['map_revision']:raise RuntimeError('map revision does not match geometry')
@@ -197,16 +201,26 @@ class NavigationPilot(Pilot):
         if not good:raise RuntimeError('navigation PX4 flight limits not verified')
 
     def takeoff_to_hover(self,x,y,z,yaw):
-        deadline = time.monotonic()+25
+        # Simulated flight time can lag wall time on a busy host. Keep
+        # a separate hard wall limit in case the simulator stalls.
+        mission = getattr(self.args,'mission',False)
+        deadline = time.monotonic()+(40 if mission else 25)
+        start_ms = previous_ms = self.valid().time_boot_ms if mission else None
         stable_since = None
         while time.monotonic() < deadline:
             self.hold(.05,x,y,z,yaw)
             pos = self.valid()
+            if mission:
+                if pos.time_boot_ms < previous_ms or pos.time_boot_ms-start_ms >= 25000:
+                    raise RuntimeError('takeoff source clock reset or timeout')
+                previous_ms = pos.time_boot_ms
             if (abs(pos.z-z) <= .15 and abs(pos.vz) <= .06
                     and math.hypot(pos.x-x,pos.y-y) <= .12):
                 now = time.monotonic()
-                stable_since = stable_since or now
-                if now-stable_since >= 1.5:
+                if stable_since is None:
+                    stable_since = now
+                    stable_ms = previous_ms
+                if now-stable_since >= 1.5 and (not mission or previous_ms-stable_ms >= 1500):
                     self.observation()
                     self.record(event='HOVER_SETTLED',altitude_error_m=pos.z-z,vertical_speed_mps=pos.vz)
                     return
@@ -436,12 +450,15 @@ def main():
     a.check_only=True;a.maneuvers=None
     pilot_type=NavigationPilot
     if a.exploration_policy:
+        # Permit frequent telemetry service while Python evaluates frontiers.
+        sys.setswitchinterval(.001)
         from navigation.exploration_pilot import ExplorationPilot
         pilot_type=ExplorationPilot
         if a.rescue_demo:
             from navigation.return_pilot import ReturnPilot
             pilot_type=ReturnPilot
     pilot=pilot_type(a)
+    pilot.drain_navigation_queue=bool(a.exploration_policy)
     def stop(signum,frame):
         if not pilot.cleaning:raise Abort(signal.Signals(signum).name)
     signal.signal(signal.SIGINT,stop);signal.signal(signal.SIGTERM,stop)

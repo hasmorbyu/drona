@@ -204,3 +204,12 @@ Expected faults must produce a controlled landing and disarm. The evaluator
 checks this independently of the pilot process exit code. A wall pass
 qualifies the slow approach only. Review every failed check in
 `evidence/evaluator/phase3/<label>-<case>/navigation-verdict.json`.
+
+### Rescue integration regressions
+
+Run make check with the private PX4 Python environment provisioned. The
+adapter fixtures exercise delayed telemetry batches, paused and reversed
+takeoff clocks, concurrent map publication and altered grid contents.
+Exploration fixtures require a checked local route after remote timeouts
+and an explicit timeout when no route was verified. Run paired SITL tests
+separately from compute-heavy checks to avoid skewing simulation speed.

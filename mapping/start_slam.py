@@ -28,7 +28,9 @@ def main():
         params['slam_toolbox']['ros__parameters'].update(
             minimum_travel_distance=0.0,minimum_time_interval=0.4)
         if args.narrow_arena:
-            params['slam_toolbox']['ros__parameters'].update(resolution=.032,scan_topic='/drona/mapping/scan')
+            params['slam_toolbox']['ros__parameters'].update(
+                resolution=.024, minimum_time_interval=.15,
+                scan_topic='/drona/mapping/scan')
         config = args.evidence.resolve()/'scan-turns.yaml'
         config.write_text(yaml.safe_dump(params))
     command = ['ros2', 'launch', 'slam_toolbox', 'online_async_launch.py',

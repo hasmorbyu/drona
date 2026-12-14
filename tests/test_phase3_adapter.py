@@ -43,7 +43,67 @@ s={'clock_sim_s':10.,'wall_monotonic_s':100.,'odom_stamp_sim_s':10.,
 for name in ('odom','map','tf','scan','health'):
  s[name+'_stamp_sim_s']=10.;s[name+'_receipt_wall_s']=100.
 with patch.object(m.mavutil,'mavlink_connection',side_effect=AssertionError('fixture must never connect')):
- if case=='camera-stamps':
+ if case=='slot':
+  with tempfile.TemporaryDirectory() as tmp:
+   root=Path(tmp)
+   p.grid=None
+   p.args=N(observations=root)
+   p.navroot=root
+   (root/'maps').mkdir()
+   data=dict(frame_id='map',width=1,height=1,resolution=.05,
+             origin=dict(position=[0,0,0],quaternion_xyzw=[0,0,0,1]),data=[0])
+   revision=m.Grid.from_snapshot(data).revision
+   data['revision']=revision
+   (root/'map-0.json').write_text(json.dumps(data))
+   data['data']=[100]
+   (root/'map-1.json').write_text(json.dumps(data))
+   (root/'map.json').write_text(json.dumps(data))
+   assert p.current_grid(dict(map_revision=revision,map_slot=0)).data==(0,)
+   for slot in (True,1,'../x',-1):
+    p.grid=None
+    try:p.current_grid(dict(map_revision=revision,map_slot=slot))
+    except RuntimeError:pass
+    else:raise AssertionError(slot)
+  print(json.dumps({'pass':True}))
+ elif case=='slow-hover':
+  p.args=N(mission=True)
+  p.observation=lambda: {}
+  for rate,expected in [(.65,True),(0.,False),(-1.,False),(2.,False)]:
+   clock=[0.]
+   p.hold=lambda *a:clock.__setitem__(0,clock[0]+.1)
+   def position():
+    stamp=int(rate*clock[0]*1000)
+    return N(x=0.,y=0.,z=-1.2 if 16000<=stamp and rate<1 else 0.,vz=0.,time_boot_ms=stamp)
+   p.valid=position
+   with patch.object(m.time,'monotonic',side_effect=lambda:clock[0]):
+    try:p.takeoff_to_hover(0.,0.,-1.2,0.)
+    except RuntimeError:assert not expected
+    else:assert expected and 25<clock[0]<40 and position().time_boot_ms>=17500
+  print(json.dumps({'pass':True}))
+ elif case=='queued-flow':
+  from collections import deque
+  p.quality=[]
+  p.last_heartbeat=p.last_heartbeat_poll=100.
+  p.drain_navigation_queue=True
+  class Flow:
+   quality=150
+   def __init__(self,stamp):self.time_usec=stamp
+   def get_srcSystem(self):return 1
+   def get_srcComponent(self):return 1
+   def get_type(self):return 'OPTICAL_FLOW_RAD'
+   def to_dict(self):return {'time_usec':self.time_usec}
+  queue=deque(Flow(i) for i in range(70))
+  def receive(blocking):
+   assert not blocking
+   return queue.popleft() if queue else None
+  p.conn=N(recv_match=receive)
+  with patch.object(m.time,'monotonic',return_value=100.):
+   p.pump(0.)
+   assert len(queue)==6
+   p.pump(0.)
+  assert p.state['OPTICAL_FLOW_RAD'][1].time_usec==69 and len(records)==70
+  print(json.dumps({'pass':True}))
+ elif case=='camera-stamps':
   from navigation.return_pilot import ReturnPilot
   with tempfile.TemporaryDirectory() as root:
    p.args=N(output=Path(root)/'flight')
@@ -248,6 +308,9 @@ class AdapterFixtures(unittest.TestCase):
     def test_mavlink_source_times_are_not_replaced_with_receive_time(self):self.check_case('source-times')
     def test_map_rotation_to_continuous_odom_velocity(self):self.check_case('map-odom-rotation')
     def test_tilted_map_preserves_fixed_odom_altitude(self):self.check_case('tilted-map-odom-rotation')
+    def test_slow_hover_and_stalled_or_reversed_clocks(self):self.check_case('slow-hover')
+    def test_map_slot_during_publication_and_tampering(self):self.check_case('slot')
+    def test_bounded_telemetry_drain(self):self.check_case('queued-flow')
     def test_camera_duplicate_reversal_and_staleness(self):self.check_case('camera-stamps')
     def test_land_attempt_survives_emergency_zero_failure(self):self.check_case('zero-failure-land')
     def test_land_attempt_survives_all_log_failures(self):self.check_case('log-failure-land')
