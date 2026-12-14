@@ -1,0 +1,104 @@
+{
+  "scope": "Virtual scans, coverage and host process cost only. No live rescue or hardware certification.",
+  "host": "x86_64",
+  "revision": "13a068fefadb9ed6629315546f338015d16c01ca",
+  "max_goals": 50,
+  "trials": [
+    {
+      "seed": 317,
+      "topology": "163cc75d5ad01c4bc7c8d2e25e96760dbc720bc62e8dd9bb54fa65fe92145f63",
+      "runs": [
+        {
+          "policy": "frontier-v4",
+          "status": "NO_SAFE_GOAL",
+          "goals": 30,
+          "coverage": 1.0,
+          "distance_m": 80.34827222263759,
+          "complete": true,
+          "wall_s": 8.308416260999365,
+          "cpu_s": 8.306706414999999,
+          "peak_rss_kib": 38604,
+          "plans": 167,
+          "timeouts": 8
+        },
+        {
+          "policy": "v7-v4",
+          "status": "NO_SAFE_GOAL",
+          "goals": 41,
+          "coverage": 1.0,
+          "distance_m": 137.0432620617456,
+          "complete": true,
+          "wall_s": 5.267688556001303,
+          "cpu_s": 5.267289966,
+          "peak_rss_kib": 35692,
+          "plans": 42,
+          "timeouts": 1
+        }
+      ]
+    },
+    {
+      "seed": 491,
+      "topology": "de0d299cd5c6b5891ee37b4426caaede35d5ffc882fbbc9b4c0292c88b761312",
+      "runs": [
+        {
+          "policy": "frontier-v4",
+          "status": "NO_SAFE_GOAL",
+          "goals": 30,
+          "coverage": 1.0,
+          "distance_m": 66.07795660651418,
+          "complete": true,
+          "wall_s": 5.252990511999087,
+          "cpu_s": 5.250257668000001,
+          "peak_rss_kib": 35360,
+          "plans": 153,
+          "timeouts": 0
+        },
+        {
+          "policy": "v7-v4",
+          "status": "NO_SAFE_GOAL",
+          "goals": 35,
+          "coverage": 1.0,
+          "distance_m": 143.350426374847,
+          "complete": true,
+          "wall_s": 5.686168309001005,
+          "cpu_s": 5.685920095,
+          "peak_rss_kib": 35896,
+          "plans": 38,
+          "timeouts": 3
+        }
+      ]
+    },
+    {
+      "seed": 853,
+      "topology": "06798ecd5cdc3baf86a7c7c302d34d19926ff2cec2e5b18cd328fa1eed0ef31b",
+      "runs": [
+        {
+          "policy": "frontier-v4",
+          "status": "NO_SAFE_GOAL",
+          "goals": 32,
+          "coverage": 1.0,
+          "distance_m": 60.03194780834747,
+          "complete": true,
+          "wall_s": 6.487000641000122,
+          "cpu_s": 6.486414235,
+          "peak_rss_kib": 36288,
+          "plans": 158,
+          "timeouts": 4
+        },
+        {
+          "policy": "v7-v4",
+          "status": "GOAL_BUDGET",
+          "goals": 50,
+          "coverage": 1.0,
+          "distance_m": 170.3108742443861,
+          "complete": true,
+          "wall_s": 7.301560689998951,
+          "cpu_s": 7.301205111,
+          "peak_rss_kib": 36632,
+          "plans": 54,
+          "timeouts": 4
+        }
+      ]
+    }
+  ]
+}
