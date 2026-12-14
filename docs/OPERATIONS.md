@@ -135,3 +135,44 @@ This is a development proxy. It does not detect general human survivors.
 The monitor is read-only on loopback inside the simulation namespace.
 The demo runs four moves and returns via the shared controller. Competition
 start and abort, energy-aware mission integration and full rescue are open.
+
+## Paired rescue trials in Gazebo
+
+The optional `--gcs` mode adds Start and Abort to the monitor. The operator
+must keep polling for the whole flight. Five seconds without a heartbeat
+triggers cleanup and landing. The automated operator exercises the HTTP
+interface, including rejection of unauthorized, duplicate and waypoint
+requests. It cannot supply a path or target. This is a simulation test.
+
+On the provisioned host, generate the suite once, then run both policies
+serially with a fresh label. Use just `1` instead of `{1..15}` for M01.
+
+```bash
+cd /home/hasmorbyu/Projects/drona
+python3 simulation/rescue_suite.py evidence/arenas/rescue-v2
+unshare --user --map-root-user --net bash -c '
+  ip link set lo up && source /opt/ros/lyrical/setup.bash || exit 1
+  export ROS_LOG_DIR=$(mktemp -d)
+  python3 tests/rescue_matrix.py "trial-$(date +%s)" {1..15}
+'
+```
+
+For interactive operation use an isolated desktop with a browser in the
+same network namespace. Inside the isolated shell, with loopback enabled
+and ROS sourced as above, run the following in place of the test driver.
+Open http://127.0.0.1:8765/ in that namespace. A browser on the host
+network cannot reach this address. Leave the tab active after Start.
+
+```bash
+python3 run_phase3.py --execute-sitl-navigation \
+  --goals tests/development/navigation/exploration_bootstrap.json \
+  --world rescue_m01 --headless --duration 600 --require-offline \
+  --exploration-policy frontier --rescue-demo --gcs \
+  --output "evidence/phase6/manual-$(date +%s)"
+```
+
+Read `evidence/evaluator/phase6/<label>/matrix.json` after each pair.
+Only a row with `passed` true counts. Navigation alone cannot certify
+rescue. Review individual flight logs under `evidence/phase6/<run>`.
+Current development limits include an 8 m exploration extent, up to 40
+decisions and a simulated battery. Some worlds extend beyond that range.
