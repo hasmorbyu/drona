@@ -148,7 +148,9 @@ class Pilot:
 
     def land(self):
         self.phase='land';self.command(mavutil.mavlink.MAV_CMD_NAV_LAND)
-        deadline=time.monotonic()+25
+        # Lockstep can progress at less than half wall speed. Keep the
+        # simulator alive to observe both real landed and disarmed events.
+        deadline=time.monotonic()+(50 if getattr(self.args,'mission',False) else 25)
         while time.monotonic()<deadline:
             self.pump(.25)
             hb=self.state.get('HEARTBEAT');ground=self.state.get('EXTENDED_SYS_STATE')

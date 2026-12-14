@@ -89,3 +89,12 @@ def follow_path(path: Sequence[Point], position: Point, velocity: Point,
     settled=at_goal and speed<=.04 and math.hypot(*command)<=.01 and abs(heading_error)<=.03
     status='ARRIVED' if settled else ('BRAKING' if at_goal or cap<=0 else 'TRACKING')
     return GuidanceCommand(command,heading,rate,index,status,goal_distance,cap)
+
+
+def mission_heading_reference(measured, target, rate_limit):
+    """Limit tracking lead to 200 ms. The adapter slews the actual setpoint."""
+    if not _finite(measured, target, rate_limit) or rate_limit <= 0:
+        raise ValueError('invalid heading reference')
+    delta = math.atan2(math.sin(target-measured), math.cos(target-measured))
+    lead = .2*rate_limit
+    return measured + max(-lead, min(lead, delta))

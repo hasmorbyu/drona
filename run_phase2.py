@@ -143,6 +143,10 @@ def main():
     process_records, handles = [], []
     env = dict(os.environ, ROS_DOMAIN_ID='72', ROS_AUTOMATIC_DISCOVERY_RANGE='LOCALHOST',
                FASTDDS_DEFAULT_PROFILES_FILE=str(ROOT/'interfaces/fastdds-local.xml'))
+    if args.world in RESCUE_WORLDS:
+        # The ROS observers and pilot use small matrices. A per-process
+        # worker pool competes with the simulator and telemetry callbacks.
+        env.update(OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
     started = time.monotonic()
     interrupted = False
     scope = 'Phase 2 development localisation/mapping run'
@@ -384,7 +388,7 @@ def main():
     finally:
         # Keep physics/PX4/observations alive while the owned pilot requests and verifies landing.
         if pilot is not None and pilot.poll() is None:
-            verdict['pilot_cleanup_exit_code'] = stop(pilot, timeout=35)
+            verdict['pilot_cleanup_exit_code'] = stop(pilot, timeout=55 if args.world in RESCUE_WORLDS else 35)
         for record in reversed(process_records):
             if record['process'] is not pilot:
                 stop(record['process'])

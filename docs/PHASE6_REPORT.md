@@ -118,3 +118,51 @@ cell limiting clearance to 0.411 m. The subsequent mission preflight
 change allows up to 30 seconds of disarmed map convergence and includes
 the last rejection reason. Its live impact remains unverified. All 296
 automated checks passed. M02–M15 full rescue trials remain outstanding.
+
+## 15 December 2026, M01 live rescue integration
+
+**Phase 6 remains open.** No run in this series completed an autonomous
+rescue. The v3 suite retains all 15 original room graphs, seeds, textures
+and dummy locations. It closes two 15 cm staging seams outside the doorway.
+On M01, the collision-box ray test changed from 22 escaping launch beams
+out of 720 to zero. Live scans also showed zero missing beams at launch.
+Do not compare v2 and v3 as identical test environments.
+
+| Run | Frontier | V7 |
+|---|---|---|
+| suite11 | Prestream interlock | Lost localization after takeoff |
+| suite12 | Stale estimator flags | Start rejected, interrupted before arming |
+| suite13 | 3.487 m, map shift, disarm unverified | 0.960 m, invalid start |
+| suite14 | 0.037 m, stationary turn timeout | 3.843 m, invalid start |
+| suite15 | 5.912 m, invalid start | 6.447 m, invalid start |
+
+Metres are maximum horizontal displacement from launch measured by the
+independent Gazebo trajectory evaluator. The automated operator in suite12
+exited on a readiness conflict. The supervisor was stopped before a flight
+started. No score was inferred for the interrupted case. From suite13 the
+SITL status patch was active. In suite13 Frontier, odometry advanced about
+6 mm as map-to-odom X changed from -0.031 to -2.669 m. The next trial
+narrowed loop matching to local revisits. Suite15 also used a 0.5 s map
+update interval, a 0.025 m correlation smear and bounded yaw tracking lead.
+
+### Latest paired evidence
+
+Both suite15 controllers reported landing and disarm inside the maze.
+Neither detector published a tag. The mission evaluator rejected both
+flights, including the independent landing/return checks. No clearance,
+source freshness or tag threshold was reduced. The failing maps differ.
+
+- Frontier snapshot 1cf4f86617 had 0.4174 m clearance at its estimated
+  position. Sampling laterally at 1 mm spacing over ±125 mm gave a maximum
+  of 0.4321 m. The required 0.46258 m footprint cannot fit there.
+- V7 snapshot becfa32d5c had 0.4599 m clearance and a lateral maximum of
+  0.4684 m. A nearby point alone does not establish a safe path from the
+  current position.
+
+The paired results are in [the recorded matrix](rescue-suite15.json).
+Raw data remain under evidence/phase6/suite15-rescue_m01-{frontier,v7}
+and evidence/evaluator/phase3 with matching run names. The next diagnostic
+is to compare synchronized scan endpoints, poses and wall-cell votes at
+these two snapshots. The launch enclosure correction did not resolve this
+interior issue. M02–M15 live rescue trials are outstanding. The 299 passing
+automated checks are separate from flight acceptance.

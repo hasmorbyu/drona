@@ -1,0 +1,64 @@
+[
+  {
+    "world": "rescue_m01",
+    "policy": "frontier",
+    "run": "suite15-rescue_m01-frontier",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached",
+      "commands_have_valid_plan",
+      "entry_return"
+    ],
+    "final": {
+      "wall_elapsed": 201.95131068500086,
+      "wall_monotonic_s": 16115.916009913,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "bounded navigation hold: NO_SAFE_PATH",
+      "landing_disarm_verified": true,
+      "battery_percent": 58
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 5.912
+  },
+  {
+    "world": "rescue_m01",
+    "policy": "v7",
+    "run": "suite15-rescue_m01-v7",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached",
+      "commands_have_valid_plan",
+      "entry_return"
+    ],
+    "final": {
+      "wall_elapsed": 299.1750746739981,
+      "wall_monotonic_s": 16451.945681155,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "bounded navigation hold: NO_SAFE_PATH",
+      "landing_disarm_verified": true,
+      "battery_percent": 55
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 6.447
+  }
+]

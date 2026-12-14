@@ -29,7 +29,13 @@ def main():
             minimum_travel_distance=0.0,minimum_time_interval=0.4)
         if args.narrow_arena:
             params['slam_toolbox']['ros__parameters'].update(
-                resolution=.024, minimum_time_interval=.15,
+                resolution=.024, minimum_time_interval=.15, map_update_interval=.5,
+                correlation_search_space_smear_deviation=.025,
+                # Similar corridor scans several metres apart alias in
+                # the default 8 m loop window. Keep local revisits only.
+                loop_search_maximum_distance=.75,
+                loop_search_space_dimension=1.2,
+                loop_match_minimum_response_fine=.65,
                 scan_topic='/drona/mapping/scan')
         config = args.evidence.resolve()/'scan-turns.yaml'
         config.write_text(yaml.safe_dump(params))

@@ -24,6 +24,7 @@ from pymavlink import mavutil
 from navigation.grid import Grid
 from navigation.obstacles import scan_hits, add_obstacles
 from navigation.vehicle import guarded_radius
+from navigation.guidance import mission_heading_reference
 from navigation.planner import plan
 from navigation.guidance import follow_path, rotate_vector, limit_velocity
 from navigation.safety import Limits, SafetyState, SampleStamp, assess, scan_clearance
@@ -423,7 +424,14 @@ class NavigationPilot(Pilot):
                   limits=self.limits,yaw=s['map_pose'][2],target_yaw=target_heading,path_index=path_index,speed_limit_m_s=decision.speed_limit_m_s)
                 path_index=command.path_index
                 desired=tuple(odom_from_map_xy@command.velocity_xy)
-                heading=odom_from_map_xy@[math.cos(command.yaw_rad),math.sin(command.yaw_rad)]
+                # Avoid restarting the yaw ramp at measured heading each
+                # tick when PX4 tracks with a delay. Arrival still uses
+                # measured heading. The NED slew limit below remains active.
+                reference=command.yaw_rad
+                if getattr(self.args,'mission',False):
+                    reference=mission_heading_reference(s['map_pose'][2],target_heading,
+                                                        self.limits.max_yaw_rate_rad_s)
+                heading=odom_from_map_xy@[math.cos(reference),math.sin(reference)]
                 desired_yaw=wrap(math.pi/2-math.atan2(heading[1],heading[0]))
                 error=wrap(desired_yaw-self.previous_yaw)
                 command_yaw=wrap(self.previous_yaw+max(-self.limits.max_yaw_rate_rad_s*dt,min(self.limits.max_yaw_rate_rad_s*dt,error)))

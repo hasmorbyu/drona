@@ -31,6 +31,18 @@ class GuidanceTests(unittest.TestCase):
         self.assertGreater(command[0],.28)
         self.assertLess(abs(command[1]),.02)
 
+    def test_mission_heading_lead_wrap_and_delayed_tracking(self):
+        from navigation.guidance import mission_heading_reference as reference
+        self.assertAlmostEqual(reference(math.pi-.01,-math.pi+.01,.3),math.pi+.01)
+        self.assertAlmostEqual(reference(0.,-.9,.3),-.06)
+        measured = previous = 0.
+        for _ in range(400):
+            target = reference(measured,.3,.3)
+            self.assertLessEqual(abs(target-measured),.060001)
+            previous += max(-.0075,min(.0075,target-previous))
+            measured += .06*(previous-measured)
+        self.assertAlmostEqual(measured,.3,places=4)
+
     def test_yaw_rate_wrap_and_zero_motion_at_goal(self):
         c=follow_path([(0.,0.)],(0.,0.),(0.,0.),(0.,0.),.05,1.,yaw=math.pi-.01,target_yaw=-math.pi+.01,path_index=0)
         self.assertLessEqual(abs(c.yaw_rate_rad_s),.3)

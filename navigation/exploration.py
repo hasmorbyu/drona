@@ -144,12 +144,16 @@ def safe_step(grid, start, goal, radius):
             progress = distance-math.dist(xy,goal)
             if progress < .08 or not grid.segment_clear(start,xy,radius):
                 continue
-            spare = grid.clearance(*xy)-radius
+            # A spacious endpoint can still cut a doorway corner. Rank
+            # clearance through the approach after validating the full
+            # sweep. Exclude the common start only from the ranking.
+            mid = (start[0]+.25*(xy[0]-start[0]),start[1]+.25*(xy[1]-start[1]))
+            spare = grid.segment_clearance(mid,xy)-radius
             options.append((progress+4*min(.12,spare),xy))
     if not options:
         return None
     target = max(options)[1]
-    if grid.clearance(*target) >= radius+.06:
+    if grid.segment_clearance(start,target) >= radius+.06:
         return target
     # A 15 degree heading step skips the centre of narrow passages.
     # Refine across the corridor, checking the entire swept segment.
@@ -165,7 +169,8 @@ def safe_step(grid, start, goal, radius):
         if minimum <= radius:
             continue
         clearance = grid.clearance(*xy)
-        rank = (minimum,clearance,-abs(shift))
+        mid = (start[0]+.25*(xy[0]-start[0]),start[1]+.25*(xy[1]-start[1]))
+        rank = (minimum,grid.segment_clearance(mid,xy),clearance,-abs(shift))
         if best is None or rank>best[0]:
             best = rank,xy
     return best[1] if best else target
