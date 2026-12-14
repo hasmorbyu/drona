@@ -67,3 +67,29 @@ or override a failed sensor check.
 Simulator truth belongs to the evaluator. Flight controllers cannot use the
 known layout or survivor coordinates. No result here authorises connecting
 motors or flashing the flight controller.
+
+## Phase 4 bounded exploration
+
+Run one policy with a fresh local map. Change frontier to v7 for the paired
+trial. Supported development courses include m01_straight, m02_l_bend and
+m03_t_junction. Allow a few minutes for each flight.
+
+```bash
+export run="evidence/phase4/flight-$(date +%s)"
+unshare --user --map-root-user --net bash -c '
+  ip link set lo up && source /opt/ros/lyrical/setup.bash || exit 1
+  export ROS_LOG_DIR=$(mktemp -d)
+  python3 run_phase3.py --execute-sitl-navigation --world m02_l_bend \
+    --goals tests/development/navigation/exploration_bootstrap.json \
+    --headless --duration 340 --require-offline --exploration-policy frontier --output "$run"
+'
+bash tests/check_exploration.sh "$run"
+```
+
+[Six independently scored flights](exploration-results.json) passed the
+bounded component check. Each ran four exploration moves after a stationary
+bootstrap. The earlier bend trials stopped on invalid starting clearance.
+The correction scores intermediate steps by progress and clearance.
+The four additional virtual layouts are [recorded separately](virtual-pairs.json).
+V7 stalled on the loop after six goals. Neither policy has demonstrated
+complete coverage of every maze. These trials do not measure rescue success.

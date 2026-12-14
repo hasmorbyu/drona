@@ -1,0 +1,386 @@
+{
+  "center-1214-m01_straight-frontier": {
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": true,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": true,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": true
+    },
+    "error_m": 0.03089355166039391,
+    "guard_m": 0.34826566377685586,
+    "inputs": {
+      "runtime": "f0659730dc78a8f17317c7e515d055d5437d60f567aed649e5dfe93570e91fa6",
+      "launch": "bbe6201a3e8791b2dfea865c6e51c607fcd6c4a1614b05e39735d40bb21ad452",
+      "flight": "f719d37a8161d8ecf86fbf75fb3310b5ebfd4f2089f05bae757334704e427939",
+      "truth": "0d3473250087fe3cd98117ece9e07b84716cc5c6371a08d86b60b39c22a9bdf7",
+      "summary": "ea6887e555104db16209f59c7367c606db5845463701b421a1c9b8aa6c36781e",
+      "observations": "5fbc1d36d23ab236357682808d7aa3d4f0e928b2c97b4cad81d8c5014ce7a535",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    },
+    "targets": [
+      [
+        -0.00026035470618274376,
+        0.00022072198483500527
+      ],
+      [
+        0.4511005626113789,
+        0.0037547386361293706
+      ],
+      [
+        1.0377953786291618,
+        -0.028150497379629203
+      ],
+      [
+        1.632173813026443,
+        -0.055921404058398426
+      ],
+      [
+        2.216814331663012,
+        -0.0641586852036018
+      ]
+    ]
+  },
+  "center-1214-m01_straight-v7": {
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": true,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": true,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": true
+    },
+    "error_m": 0.03407298304215501,
+    "guard_m": 0.34100456449021244,
+    "inputs": {
+      "runtime": "bab7d6032eecdf5d1e0f8e115fc58ec2a28ac3ebac77f52d68d9db44aa95e06f",
+      "launch": "7311845b44d7b541b469a52add962afd173e204fe3681b4ccc00433c4ec68489",
+      "flight": "d2a25cf07d6ce780dace285242110685091282e1b016fe64321a12f76a4d90ec",
+      "truth": "0dd127fea66a22e18dacb332fc1f387f47372fc2a4d5891cc1664acd4d2c8f44",
+      "summary": "848bfd7dc981727d3ae9af6d06f16c3de18c5e104760e853ea5d0b1b207c13d9",
+      "observations": "54983ddeb292f6ac75d387ee2900d2c4a57527d0f5847ea7d2c7a133790e3f69",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    },
+    "targets": [
+      [
+        0.00013503919420919188,
+        -3.6779761207343396e-05
+      ],
+      [
+        0.3777400168056154,
+        0.03273923896930231
+      ],
+      [
+        0.9744799181110354,
+        -0.00031643591047391534
+      ],
+      [
+        1.5686921509832592,
+        -0.035900136258375445
+      ],
+      [
+        2.162554951592078,
+        -0.05929530410543689
+      ]
+    ]
+  },
+  "center-1214-m02_l_bend-frontier": {
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": true,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": true,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": true
+    },
+    "error_m": 0.03727352697854444,
+    "guard_m": 0.3438078234869525,
+    "inputs": {
+      "runtime": "3721e954284db15c75bfba95b25dbf910b022aef6e894b0138cd380c91feb85a",
+      "launch": "679bbdbd3b5282ca0c37dca3625465a961f2c541280e2dd4348cc35f62f8713a",
+      "flight": "98d85e1b587e1d7bda63dd0ce2b0bd4a2671376c292ddd1f24db83e8a15677b5",
+      "truth": "ffd1ab273f74000ba576002473a588c67c096afb631e2105f7462d4b8a02e651",
+      "summary": "520da82b11bf19f3e0a4ea70198445eacfb22c3ab18fa70e93754174c2cf15af",
+      "observations": "bd9dfb9cdadca03321a4b02e6b4a3870d4a23b2022f380a713a4e248dfec61b0",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    },
+    "targets": [
+      [
+        0.0003177787174582804,
+        7.189552932253836e-05
+      ],
+      [
+        0.6085531337364324,
+        -0.0005809445422636951
+      ],
+      [
+        1.2032628101181015,
+        -0.007326413319289253
+      ],
+      [
+        1.7934915147142485,
+        -0.07958700942338653
+      ],
+      [
+        2.371787773733875,
+        0.06259339361608926
+      ]
+    ]
+  },
+  "center-1214-m02_l_bend-v7": {
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": true,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": true,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": true
+    },
+    "error_m": 0.035422277577794155,
+    "guard_m": 0.304606022292079,
+    "inputs": {
+      "runtime": "e5e722a6815f9ee719acbba573a7f3d86788d39733eb5254035d62d6b2d8fd97",
+      "launch": "5c478cefea3d10eba1d37060b17fbb1fdcfee77e86f0357290a5ee9cd1e0ac5a",
+      "flight": "b3f264034d755c7762cb3cc3b6f54e1da1a3a9add80095ed91a5c4b9021fa852",
+      "truth": "c349c4c185fd5d3179307daa4493d3aef99282972159e836375cee37aacda39d",
+      "summary": "d0a14a2d8f23e6fc315da91f432f388e1863c253988c2327c8c2e536c036ad41",
+      "observations": "e370943dbbb30c4ab6b7b22e78a28f2f8caf6296a4acfe3ba35b9c29413be722",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    },
+    "targets": [
+      [
+        -0.00029394579773754653,
+        0.0003410959140405951
+      ],
+      [
+        0.41875897981154764,
+        0.0428012191987599
+      ],
+      [
+        1.022003067711523,
+        0.010680844981177218
+      ],
+      [
+        1.6144123843943687,
+        -0.019438611964411445
+      ],
+      [
+        2.209583664822162,
+        -0.018065165498205603
+      ]
+    ]
+  },
+  "center-1214-m03_t_junction-frontier": {
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": true,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": true,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": true
+    },
+    "error_m": 0.03637066186747259,
+    "guard_m": 0.3192945986923049,
+    "inputs": {
+      "runtime": "7f56243cfb856a57b2772a78075149793a348563cda73e04931b9ce05c14ee98",
+      "launch": "2ca74d60d586672f98aceba8164740d9e4c812d7885849e874f7a15a5f4d4518",
+      "flight": "f1c032cdae098fe2a191e1b507fd3ca52c0cbef41aa162f02e535aaa2272c318",
+      "truth": "8ac85499e80cccb46bf123b488187077c623db43bebeeff72dcc52838a8db624",
+      "summary": "fd7ca66e8beac8201d3060f9d296c1bca9ee4e38a15a409d64e813d0b19a1113",
+      "observations": "6e5e4c79625ef52972fc40ede31fce8ad534ff857c192d4cc0be4c9013de0454",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    },
+    "targets": [
+      [
+        0.00012507513294168359,
+        -0.00016514952847359354
+      ],
+      [
+        0.6108667317107005,
+        0.00630945777120598
+      ],
+      [
+        1.2096786393028651,
+        0.006255512596718026
+      ],
+      [
+        1.8015033205921909,
+        -0.05202081031133238
+      ],
+      [
+        2.322760631603688,
+        -0.3442086173724111
+      ]
+    ]
+  },
+  "center-1214-m03_t_junction-v7": {
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": true,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": true,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": true
+    },
+    "error_m": 0.021427216723061446,
+    "guard_m": 0.34337723564768774,
+    "inputs": {
+      "runtime": "09fad774dae11c60fb255772ed076cc950af8307ce3681d41e4d7f4c19e631a9",
+      "launch": "a72141b6d79114e60ebb4b44745df6921ffe2f9048ec592b1a0bbbb4e27cacc0",
+      "flight": "7a6729250a304bf8ebef4b014ad89d04f0c2581ac4201bcb473bf9d9b649fe68",
+      "truth": "01dc8a041d82d0461ef7b91c86e2d91048dd0d423e8e9304d6393f7f1888469c",
+      "summary": "ca89a442d9bb9eaa62143ffdb6523b8ba26c6658d27d22e03956e5e5e43284a2",
+      "observations": "880cdc29a7984e5db6b7e599fc12f5ec04a8145264b51410d849d46179a8cd12",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    },
+    "targets": [
+      [
+        -5.087123248915955e-06,
+        8.859112863095226e-05
+      ],
+      [
+        0.19016235352342753,
+        0.02295194639029726
+      ],
+      [
+        0.7866630915938859,
+        -0.01714060900807147
+      ],
+      [
+        1.3826442716997827,
+        -0.03226147398758289
+      ],
+      [
+        1.8089988255604679,
+        -0.044408440480285805
+      ]
+    ]
+  }
+}

@@ -1,0 +1,888 @@
+{
+  "scope": "Deterministic virtual-scan policy replay; no flight, rescue or hardware acceptance",
+  "trials": [
+    {
+      "world": "airmouse_branch_11",
+      "world_sha256": "1cabe1ccde8ec239e408dd188d101710c7e68376215d4a764c3f52c59311ee9b",
+      "topology_sha256": "20351dcf9ada1dec597958e0be4cf0d084719e1183e1e06b62071f6e7f2375b6",
+      "runs": [
+        {
+          "algorithm": "frontier-v3",
+          "status": "NO_SAFE_GOAL",
+          "goals": 10,
+          "distance_m": 24.236675669995005,
+          "observed_free_fraction": 1.0,
+          "goal_records": [
+            {
+              "goal_xy": [
+                1.9250000000000003,
+                0.024999999999999467
+              ],
+              "map_revision": "3eea66597b3233bebd2575fd95b4ea1fcdee6c98b26dd77b278869f313c434c9",
+              "path_m": 1.9251623308178458,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                3.775,
+                0.024999999999999467
+              ],
+              "map_revision": "2d822ed37cbb6016fddedbd961a8af0b783b0e68f31c7bb390d5d1c1226dff80",
+              "path_m": 1.8499999999999996,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                5.625,
+                0.024999999999999467
+              ],
+              "map_revision": "b9834471f00d725c286f1340ee0bed26b2da09144f4e8e2f620f269632e3d080",
+              "path_m": 1.85,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                3.025,
+                -1.9250000000000003
+              ],
+              "map_revision": "db060c3b8079b10db5cd36b96485ec96e3a926b916eff10795e84477398a24a9",
+              "path_m": 4.081417326717531,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                3.4250000000000003,
+                -3.4250000000000007
+              ],
+              "map_revision": "facc0d8aa45d99c6617ff1034f7948722599f0b1da717b17152fa8dcd69fe53b",
+              "path_m": 1.6125212217946914,
+              "planned_clearance_m": 0.4626806067349062
+            },
+            {
+              "goal_xy": [
+                3.025,
+                2.0249999999999995
+              ],
+              "map_revision": "5057d789530ea5b8df2f0b7b87246604607f734ae0d3d31c9a29914e0f5349a0",
+              "path_m": 5.506021977856104,
+              "planned_clearance_m": 0.4635919033268259
+            },
+            {
+              "goal_xy": [
+                5.975000000000001,
+                1.9749999999999996
+              ],
+              "map_revision": "818056fc857cfe671e8c15d9f8eeed498e7ff30161a7d2fadbe6a7499e49d094",
+              "path_m": 6.061552812808831,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                5.975000000000001,
+                2.6249999999999996
+              ],
+              "map_revision": "069a4475148bfb4c913cbf032102ce88fa6faeab7538d9a5846206394a4c7794",
+              "path_m": 0.6499999999999999,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                5.651642163621051,
+                2.491060798672218
+              ],
+              "map_revision": "16330580ac1ef1de671106e31bcc4e23cf57be79055a1fa625589b5684cf7a80",
+              "path_m": 0.35000000000000026,
+              "planned_clearance_m": 0.5139416832484697
+            },
+            {
+              "goal_xy": [
+                5.517702962293269,
+                2.8144186350511684
+              ],
+              "map_revision": "6c6705447865f55af45f24ef8b704f7027084a9cf7d5fb6601c022fbd6f730c4",
+              "path_m": 0.35000000000000003,
+              "planned_clearance_m": 0.5139416832484697
+            }
+          ]
+        },
+        {
+          "algorithm": "v7-v3",
+          "status": "NO_SAFE_GOAL",
+          "goals": 11,
+          "distance_m": 20.70671265798449,
+          "observed_free_fraction": 1.0,
+          "goal_records": [
+            {
+              "goal_xy": [
+                1.9250000000000003,
+                0.024999999999999467
+              ],
+              "map_revision": "3eea66597b3233bebd2575fd95b4ea1fcdee6c98b26dd77b278869f313c434c9",
+              "path_m": 1.9251623308178458,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                2.525,
+                0.4249999999999998
+              ],
+              "map_revision": "2d822ed37cbb6016fddedbd961a8af0b783b0e68f31c7bb390d5d1c1226dff80",
+              "path_m": 0.8216990566028302,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                3.025,
+                2.075
+              ],
+              "map_revision": "4560e5fa156b7b5fa469e3c9af513f565221e8ba1f4014bfa94d16c8cbf1b6f8",
+              "path_m": 1.8710488956753384,
+              "planned_clearance_m": 0.46922604032926063
+            },
+            {
+              "goal_xy": [
+                2.525,
+                -0.42500000000000027
+              ],
+              "map_revision": "482c708571adab7705d2f25b4a1b1b59cd618d0af1321e3b3dea18bc5e33bb09",
+              "path_m": 2.6680650291121024,
+              "planned_clearance_m": 0.4732732366837213
+            },
+            {
+              "goal_xy": [
+                4.875,
+                0.024999999999999467
+              ],
+              "map_revision": "c2bc5e4e5971f6163902672cc3fd49949b39b734b39e3cc1cd2eb69c5be7ff5b",
+              "path_m": 2.4055487145151297,
+              "planned_clearance_m": 0.4645447186010306
+            },
+            {
+              "goal_xy": [
+                3.025,
+                -2.1750000000000007
+              ],
+              "map_revision": "52be41cd99e1bbfe1ac9749230ff3ae6a7ab9b8e1879bf9588b237724ef6b32f",
+              "path_m": 3.581817621350847,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                5.125,
+                -0.025000000000000355
+              ],
+              "map_revision": "2f98d2a95fecef7eb6b7512980a33ef9d0ed8c3e75879e50a8a3e31d66a674d8",
+              "path_m": 3.830776406404415,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                5.525,
+                0.4249999999999998
+              ],
+              "map_revision": "42286f16e13e3c20212a3f20e7183077216c797a9713bccebf67948f0dd00c94",
+              "path_m": 0.631507290636733,
+              "planned_clearance_m": 0.4774158407046756
+            },
+            {
+              "goal_xy": [
+                6.025,
+                2.0249999999999995
+              ],
+              "map_revision": "50b15ad8a077cd6e70469ac80bf74e03d53f85cfdf33f3ed4c76999d73938d34",
+              "path_m": 1.82108731286925,
+              "planned_clearance_m": 0.46922604032926096
+            },
+            {
+              "goal_xy": [
+                6.025,
+                2.6749999999999994
+              ],
+              "map_revision": "38e1575bad08c571638a0468d58f040046ff909699a165ac62bcd569a479240c",
+              "path_m": 0.6499999999999999,
+              "planned_clearance_m": 0.4756574397610108
+            },
+            {
+              "goal_xy": [
+                5.563060233744357,
+                2.4836582838174546
+              ],
+              "map_revision": "b3e4a8c144b1a4a4ce32de1b227661457503a3397121948a0c98937a19a307df",
+              "path_m": 0.49999999999999967,
+              "planned_clearance_m": 0.48775191294872217
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "world": "airmouse_loop_29",
+      "world_sha256": "3734afc82eb8915a0ece17b0200f89f2c480d5cf42bfa8ab5265c1731014d0db",
+      "topology_sha256": "36df9e812ed23c50712874b96f1d980acd846d21e24e214ce813631eb5516b65",
+      "runs": [
+        {
+          "algorithm": "frontier-v3",
+          "status": "GOAL_BUDGET",
+          "goals": 12,
+          "distance_m": 19.859408750636767,
+          "observed_free_fraction": 0.9175543478260869,
+          "goal_records": [
+            {
+              "goal_xy": [
+                1.9250000000000003,
+                0.02499999999999991
+              ],
+              "map_revision": "c43bd4cfa1340e53cbb49858243b1db62c000023d0d4bcf03c6ec996d643193c",
+              "path_m": 1.9251623308178458,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                3.275,
+                -0.32500000000000007
+              ],
+              "map_revision": "7271db6d011e0bf3190c02b12835685b64aa20f56c3bc709d48a114706582f15",
+              "path_m": 1.3946325680981349,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                5.225,
+                0.02499999999999991
+              ],
+              "map_revision": "1296b27687ad8d32e12076c77112b1350db214ccbd5314d7633a3b9d5e8fc5e8",
+              "path_m": 2.016852236289586,
+              "planned_clearance_m": 0.46271007094734556
+            },
+            {
+              "goal_xy": [
+                5.525,
+                0.42500000000000004
+              ],
+              "map_revision": "937a74511e5190e39b9ad81216b0dc5dfe295666e13ffe92f59b7d2920262de7",
+              "path_m": 0.5000000000000006,
+              "planned_clearance_m": 0.4649999999999993
+            },
+            {
+              "goal_xy": [
+                6.075000000000001,
+                2.325
+              ],
+              "map_revision": "8dd1cd8a2b200bc755a08fc5a903705d456737afa5719de203a9697e451b872e",
+              "path_m": 2.1610231018619404,
+              "planned_clearance_m": 0.46461694161860273
+            },
+            {
+              "goal_xy": [
+                5.975000000000001,
+                4.275
+              ],
+              "map_revision": "14a4f8042611c79116d8b103216d760c09b98e8adbc721232b8a40dc1d9d5118",
+              "path_m": 1.9525624189766637,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                5.975000000000001,
+                6.125
+              ],
+              "map_revision": "fb9fdb887dd0e361b4a2e0d9aa4ec0043be7f70c3b1affb1c1aa5748be7ebb60",
+              "path_m": 1.8499999999999996,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                3.975,
+                6.025
+              ],
+              "map_revision": "85d305b3ac8607d9ac18e7bd771079a7d57804298b2f487e333edd30bd2a6896",
+              "path_m": 2.0047511554864506,
+              "planned_clearance_m": 0.46574966753502817
+            },
+            {
+              "goal_xy": [
+                2.6250000000000004,
+                5.675000000000001
+              ],
+              "map_revision": "a58bc4b2d534bfa413d502b0a5713bd281bf2a02d6d026b39eb0514202bd8c11",
+              "path_m": 1.3946325680981349,
+              "planned_clearance_m": 0.47565743976101177
+            },
+            {
+              "goal_xy": [
+                0.7250000000000001,
+                6.025
+              ],
+              "map_revision": "86edee8ea7e78a28dcbfa991fe97b2fe07ff91070833392ae32b6a5140cc0a5a",
+              "path_m": 1.98398776209672,
+              "planned_clearance_m": 0.4716211091418985
+            },
+            {
+              "goal_xy": [
+                0.4750000000000001,
+                5.575000000000001
+              ],
+              "map_revision": "020f8bed7f3635e89fd7399d563b4b4236223eb3802dd07e92035bc49e03036d",
+              "path_m": 0.5147815070493494,
+              "planned_clearance_m": 0.4953557898022046
+            },
+            {
+              "goal_xy": [
+                -0.07500000000000018,
+                3.6750000000000003
+              ],
+              "map_revision": "4e0467979c1a2bc97affe73295543a4a1191b030c175a0d87bd1d1991e8d8868",
+              "path_m": 2.1610231018619404,
+              "planned_clearance_m": 0.46461694161860295
+            }
+          ]
+        },
+        {
+          "algorithm": "v7-v3",
+          "status": "NO_SAFE_GOAL",
+          "goals": 6,
+          "distance_m": 15.002312920829207,
+          "observed_free_fraction": 0.5743478260869566,
+          "goal_records": [
+            {
+              "goal_xy": [
+                -0.02499999999999991,
+                1.9250000000000003
+              ],
+              "map_revision": "c43bd4cfa1340e53cbb49858243b1db62c000023d0d4bcf03c6ec996d643193c",
+              "path_m": 1.9251623308178458,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                1.9250000000000003,
+                0.02499999999999991
+              ],
+              "map_revision": "0f8a0c7ccf5541335e0f640dda5efcb3a5f2881d64509eac52a505fd29c8702c",
+              "path_m": 3.3817760067240963,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                0.42500000000000027,
+                2.575
+              ],
+              "map_revision": "f9597881743a50c3baccb2a17531028f6974e6a1472281615a7fef04f3b828c2",
+              "path_m": 4.2307764064044155,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                2.025,
+                3.025
+              ],
+              "map_revision": "baa31e9dd2adb1bbd24c91aba363f0bc3b3cd2feefc60f22f67c0c5cd7dde0d3",
+              "path_m": 1.7825068909564126,
+              "planned_clearance_m": 0.47561965635157233
+            },
+            {
+              "goal_xy": [
+                -0.02499999999999991,
+                4.775
+              ],
+              "map_revision": "7f088ec4e8823a25ef742679583a0df69bdf0a8d56d7454170ab4bdb07198ac2",
+              "path_m": 3.3320912859264373,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                -0.02499999999999991,
+                5.125
+              ],
+              "map_revision": "64e04d25e1b41ed6c49900780088b4f73f82d2f2fb2a657e549fb5d48794734b",
+              "path_m": 0.34999999999999964,
+              "planned_clearance_m": 0.4750000000000001
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "world": "airmouse_seeded_73",
+      "world_sha256": "be8468897192a190d45d347758d966e64a6bfb7ba9c4cb4447435cb3fecbf633",
+      "topology_sha256": "5acbdfcef904fc06970d8f8ad66eeca37bea7bbbb18a1a930d7e7b8a8b11b1a3",
+      "runs": [
+        {
+          "algorithm": "frontier-v3",
+          "status": "GOAL_BUDGET",
+          "goals": 12,
+          "distance_m": 19.890528196364468,
+          "observed_free_fraction": 0.5447289156626506,
+          "goal_records": [
+            {
+              "goal_xy": [
+                1.9250000000000003,
+                0.02499999999999991
+              ],
+              "map_revision": "23a71d48f73e3ca0df689df21b6b93022a49272be7a7f014ba9f5105b33d579c",
+              "path_m": 1.9251623308178458,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                3.275,
+                -0.32500000000000007
+              ],
+              "map_revision": "97747a44382334a49217992a4bba14932b062ff654eb3ee59942f83ae28c0798",
+              "path_m": 1.3946325680981349,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                5.225,
+                0.02499999999999991
+              ],
+              "map_revision": "9b2ca8e09ac12821a7834bf4b66c97229e1a10fe35e0d1b7aea21d40471a54b8",
+              "path_m": 2.016852236289586,
+              "planned_clearance_m": 0.46271007094734556
+            },
+            {
+              "goal_xy": [
+                6.475000000000001,
+                0.4750000000000001
+              ],
+              "map_revision": "a2e57fd9952e119c39735d867253f0058a06805134ff0dcdccef625b601a592e",
+              "path_m": 1.328533025558644,
+              "planned_clearance_m": 0.5249999999999999
+            },
+            {
+              "goal_xy": [
+                8.325000000000001,
+                -0.025000000000000133
+              ],
+              "map_revision": "89af853acd7cebbcf0b837e97fe8d65210ae9090208fdefae5f6921dcbc23908",
+              "path_m": 2.1155625664075624,
+              "planned_clearance_m": 0.4710736432432719
+            },
+            {
+              "goal_xy": [
+                8.525,
+                0.42500000000000004
+              ],
+              "map_revision": "6965ba0eeafd9914d5b3b824d5b9d93a6677d60d843536916b5555d68f4fd096",
+              "path_m": 0.49244289008980513,
+              "planned_clearance_m": 0.5102114479796425
+            },
+            {
+              "goal_xy": [
+                9.075000000000001,
+                2.325
+              ],
+              "map_revision": "4194d0fa9b0eb69308f31a0a2b120ddcf47ebb9f5a196230a562d9aefe17ee62",
+              "path_m": 2.1610231018619404,
+              "planned_clearance_m": 0.4646169416186022
+            },
+            {
+              "goal_xy": [
+                8.575000000000001,
+                2.525
+              ],
+              "map_revision": "df9e8cd1f94e41ce2670d119bbdfcbb476afa26c84f647b60033aa8a2edfde90",
+              "path_m": 0.5385164807134503,
+              "planned_clearance_m": 0.5153045634413186
+            },
+            {
+              "goal_xy": [
+                6.675000000000001,
+                3.0749999999999997
+              ],
+              "map_revision": "c8b90be80fdc3a74f961f95592e0787c3c3a4af1b5ff1cbcb1060584cbf33632",
+              "path_m": 2.1610231018619395,
+              "planned_clearance_m": 0.4646169416186023
+            },
+            {
+              "goal_xy": [
+                4.725,
+                3.025
+              ],
+              "map_revision": "1210c7ffbab5afb9c24360616fd34b65e23be01ddbcf9930bf69265eca2a3d29",
+              "path_m": 1.950640920313117,
+              "planned_clearance_m": 0.4677949644640526
+            },
+            {
+              "goal_xy": [
+                2.8750000000000004,
+                3.025
+              ],
+              "map_revision": "14bbaeae56c0ce29daa8ed7637f14cae2368862e3b08b9b62691df250eebf5ee",
+              "path_m": 1.8499999999999992,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                3.025,
+                4.975
+              ],
+              "map_revision": "ad722634bca74db1e31b7e9dd11ce08b1615f6ddaf347e1315d593f9f05d5a04",
+              "path_m": 1.9561389743524464,
+              "planned_clearance_m": 0.46574966753502733
+            }
+          ]
+        },
+        {
+          "algorithm": "v7-v3",
+          "status": "GOAL_BUDGET",
+          "goals": 12,
+          "distance_m": 46.55080142185525,
+          "observed_free_fraction": 0.5517168674698795,
+          "goal_records": [
+            {
+              "goal_xy": [
+                -0.02499999999999991,
+                1.9250000000000003
+              ],
+              "map_revision": "23a71d48f73e3ca0df689df21b6b93022a49272be7a7f014ba9f5105b33d579c",
+              "path_m": 1.9251623308178458,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                1.9250000000000003,
+                0.02499999999999991
+              ],
+              "map_revision": "910f10de756f488d43dd846c8f482b60d4454b126e081ec532d3c3d462d34665",
+              "path_m": 3.3817760067240963,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                -0.42500000000000004,
+                3.4250000000000003
+              ],
+              "map_revision": "47b31fb251c5bddebf2b6f00dcc229be3349106ad762a8be57a9cdbeff38cceb",
+              "path_m": 5.027972279146041,
+              "planned_clearance_m": 0.472311527390413
+            },
+            {
+              "goal_xy": [
+                3.4250000000000003,
+                0.4750000000000001
+              ],
+              "map_revision": "c0f037ea4e07edac76cf0c612c83069d193f312d8e321b2370d7e750add5b6d7",
+              "path_m": 6.617458847914999,
+              "planned_clearance_m": 0.4693304946876582
+            },
+            {
+              "goal_xy": [
+                5.025,
+                -0.025000000000000133
+              ],
+              "map_revision": "ff1751b71c5797b1d2433133429ea08cb823ecb1ef902cb4eb09df1935366ab8",
+              "path_m": 1.8210873128692497,
+              "planned_clearance_m": 0.46922604032926096
+            },
+            {
+              "goal_xy": [
+                6.475000000000001,
+                0.4750000000000001
+              ],
+              "map_revision": "bcaf557d79e399296e297756919b78b325d0f0225b7d66eec2fb7ac7c6c460fe",
+              "path_m": 1.5337861650177977,
+              "planned_clearance_m": 0.47565743976101105
+            },
+            {
+              "goal_xy": [
+                8.175,
+                0.02499999999999991
+              ],
+              "map_revision": "b666b8b66dc7d11d869b4e1d199b4dcfea94022c331c708598b02dcdbc67128c",
+              "path_m": 1.9647815070493495,
+              "planned_clearance_m": 0.4710736432432719
+            },
+            {
+              "goal_xy": [
+                8.525,
+                0.42500000000000004
+              ],
+              "map_revision": "403dbe1407a1a395d37256ce80be965683058c48df34a5367cd6f9504421fecc",
+              "path_m": 0.5609772228646441,
+              "planned_clearance_m": 0.4745353764783096
+            },
+            {
+              "goal_xy": [
+                9.025,
+                2.025
+              ],
+              "map_revision": "4b43a2a539845775b730686d11a55ebed2976af8c815bfb11329edcac7321f3f",
+              "path_m": 1.8210873128692502,
+              "planned_clearance_m": 0.46922604032926013
+            },
+            {
+              "goal_xy": [
+                3.025,
+                2.125
+              ],
+              "map_revision": "a8069c1b42e7732c616bdd2dd39af5c22388b3ec062912c9b350734799afc07f",
+              "path_m": 9.21247842141946,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                8.525,
+                3.4250000000000003
+              ],
+              "map_revision": "66eb37b0ff062aedde42358af137d7d338cac1fcb6c8ef2724d266f13ac000ae",
+              "path_m": 10.784234015162518,
+              "planned_clearance_m": 0.47499999999999964
+            },
+            {
+              "goal_xy": [
+                6.825000000000001,
+                3.025
+              ],
+              "map_revision": "69fd78ee35f100b7afa69e8345d5ab30c2ba6fc365100fef29478e2dab6cc210",
+              "path_m": 1.9,
+              "planned_clearance_m": 0.4649999999999995
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "world": "airmouse_seeded_101",
+      "world_sha256": "358a8df94adfceff86a852c76ba7cfb2ba79314b7cae8c2b13be82f1862b3c41",
+      "topology_sha256": "febe6d47c58810776e11f3cb37cadefbd6b5f0ab2b368378009a75bfe7ba8a6b",
+      "runs": [
+        {
+          "algorithm": "frontier-v3",
+          "status": "GOAL_BUDGET",
+          "goals": 12,
+          "distance_m": 22.97592393228762,
+          "observed_free_fraction": 0.5226807228915663,
+          "goal_records": [
+            {
+              "goal_xy": [
+                1.9250000000000003,
+                0.02499999999999991
+              ],
+              "map_revision": "85b3765aa576101bab1e6f32e00aba80e2d35d66f184e4860de8212c858be48b",
+              "path_m": 1.9251623308178458,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                3.275,
+                -0.32500000000000007
+              ],
+              "map_revision": "99721e32fe3bd6a7601510cd5e3cb7e4be7935080072067fd62cd3a286b399cb",
+              "path_m": 1.3946325680981349,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                5.225,
+                0.02499999999999991
+              ],
+              "map_revision": "5b0028828c350abdf44b5d74a3863f10c02eb07cb94bf8008e1fe8f7f43cffdc",
+              "path_m": 2.016852236289586,
+              "planned_clearance_m": 0.46271007094734556
+            },
+            {
+              "goal_xy": [
+                6.475000000000001,
+                0.4750000000000001
+              ],
+              "map_revision": "5007641f4a2e09af927eac2eb1782989ed4c9e3e62ef1f2700a6661d28739db8",
+              "path_m": 1.328533025558644,
+              "planned_clearance_m": 0.5249999999999999
+            },
+            {
+              "goal_xy": [
+                8.325000000000001,
+                -0.025000000000000133
+              ],
+              "map_revision": "cc16b191e7fb96e5b89806a106ca90753d27176310b4572fc83cf2820cf874df",
+              "path_m": 2.1155625664075624,
+              "planned_clearance_m": 0.4710736432432719
+            },
+            {
+              "goal_xy": [
+                3.025,
+                1.775
+              ],
+              "map_revision": "72a5e6b3d54c387a328c3acf255dbb7231c5cd30fcd6bcc775afd545c2d134ed",
+              "path_m": 6.631045215838984,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                3.025,
+                3.6250000000000004
+              ],
+              "map_revision": "0d4dff69c667c62bb8ddef9fd68292d4be10031c48d617ae559fea9067ad83e3",
+              "path_m": 1.8500000000000005,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                3.025,
+                5.525
+              ],
+              "map_revision": "109491aee512cb5930c41ed682561a4ef1574297a3757b65c309df835d3a87cb",
+              "path_m": 1.9,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                3.4250000000000003,
+                5.525
+              ],
+              "map_revision": "d8696b983e22bf8e0244862ce7b92e6ca17c9aa2bcc4b2b86038ec452e148efa",
+              "path_m": 0.40000000000000036,
+              "planned_clearance_m": 0.5303300858899102
+            },
+            {
+              "goal_xy": [
+                5.325000000000001,
+                6.075000000000001
+              ],
+              "map_revision": "12240986954afeb72852eb4a83c160362b3ed4e3afd26932de6cf7486bfa8dfb",
+              "path_m": 2.161023101861941,
+              "planned_clearance_m": 0.4646169416186027
+            },
+            {
+              "goal_xy": [
+                5.525,
+                6.425000000000001
+              ],
+              "map_revision": "15e926dab1fac532872b7c17fff0169ab6f4aa9f0fc17fd8e3c91197f083dc95",
+              "path_m": 0.40311288741492685,
+              "planned_clearance_m": 0.4930380699921035
+            },
+            {
+              "goal_xy": [
+                5.525,
+                5.575000000000001
+              ],
+              "map_revision": "2fb6832cc72900da00a1306c8b98b93eedc0a9b8245ba7bbe1c2527e090e5c84",
+              "path_m": 0.8499999999999996,
+              "planned_clearance_m": 0.5303300858899102
+            }
+          ]
+        },
+        {
+          "algorithm": "v7-v3",
+          "status": "GOAL_BUDGET",
+          "goals": 12,
+          "distance_m": 38.54506339033676,
+          "observed_free_fraction": 0.47798192771084336,
+          "goal_records": [
+            {
+              "goal_xy": [
+                1.9250000000000003,
+                0.02499999999999991
+              ],
+              "map_revision": "85b3765aa576101bab1e6f32e00aba80e2d35d66f184e4860de8212c858be48b",
+              "path_m": 1.9251623308178458,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                2.525,
+                0.42500000000000004
+              ],
+              "map_revision": "99721e32fe3bd6a7601510cd5e3cb7e4be7935080072067fd62cd3a286b399cb",
+              "path_m": 0.8216990566028299,
+              "planned_clearance_m": 0.4750000000000001
+            },
+            {
+              "goal_xy": [
+                3.025,
+                2.075
+              ],
+              "map_revision": "09e74835e6685b8dd8672a7850226216f0ab6cb51d6dc41e7e628abff300fdc1",
+              "path_m": 1.871048895675338,
+              "planned_clearance_m": 0.4692260403292604
+            },
+            {
+              "goal_xy": [
+                4.775,
+                -0.025000000000000133
+              ],
+              "map_revision": "56834df8b209fd439b52078cc3ff3487e6c82311a526e23e4037d59f525fff74",
+              "path_m": 3.382091285926438,
+              "planned_clearance_m": 0.47499999999999987
+            },
+            {
+              "goal_xy": [
+                5.125,
+                -0.025000000000000133
+              ],
+              "map_revision": "a10ce58a3ccc598c5b1068ab7246d24a4cf0e4cd0b9dde2302cc0b085cc03fd3",
+              "path_m": 0.34999999999999964,
+              "planned_clearance_m": 0.47499999999999987
+            },
+            {
+              "goal_xy": [
+                2.5749999999999997,
+                2.525
+              ],
+              "map_revision": "d6ebcb0426ad49290d48344ac95c76698f6cc2e540e4261a3940e8a4b58ebaf4",
+              "path_m": 4.423696646734784,
+              "planned_clearance_m": 0.47499999999999964
+            },
+            {
+              "goal_xy": [
+                0.9750000000000001,
+                3.025
+              ],
+              "map_revision": "eddbd222ec15179b5ff3e74e7a4b15f9499e5a768f423b8e2eb73f9c93ff83bc",
+              "path_m": 1.8210873128692493,
+              "planned_clearance_m": 0.46922604032926024
+            },
+            {
+              "goal_xy": [
+                3.025,
+                4.775
+              ],
+              "map_revision": "d4bccb7655a6e086c668c378f16408b88abd960821114342591526ff185fbdc4",
+              "path_m": 3.3320912859264373,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                3.025,
+                5.125
+              ],
+              "map_revision": "fa0f972f1edbbe1a50896cdfb2f24d8084e95d69ac09d4c1e84cb6042a3e3543",
+              "path_m": 0.34999999999999964,
+              "planned_clearance_m": 0.47500000000000053
+            },
+            {
+              "goal_xy": [
+                6.475000000000001,
+                -0.4750000000000001
+              ],
+              "map_revision": "af2323c7bcb531bd4ccfa1662e15cdf71daf1acd78502c35578172510afa2015",
+              "path_m": 8.298682957264697,
+              "planned_clearance_m": 0.4723115273904131
+            },
+            {
+              "goal_xy": [
+                8.175,
+                -0.025000000000000133
+              ],
+              "map_revision": "fae1cf6e55a96aecf593f6394aa63fe817f9ab399188e8e330c9ecc851b62743",
+              "path_m": 1.9647815070493493,
+              "planned_clearance_m": 0.47107364324327183
+            },
+            {
+              "goal_xy": [
+                0.4750000000000001,
+                3.4250000000000003
+              ],
+              "map_revision": "7e5b256523ec716d38154738ef1a27f9f49f46288d5501b0ffe09e8300b43c7b",
+              "path_m": 10.00472211146979,
+              "planned_clearance_m": 0.47500000000000053
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

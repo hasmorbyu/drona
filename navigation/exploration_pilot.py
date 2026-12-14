@@ -1,0 +1,94 @@
+"""Bounded development exploration through the shared SITL navigator."""
+import math
+import time
+
+from navigation.exploration import Frontier, V7, safe_step
+from navigation.guidance import limit_velocity
+from navigation.pilot import NavigationPilot
+from navigation.safety import assess
+
+
+class ExplorationPilot(NavigationPilot):
+    success_marker = 'PASS_PHASE4_EXPLORATION_COMPONENT'
+
+    def execute_targets(self,goals,targets,z):
+        if any(goal.get('xy_m') != [0,0] for goal,_,_ in targets):
+            raise ValueError('exploration bootstrap accepts stationary scan turns only')
+        super().execute_targets(goals,targets,z)
+        policy = {'frontier':Frontier,'v7':V7}[self.args.exploration_policy]()
+        self.authority_until = time.monotonic()+230
+        scans = completed = rejected = 0
+        for index in range(9):
+            observation = self.observation()
+            grid = self.current_grid(observation)
+            x,y,yaw = observation['map_pose']
+            worker = self.executor.submit(policy.select,grid,(x,y),yaw,self.planning_radius)
+            deadline = time.monotonic()+2.
+            # Stay in the shared odom command loop while policy work runs.
+            while not worker.done():
+                if time.monotonic() >= deadline:
+                    raise RuntimeError('exploration policy exceeded its decision budget')
+                self.valid()
+                state = self.observation()
+                dt = self.control_dt(state)
+                if dt is None:
+                    self.pump(.01)
+                    continue
+                current = self.current_grid(state)
+                safe = assess(self.safety_state(state,current.clearance(*state['map_pose'][:2]),(0.,0.)),
+                              self.limits)
+                if safe.action == 'LAND':
+                    raise RuntimeError('exploration hold: '+safe.reason)
+                zero = limit_velocity(self.previous_velocity,(0.,0.),dt,self.limits)
+                self.send_velocity(zero,self.previous_yaw,z,state,action='HOLD',reason='POLICY_DECISION')
+                self.pump(.03)
+            decision = worker.result()
+            self.record(event='EXPLORATION_DECISION',algorithm=policy.version,
+                        status=decision.status,map_revision=grid.revision)
+            goal = decision.goal
+            if goal is None:
+                if decision.status == 'EXHAUSTED' and completed:
+                    return
+                if decision.status != 'NO_SAFE_GOAL' or scans >= 2:
+                    raise RuntimeError('exploration stopped: '+decision.status)
+                # A stationary change of heading can reveal gaps between rays.
+                scans += 1
+                target = (x,y)
+                heading = yaw + (.45 if scans == 1 else -.9)
+            else:
+                # Reobserve before committing to a distant frontier.
+                target = safe_step(grid,(x,y),goal.xy,self.planning_radius)
+                if target is None:
+                    policy.record(goal,False)
+                    self.record(event='EXPLORATION_NO_PROGRESS',index=index)
+                    continue
+                heading = yaw  # Full-circle LiDAR needs no yaw slew during translation.
+            if math.dist(targets[0][1],target) > self.max_extent-.1:
+                raise RuntimeError('exploration goal outside bounded flight extent')
+            request = {'goal_id':f'{policy.version}-{index}','timeout_s':35.,'xy_m':list(target)}
+            ordinal = len(targets)+index
+            self.record(event='NAV_GOAL_TARGET',source_sim_s=self.valid().time_boot_ms*.001,
+                        goal_id=request['goal_id'],index=ordinal,target_map_xy_m=request['xy_m'],
+                        xy_m=request['xy_m'],frame='map',goal_map_revision=grid.revision)
+            try:
+                self.navigate_goal(ordinal,request,target,heading,z)
+            except RuntimeError as error:
+                if str(error) != 'bounded navigation hold: NO_SAFE_PATH' or rejected >= 2:
+                    raise
+                state = self.observation()
+                if (math.hypot(*self.previous_velocity) > .001 or
+                        math.hypot(*state['odom_velocity'][:2]) > .04 or
+                        self.current_grid(state).clearance(*state['map_pose'][:2]) <= self.planning_radius):
+                    raise
+                rejected += 1
+                if goal is not None:
+                    policy.record(goal,False)
+                self.record(event='EXPLORATION_REJECTED',goal_id=request['goal_id'])
+                continue
+            if goal is not None:
+                if math.dist(target,goal.xy)<.01:
+                    policy.record(goal,True)
+                completed += 1
+                if completed == 4:
+                    return
+        raise RuntimeError('bounded exploration observation budget exhausted')

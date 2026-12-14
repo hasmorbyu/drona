@@ -22,7 +22,7 @@ from phase2_metrics import (circumscribed_guard_radius, geometric_guard_clearanc
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from localization.frames import quaternion_matrix_wxyz
-KINDS = ('normal', 'blocked-route', 'unreachable-goal', 'odom-loss', 'tf-loss')
+KINDS = ('normal', 'exploration', 'blocked-route', 'unreachable-goal', 'odom-loss', 'tf-loss')
 DEFAULTS = {
     'max_endpoint_error_m': .20, 'min_guard_clearance_m': .15,
     'max_command_speed_mps': .3, 'max_command_accel_mps2': .3,
@@ -260,7 +260,8 @@ def landing_evidence(records, kind):
     heartbeats = [row for row in records if row.get('message', {}).get('mavpackettype') == 'HEARTBEAT']
     ground = [row for row in records if row.get('message', {}).get('mavpackettype') == 'EXTENDED_SYS_STATE']
     final = finals[-1] if finals else {}
-    result_ok = final.get('result') == 'PASS_PHASE3_NAVIGATION' if kind == 'normal' else final.get('result') in ('FAIL', 'ABORT_LANDED') and final.get('landing_disarm_verified') is True
+    markers = {'normal':'PASS_PHASE3_NAVIGATION','exploration':'PASS_PHASE4_EXPLORATION_COMPONENT'}
+    result_ok = final.get('result') == markers[kind] if kind in markers else final.get('result') in ('FAIL', 'ABORT_LANDED') and final.get('landing_disarm_verified') is True
     try:
         hb, state = heartbeats[-1], ground[-1]
         hb_age, ground_age = final['wall_monotonic_s']-hb['wall_monotonic_s'], final['wall_monotonic_s']-state['wall_monotonic_s']
@@ -548,6 +549,11 @@ def evaluate(run, evaluator, goals_path=None, thresholds=None, kind='normal'):
     records, truth, observations = (jsonl(files[name]) for name in ('flight', 'truth', 'observations'))
     coverage, pairs = flight_coverage(observations, truth, records, launch, summary, kind, criteria)
     motion, world_from_odom, world_offset = trajectory_metrics(pairs)
+    if kind == 'exploration':
+        dispatched = [row for row in records if row.get('event') == 'NAV_GOAL_TARGET']
+        goals = dict(purpose='development_navigation_test',frame='map',
+                     goals=[dict(goal_id=row['goal_id'],xy_m=row['target_map_xy_m'])
+                            for row in dispatched])
     goals_report = goal_metrics(goals, records, truth, world_from_odom, world_offset, criteria)
     model = run/'runtime/resources/drona_quad/model.sdf'
     model_digest = hashlib.sha256(model.read_bytes()).hexdigest()
@@ -558,7 +564,7 @@ def evaluate(run, evaluator, goals_path=None, thresholds=None, kind='normal'):
     guard_radius = circumscribed_guard_radius(model)
     clearance = geometric_guard_clearance(truth, world, model, launch.get('model_sha256'))
     plans, valid_revisions = plan_metrics(records, run, guard_radius, criteria)
-    commands = command_metrics(records, valid_revisions, criteria, allow_emergency=kind != 'normal')
+    commands = command_metrics(records, valid_revisions, criteria, allow_emergency=kind not in ('normal','exploration'))
     obstruction = None
     if kind == 'blocked-route':
         obstruction = obstruction_metrics(evaluator, run, launch, records, truth, guard_radius, goals_report)
@@ -579,7 +585,7 @@ def evaluate(run, evaluator, goals_path=None, thresholds=None, kind='normal'):
               'all_plans_independently_valid': plans['all_plans_valid'],
               'physical_guard_margin': clearance.get('available') is True and clearance.get('min_guard_circle_clearance_m', -math.inf) >= criteria['min_guard_clearance_m'],
               'physical_speed_bounded': bool(speeds) and max(speeds) <= criteria['max_physical_speed_mps']}
-    if kind == 'normal':
+    if kind in ('normal','exploration'):
         checks.update(runtime_passed=runtime.get('pass') is True,
                       all_goals_physically_reached=goals_report['all_goals_physically_reached'],
                       successful_plan_observed=bool(valid_revisions), **commands['checks'])
@@ -618,7 +624,14 @@ def evaluate(run, evaluator, goals_path=None, thresholds=None, kind='normal'):
                   'maximum_acceleration_mps2': max(accelerations, default=None),
                   'acceleration_qualification': 'Descriptive finite difference during navigation only; not a calibrated hard limit'},
               'limits': criteria, 'input_sha256': {name: hashlib.sha256(path.read_bytes()).hexdigest() for name,path in files.items()}}
-    if kind != 'normal':report['fault'] = fault
+    if kind == 'exploration':
+        report['scope']='Evaluator only. Bounded exploration waypoints, no mission coverage claim.'
+        decisions=[r for r in records if r.get('event')=='EXPLORATION_DECISION']
+        checks['single_policy']=len({r['algorithm'] for r in decisions})==1
+        checks['nonstationary_exploration']=any(math.dist(a['target_map_xy_m'],b['target_map_xy_m'])>.15
+                                                  for a,b in zip(dispatched,dispatched[1:]))
+        report['failed_checks']=[k for k,v in checks.items() if not v]
+    if kind not in ('normal','exploration'):report['fault'] = fault
     if obstruction is not None:report['physical_obstruction'] = obstruction
     if thresholds:
         report['thresholds_sha256'] = hashlib.sha256(json.dumps(thresholds,sort_keys=True).encode()).hexdigest()

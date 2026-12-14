@@ -54,3 +54,14 @@ launch-aligned forward/left axes, frozen from initial sensor heading. Legacy raw
 odom-ENU plans are preserved separately. They are test exposure instructions,
 not autonomous exploration or competition waypoints. Other fixed layouts,
 randomised/holdout suites, survivors and mission benchmarks remain later phases.
+
+## NIDAR v2.2 annex-inspired worlds
+
+The current PS2 rulebook (Annexure 5, PDF pages 47–48) supplies an indicative
+layout. `simulation/airmouse_arenas.py` builds branching, looped and seeded
+room-and-corridor worlds with an external launch pad, one entry/exit, 1 m
+clear corridor sections, 2 m rooms, and 8 ft vertical clearance. The
+competition scoring grid is 1 m and the navigation grid is 5 cm. Worlds,
+dummy positions and layout manifests are simulator/evaluator inputs.
+Policies receive only partial sensor-derived grids. Development world evidence
+is under `evidence/arenas/annexure5-1212/`.
