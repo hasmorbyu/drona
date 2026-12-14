@@ -14,9 +14,23 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--evidence', type=Path, required=True)
+    parser.add_argument('--narrow-arena',action='store_true')
+    parser.add_argument('--scan-turns',action='store_true')
     args = parser.parse_args()
     args.evidence.mkdir(parents=True, exist_ok=True)
     config = ROOT / 'mapping/slam.yaml'
+    if args.scan_turns:
+        import yaml
+        params = yaml.safe_load(config.read_text())
+        params['slam_toolbox']['ros__parameters']['check_min_dist_and_heading_precisely'] = True
+        # Repeated real scans let the unchanged occupancy vote threshold
+        # resolve sparsely sampled cells before takeoff and during holds.
+        params['slam_toolbox']['ros__parameters'].update(
+            minimum_travel_distance=0.0,minimum_time_interval=0.4)
+        if args.narrow_arena:
+            params['slam_toolbox']['ros__parameters'].update(resolution=.032,scan_topic='/drona/mapping/scan')
+        config = args.evidence.resolve()/'scan-turns.yaml'
+        config.write_text(yaml.safe_dump(params))
     command = ['ros2', 'launch', 'slam_toolbox', 'online_async_launch.py',
                'use_sim_time:=true', 'autostart:=true', 'slam_params_file:='+str(config)]
     with (args.evidence / 'slam.log').open('w') as log:

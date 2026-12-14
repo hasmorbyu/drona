@@ -169,6 +169,7 @@ class Frontier:
         options = [v for v in viewpoints(grid, position, radius)
                    if all(math.dist(v.xy,xy) > (.25 if reached else .15)
                           for xy,reached in self.attempted)]
+        remote_options = bool(options)
         if not options:
             options = list(observation_steps(grid,position,radius,self.attempted))
         candidates = self.candidates(position, yaw, grid, options)
@@ -203,6 +204,21 @@ class Frontier:
             return ExplorationDecision('RUNNING',best)
         if pending or retry or any(t[1]=='TIMEOUT' for t in self.trace):
             return ExplorationDecision('PLANNING_TIMEOUT')
+        # A valid distant viewpoint may be disconnected. Try short, visible
+        # steps before declaring the entire neighbourhood inaccessible.
+        if remote_options:
+            for candidate in observation_steps(grid,position,radius,self.attempted):
+                remaining = deadline-time.monotonic()
+                if remaining < .01:
+                    return ExplorationDecision('PLANNING_TIMEOUT')
+                route = plan(grid,position,candidate.xy,radius,timeout_s=min(.2,remaining))
+                self.trace.append((candidate.xy,route.status,route.elapsed_s))
+                if route.status == 'TIMEOUT':
+                    return ExplorationDecision('PLANNING_TIMEOUT')
+                if route.status == 'SUCCESS':
+                    return ExplorationDecision('RUNNING',ExplorationGoal(
+                        candidate.xy,candidate.heading,grid.revision,self.version,
+                        self.score(candidate,route.cost_m,radius),route.path))
         status = 'NO_SAFE_GOAL' if any(frontier_clusters(grid)) else 'EXHAUSTED'
         return ExplorationDecision(status)
 

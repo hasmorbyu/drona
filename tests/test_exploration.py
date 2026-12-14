@@ -51,6 +51,17 @@ class ExplorationFixtures(unittest.TestCase):
         again = policy.select(replace(grid,revision='map-2'),(1.,1.),0.,.46)
         self.assertNotEqual(getattr(again.goal,'xy',None),first.xy)
 
+    def test_disconnected_viewpoint_still_allows_visible_local_step(self):
+        from unittest.mock import patch
+        grid = sample_grid()
+        unreachable = Viewpoint((3.4, 1.), 0., 10, .5)
+        for policy in (Frontier(), V7()):
+            with patch('navigation.exploration.viewpoints', return_value=[unreachable]):
+                decision = policy.select(grid, (1.,1.), 0., .46)
+            self.assertEqual(decision.status, 'RUNNING')
+            self.assertTrue(grid.segment_clear((1.,1.), decision.goal.xy, .46))
+            self.assertLessEqual(math.dist((1.,1.), decision.goal.xy), .651)
+
     def test_closed_map_exhaustion(self):
         self.assertEqual(Frontier().select(sample_grid(False),(1.,1.),0.,.46).status, 'EXHAUSTED')
 
