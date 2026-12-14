@@ -230,7 +230,10 @@ class NavigationPilot(Pilot):
         deadline=time.monotonic()+10
         while True:
             try:
-                s=self.observation();grid=self.current_grid(s);break
+                s=self.observation();grid=self.current_grid(s)
+                if grid.clearance(*s['map_pose'][:2]) <= self.limits.reserved_radius_m+.05:
+                    raise RuntimeError('still waiting for safe initial footprint')
+                break
             except (OSError,ValueError,RuntimeError):
                 if time.monotonic()>=deadline:raise RuntimeError('bounded navigation observation convergence failed')
                 self.pump(.05)
@@ -422,6 +425,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ['launch','output','mapping-health','sensor-health','observations','goals']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--execute-sitl-navigation',action='store_true',required=True)
+    p.add_argument('--rescue-demo',action='store_true')
     p.add_argument('--exploration-policy',choices=('frontier','v7'))
     a=p.parse_args()
     owned=a.launch.resolve().parent.parent
@@ -433,6 +437,9 @@ def main():
     if a.exploration_policy:
         from navigation.exploration_pilot import ExplorationPilot
         pilot_type=ExplorationPilot
+        if a.rescue_demo:
+            from navigation.return_pilot import ReturnPilot
+            pilot_type=ReturnPilot
     pilot=pilot_type(a)
     def stop(signum,frame):
         if not pilot.cleaning:raise Abort(signal.Signals(signum).name)

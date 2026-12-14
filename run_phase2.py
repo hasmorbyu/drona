@@ -59,6 +59,8 @@ def main():
     parser.add_argument('--execute-development-flight', action='store_true')
     parser.add_argument('--maneuvers', type=Path)
     parser.add_argument('--navigation-goals',type=Path,help='Explicit Phase3 development navigation request; mutually exclusive with Phase2 pilot')
+    parser.add_argument('--garment-fixture',action='store_true')
+    parser.add_argument('--rescue-demo',action='store_true',help='Offline camera observation and return trial')
     parser.add_argument('--exploration-policy',choices=('frontier','v7'),help='Bounded simulated Phase 4 component trial')
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--require-offline', action='store_true', help='Require loopback-only network namespace')
@@ -70,6 +72,10 @@ def main():
         parser.error('Phase3 navigation and Phase2 maneuver pilots are mutually exclusive')
     if args.navigation_goals and not args.navigation_goals.is_file():
         parser.error('navigation goal file missing')
+    if args.garment_fixture and (not args.rescue_demo or args.world != 'm01_straight'):
+        parser.error('garment panel is an M01 rescue demo fixture')
+    if args.rescue_demo and not (args.exploration_policy and args.require_offline):
+        parser.error('rescue demo requires offline exploration')
     if args.exploration_policy and (not args.navigation_goals or args.inject_fault):
         parser.error('exploration requires an isolated stationary bootstrap and no fault injection')
     if args.inject_fault in ('odom-stop','tf-stop','blocked-route') and not args.navigation_goals:
@@ -180,6 +186,8 @@ def main():
             launch_command.append('--navigation-sitl-profile')
         if args.low_texture:
             launch_command.append('--low-texture')
+        if args.garment_fixture:
+            launch_command.append('--garment-fixture')
         launcher = start('runtime', launch_command)
         manifest_path = output/'runtime/launch.json'
         while not manifest_path.exists():
@@ -221,6 +229,12 @@ def main():
         start('slam', [sys.executable, 'mapping/start_slam.py', '--evidence', output/'mapping'])
         monitor = start('mapping-monitor', overlay_command([sys.executable, 'mapping/monitor.py',
              '--duration', str(args.duration), '--output', output/'mapping-observation']))
+        if args.rescue_demo:
+            verdict['scope']='Phase 5 offline camera and return trial'
+            start('rescue-observer',overlay_command([sys.executable,'navigation/rescue_observer.py',
+                  '--output',output/'rescue','--scoring-origin','0','0']))
+            start('rescue-monitor',[sys.executable,'infra/rescue_monitor.py',
+                  '--navigation',output/'navigation-observation','--rescue',output/'rescue'])
         navigation_command = None
         if args.navigation_goals:
             start('navigation-observer',overlay_command([sys.executable,'navigation/observe.py','--output',output/'navigation-observation']))
@@ -228,6 +242,8 @@ def main():
                 '--launch',manifest_path,'--output',output/'flight','--execute-sitl-navigation',
                 '--mapping-health',output/'mapping-observation/status.json','--sensor-health',output/'sensor-health.json',
                 '--observations',output/'navigation-observation','--goals',output/'navigation-goals.json']
+            if args.rescue_demo:
+                navigation_command.append('--rescue-demo')
             if args.exploration_policy:
                 navigation_command.extend(('--exploration-policy',args.exploration_policy))
         if args.execute_development_flight:

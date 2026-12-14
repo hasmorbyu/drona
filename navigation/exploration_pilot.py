@@ -17,6 +17,7 @@ class ExplorationPilot(NavigationPilot):
         super().execute_targets(goals,targets,z)
         policy = {'frontier':Frontier,'v7':V7}[self.args.exploration_policy]()
         self.authority_until = time.monotonic()+230
+        self.next_index = len(targets)
         scans = completed = rejected = retries = 0
         for index in range(9):
             observation = self.observation()
@@ -71,7 +72,8 @@ class ExplorationPilot(NavigationPilot):
             if math.dist(targets[0][1],target) > self.max_extent-.1:
                 raise RuntimeError('exploration goal outside bounded flight extent')
             request = {'goal_id':f'{policy.version}-{index}','timeout_s':35.,'xy_m':list(target)}
-            ordinal = len(targets)+index
+            ordinal = self.next_index
+            self.next_index += 1
             self.record(event='NAV_GOAL_TARGET',source_sim_s=self.valid().time_boot_ms*.001,
                         goal_id=request['goal_id'],index=ordinal,target_map_xy_m=request['xy_m'],
                         xy_m=request['xy_m'],frame='map',goal_map_revision=grid.revision)

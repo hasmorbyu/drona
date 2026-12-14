@@ -70,6 +70,7 @@ def main():
     parser.add_argument('--duration',type=float,default=180)
     parser.add_argument('--evidence',type=Path,required=True)
     parser.add_argument('--headless',action='store_true');parser.add_argument('--check',action='store_true')
+    parser.add_argument('--garment-fixture',action='store_true')
     parser.add_argument('--navigation-sitl-profile',action='store_true',
                         help='Use navigation SITL estimator calibration and startup gate')
     parser.add_argument('--low-texture',action='store_true',help='Explicit development negative test: uniform floor albedo')
@@ -90,6 +91,12 @@ def main():
     elif worldpath.is_file():
         copied=out/(a.world+'.sdf')
         tree=ET.parse(worldpath)
+        if a.garment_fixture:
+            import sys
+            sys.path.insert(0,str(ROOT/'simulation'))
+            from generate import static_box
+            static_box(tree.getroot().find('world'),'garment_panel',
+                       (.22,.02,.66),(1.68,.585,1.34),'1 .06 .02 1')
         tree.getroot().find('world/include/pose').text='0 0 0.32 0 0 0'
         ET.indent(tree,space='  ')
         copied.write_text(ET.tostring(tree.getroot(),encoding='unicode'))

@@ -1,0 +1,966 @@
+{
+  "camera-01": {
+    "final": {
+      "wall_elapsed": 117.30022782199921,
+      "wall_monotonic_s": 7715.068664733,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required"
+    },
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": true,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": true,
+      "all_goals_physically_reached": false,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": true,
+      "camera_updates": true,
+      "entry_return": true
+    },
+    "error": null,
+    "independent_pass": false,
+    "camera": {
+      "scope": "simulated garment detector",
+      "stamp_sim_s": 126.192,
+      "tags": []
+    },
+    "goals": {
+      "expected": 6,
+      "targets": 6,
+      "reached": 6,
+      "maximum_endpoint_error_m": 0.04839321499593478,
+      "no_extra_goals": false,
+      "all_goals_physically_reached": false,
+      "details": [
+        {
+          "index": 0,
+          "goal_id": "initial-stationary-scan",
+          "target_map_xy_m": [
+            -7.914052903848062e-05,
+            -2.293963273628133e-06
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 64.414,
+          "truth_sim_s": 64.439,
+          "target_world_xy_m": [
+            -5.85394420119034e-05,
+            -3.825395257792502e-05
+          ],
+          "actual_world_xy_m": [
+            0.0024483820539479423,
+            0.00388556945121454
+          ],
+          "endpoint_error_m": 0.004656290958590864
+        },
+        {
+          "index": 1,
+          "goal_id": "frontier-v4-0",
+          "target_map_xy_m": [
+            0.6188598153267686,
+            -5.84734738913371e-05
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 72.172,
+          "truth_sim_s": 72.223,
+          "target_world_xy_m": [
+            0.6182618386507283,
+            0.027626602889872245
+          ],
+          "actual_world_xy_m": [
+            0.6058774997480448,
+            0.03824190955760704
+          ],
+          "endpoint_error_m": 0.016311241084190155
+        },
+        {
+          "index": 2,
+          "goal_id": "frontier-v4-1",
+          "target_map_xy_m": [
+            1.2191397318538053,
+            -0.028033117358469566
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 79.579,
+          "truth_sim_s": 79.598,
+          "target_world_xy_m": [
+            1.2191923109881913,
+            0.02656531172225794
+          ],
+          "actual_world_xy_m": [
+            1.203640496065636,
+            0.03458926571019576
+          ],
+          "endpoint_error_m": 0.017499793855527475
+        },
+        {
+          "index": 3,
+          "goal_id": "frontier-v4-2",
+          "target_map_xy_m": [
+            1.8137122945868729,
+            -0.028514634273567683
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 87.299,
+          "truth_sim_s": 87.287,
+          "target_world_xy_m": [
+            1.813189797160036,
+            0.05271393824580575
+          ],
+          "actual_world_xy_m": [
+            1.7934304004799013,
+            0.05234037522028881
+          ],
+          "endpoint_error_m": 0.019762927579104965
+        },
+        {
+          "index": 4,
+          "goal_id": "frontier-v4-3",
+          "target_map_xy_m": [
+            2.4093715170433305,
+            -0.02688223011679456
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 94.958,
+          "truth_sim_s": 94.976,
+          "target_world_xy_m": [
+            2.4081781745130426,
+            0.08102303377390695
+          ],
+          "actual_world_xy_m": [
+            2.404120677836772,
+            0.08258144041049198
+          ],
+          "endpoint_error_m": 0.004346482546025062
+        },
+        {
+          "index": 10,
+          "goal_id": "return-entry",
+          "target_map_xy_m": [
+            -7.914052903848062e-05,
+            -2.293963273628133e-06
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 111.148,
+          "truth_sim_s": 111.197,
+          "target_world_xy_m": [
+            -5.85394420119034e-05,
+            -3.825395257792502e-05
+          ],
+          "actual_world_xy_m": [
+            0.0479244547854264,
+            -0.006325981889789369
+          ],
+          "endpoint_error_m": 0.04839321499593478
+        }
+      ],
+      "initial_world_from_map_yaw_rad": 0.04480289362477186,
+      "initial_world_from_map_translation_m": [
+        2.0418929140325297e-05,
+        -3.241775265321439e-05
+      ]
+    },
+    "inputs": {
+      "runtime": "7e99ca997a001aadc9acd3c5bf84a5a5746f444d87fc9922ff2107e0d5dc2747",
+      "launch": "de4b64376f5667aa19af66d72e0aa64de6c0100c5c56120ad67ada0c43ea97fe",
+      "flight": "a133b8b9f6a58754d582c9390f9410d04d7b122a6a76476c7d141bbd0b6ebd55",
+      "truth": "f5083648c31efb93aabcc0057e30d05fbbb2a7e89fa99f5b00e30fa338838836",
+      "summary": "9e7af6b5877209edc66b9c83253a47b02f536c3dda49b84b5c57d6986f1e0d33",
+      "observations": "fb4a81eda67ffc7be33e0aeef45786d1cef4df1a69e60385bbfe73ca9af91d45",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    }
+  },
+  "panel-01": {
+    "final": {
+      "wall_elapsed": 132.45718964200023,
+      "wall_monotonic_s": 7900.385434676,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required"
+    },
+    "checks": null,
+    "error": null,
+    "independent_pass": null,
+    "camera": {
+      "scope": "simulated garment detector",
+      "stamp_sim_s": 139.194,
+      "tags": [
+        {
+          "grid_box": [
+            1,
+            0
+          ],
+          "xy": [
+            1.729908201564723,
+            0.5385107381910721
+          ],
+          "observations": 40
+        },
+        {
+          "grid_box": [
+            2,
+            0
+          ],
+          "xy": [
+            2.085900973819075,
+            0.8650510597832168
+          ],
+          "observations": 3
+        }
+      ]
+    },
+    "goals": null,
+    "inputs": null
+  },
+  "panel-02": {
+    "final": {
+      "wall_elapsed": 111.76883800399992,
+      "wall_monotonic_s": 8057.55981256,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "exploration stopped: NO_SAFE_GOAL",
+      "landing_disarm_verified": true
+    },
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": false,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": false,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": false,
+      "camera_updates": false,
+      "entry_return": false
+    },
+    "error": null,
+    "independent_pass": false,
+    "camera": {
+      "scope": "simulated garment detector",
+      "stamp_sim_s": 117.81,
+      "candidates": [],
+      "tags": []
+    },
+    "goals": {
+      "expected": 3,
+      "targets": 3,
+      "reached": 3,
+      "maximum_endpoint_error_m": 0.055242684685321494,
+      "no_extra_goals": true,
+      "all_goals_physically_reached": true,
+      "details": [
+        {
+          "index": 0,
+          "goal_id": "initial-stationary-scan",
+          "target_map_xy_m": [
+            -0.0005210908982925887,
+            7.444909318788994e-06
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 64.131,
+          "truth_sim_s": 64.084,
+          "target_world_xy_m": [
+            -0.00022786530852397227,
+            -4.385301094926294e-05
+          ],
+          "actual_world_xy_m": [
+            -0.0010279932191578764,
+            0.0070557178906862925
+          ],
+          "endpoint_error_m": 0.007144516195007586
+        },
+        {
+          "index": 1,
+          "goal_id": "frontier-v4-0",
+          "target_map_xy_m": [
+            -0.007022365407038323,
+            0.0010071510342806482
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 77.674,
+          "truth_sim_s": 77.623,
+          "target_world_xy_m": [
+            -0.00676729860986798,
+            0.0006645216644594353
+          ],
+          "actual_world_xy_m": [
+            0.00819057920856348,
+            0.0302986952591962
+          ],
+          "endpoint_error_m": 0.033195215822074686
+        },
+        {
+          "index": 2,
+          "goal_id": "frontier-v4-1",
+          "target_map_xy_m": [
+            0.006010333772410209,
+            0.022430109679580496
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 105.579,
+          "truth_sim_s": 105.54,
+          "target_world_xy_m": [
+            0.00529569126942724,
+            0.02264812192568644
+          ],
+          "actual_world_xy_m": [
+            0.019287829359702597,
+            0.07608943817916694
+          ],
+          "endpoint_error_m": 0.055242684685321494
+        }
+      ],
+      "initial_world_from_map_yaw_rad": 0.04467288159900942,
+      "initial_world_from_map_translation_m": [
+        0.00029303818946306375,
+        -2.8019602679504254e-05
+      ]
+    },
+    "inputs": {
+      "runtime": "889fa5f879f0477702bde5fc69cd55041567867e2f38e3ae3547382e7ae7cd3d",
+      "launch": "648ba54f4b72864c0fc597d9c13989aa1220545f51c4e90d995098b5359f0aa4",
+      "flight": "3605ae0e7272a3be294f61d557f0489e950d8e00812cd4548adfaf35854ce592",
+      "truth": "d7d906d42e900ac7d51ac99a553a4ff553caf32e79927585fe18ed36ed9c1821",
+      "summary": "ab84d132a5e97d97eccf62d7403a93bd58819cfec0a4a95a8284710bf3e5ea72",
+      "observations": "e1586ebc981fc3bf3e58775034fee8717b991bb81491f5329c229ac0cfa3d510",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    }
+  },
+  "empty-02": {
+    "final": {
+      "wall_elapsed": 122.20716342500054,
+      "wall_monotonic_s": 8203.055108555,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required"
+    },
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": true,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": true,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": true,
+      "camera_updates": true,
+      "entry_return": true
+    },
+    "error": null,
+    "independent_pass": true,
+    "camera": {
+      "scope": "simulated garment detector",
+      "stamp_sim_s": 129.426,
+      "candidates": [],
+      "tags": []
+    },
+    "goals": {
+      "expected": 6,
+      "targets": 6,
+      "reached": 6,
+      "maximum_endpoint_error_m": 0.03761550422994774,
+      "no_extra_goals": true,
+      "all_goals_physically_reached": true,
+      "details": [
+        {
+          "index": 0,
+          "goal_id": "initial-stationary-scan",
+          "target_map_xy_m": [
+            6.0099926912352775e-05,
+            7.897007709145737e-05
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 63.553,
+          "truth_sim_s": 63.561,
+          "target_world_xy_m": [
+            9.067435142909544e-05,
+            5.945741431025351e-06
+          ],
+          "actual_world_xy_m": [
+            0.0023278827568844035,
+            -0.0013626322881826296
+          ],
+          "endpoint_error_m": 0.0026226145871212332
+        },
+        {
+          "index": 1,
+          "goal_id": "frontier-v4-0",
+          "target_map_xy_m": [
+            0.6144250002960433,
+            0.03616454565213323
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 71.994,
+          "truth_sim_s": 71.945,
+          "target_world_xy_m": [
+            0.6122327381251406,
+            0.06347635917905778
+          ],
+          "actual_world_xy_m": [
+            0.5854392038742464,
+            0.0620797334154346
+          ],
+          "endpoint_error_m": 0.026829909451532886
+        },
+        {
+          "index": 2,
+          "goal_id": "frontier-v4-1",
+          "target_map_xy_m": [
+            1.1993378969429336,
+            -0.005744368411806672
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 79.565,
+          "truth_sim_s": 79.581,
+          "target_world_xy_m": [
+            1.1984332572405398,
+            0.04771548334156369
+          ],
+          "actual_world_xy_m": [
+            1.184917057123212,
+            0.051994344732988924
+          ],
+          "endpoint_error_m": 0.01417731710933646
+        },
+        {
+          "index": 3,
+          "goal_id": "frontier-v4-2",
+          "target_map_xy_m": [
+            1.802502790779695,
+            -0.0058822967973049395
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 87.685,
+          "truth_sim_s": 87.719,
+          "target_world_xy_m": [
+            1.8010032305268895,
+            0.07449860375125977
+          ],
+          "actual_world_xy_m": [
+            1.7815964391503234,
+            0.08020814191841674
+          ],
+          "endpoint_error_m": 0.02022924560174655
+        },
+        {
+          "index": 4,
+          "goal_id": "frontier-v4-3",
+          "target_map_xy_m": [
+            2.3968053584453624,
+            -0.006413892766260293
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 96.1,
+          "truth_sim_s": 96.064,
+          "target_world_xy_m": [
+            2.394737279755224,
+            0.10049289884329776
+          ],
+          "actual_world_xy_m": [
+            2.3762678413184557,
+            0.1088373317579206
+          ],
+          "endpoint_error_m": 0.020266961213665332
+        },
+        {
+          "index": 5,
+          "goal_id": "return-entry",
+          "target_map_xy_m": [
+            6.0099926912352775e-05,
+            7.897007709145737e-05
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 114.375,
+          "truth_sim_s": 114.337,
+          "target_world_xy_m": [
+            9.067435142909544e-05,
+            5.945741431025351e-06
+          ],
+          "actual_world_xy_m": [
+            0.037611281213287856,
+            -0.0026643012866646716
+          ],
+          "endpoint_error_m": 0.03761550422994774
+        }
+      ],
+      "initial_world_from_map_yaw_rad": 0.04464758767225104,
+      "initial_world_from_map_translation_m": [
+        3.415896855430288e-05,
+        -7.562806435487671e-05
+      ]
+    },
+    "inputs": {
+      "runtime": "69d1563b4ec19a000bdfd787c793e630a05afb4123256608997db177a075a688",
+      "launch": "bdfe3a7cb5c8302d678f1822e7746401766962d5ed95a2943cf66cc8a3e7ff25",
+      "flight": "44b86f57b1872a21f2b48c3bd3b586d87266f1057d6cc0499c6043d24bf516e0",
+      "truth": "d70452d558e7572728b8ba747d1c0dbca6d18972f7327ff54bca30f1970028a4",
+      "summary": "c71b350d5be440d80f6c1f62b1ed57ff2bd55ded0a2335390489cc2520aecfa4",
+      "observations": "91fd5186293dac7d6cad0661ea83b88668d71eb268de490fe4a489baf3c57678",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    }
+  },
+  "panel-03": {
+    "final": {
+      "wall_elapsed": 18.861416728999757,
+      "wall_monotonic_s": 8267.960716892,
+      "phase": "preflight",
+      "result": "FAIL",
+      "reason": "prearm first navigation goal has no safe known-free route: INVALID_START",
+      "landing_disarm_verified": null
+    },
+    "checks": null,
+    "error": "empty/duplicate/malformed goal IDs",
+    "independent_pass": false,
+    "camera": {
+      "scope": "simulated garment detector",
+      "stamp_sim_s": 31.878,
+      "candidates": [],
+      "tags": []
+    },
+    "goals": null,
+    "inputs": null
+  },
+  "panel-04": {
+    "final": {
+      "wall_elapsed": 111.30280344200037,
+      "wall_monotonic_s": 8419.062077522,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "exploration stopped: NO_SAFE_GOAL",
+      "landing_disarm_verified": true
+    },
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": false,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": false,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": false,
+      "camera_updates": false,
+      "entry_return": false
+    },
+    "error": null,
+    "independent_pass": false,
+    "camera": {
+      "scope": "simulated garment detector",
+      "stamp_sim_s": 116.622,
+      "candidates": [],
+      "tags": []
+    },
+    "goals": {
+      "expected": 3,
+      "targets": 3,
+      "reached": 3,
+      "maximum_endpoint_error_m": 0.01751401600383691,
+      "no_extra_goals": true,
+      "all_goals_physically_reached": true,
+      "details": [
+        {
+          "index": 0,
+          "goal_id": "initial-stationary-scan",
+          "target_map_xy_m": [
+            0.00014459717503015993,
+            -0.00011503713085324996
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 63.054,
+          "truth_sim_s": 63.083,
+          "target_world_xy_m": [
+            0.0002500547093834222,
+            -0.00015492828904721122
+          ],
+          "actual_world_xy_m": [
+            -0.004220006197832452,
+            0.004551743835712367
+          ],
+          "endpoint_error_m": 0.006491086735224576
+        },
+        {
+          "index": 1,
+          "goal_id": "frontier-v4-0",
+          "target_map_xy_m": [
+            -0.007399445086729825,
+            0.0008756466499964659
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 76.51,
+          "truth_sim_s": 76.499,
+          "target_world_xy_m": [
+            -0.007330680024383654,
+            0.000498132901264892
+          ],
+          "actual_world_xy_m": [
+            -0.023583199879898292,
+            0.007024721208241047
+          ],
+          "endpoint_error_m": 0.01751401600383691
+        },
+        {
+          "index": 2,
+          "goal_id": "frontier-v4-1",
+          "target_map_xy_m": [
+            -0.024246806915780995,
+            0.0032183192162848896
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 104.259,
+          "truth_sim_s": 104.302,
+          "target_world_xy_m": [
+            -0.02426579681539052,
+            0.0020866966334426957
+          ],
+          "actual_world_xy_m": [
+            -0.025980504108506403,
+            0.017859782148606815
+          ],
+          "endpoint_error_m": 0.015866015497589335
+        }
+      ],
+      "initial_world_from_map_yaw_rad": 0.044637554538058365,
+      "initial_world_from_map_translation_m": [
+        0.00010046829506491029,
+        -4.645806661234259e-05
+      ]
+    },
+    "inputs": {
+      "runtime": "87c60d7d6ed459d82a8b0628e818910234e0f58a0feed7a1cd7988dd04226f6a",
+      "launch": "21dfb2f8c7991b5015a4dc933b584b6ad6b40e39fc93f93877016fd0904458cc",
+      "flight": "6db3cd6a77f8f111720b84186a8764f53fa7cdad01b8669b6ad9a26b320ac852",
+      "truth": "f084977d5e571050c3ca0b77b9b4eee7cfd98e475de9ff67e6d8e01be8a89d58",
+      "summary": "f8eb793402406cc00ecc86a65b43ea688140e2bf36dabddae56a864c03b40842",
+      "observations": "2afe5be87bcd14d86341c488dfde5842673771d3d5632acad3727ea1fd1dfa23",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    }
+  },
+  "panel-05": {
+    "final": {
+      "wall_elapsed": 116.1824655599994,
+      "wall_monotonic_s": 8559.470651291,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required"
+    },
+    "checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": true,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": true,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": true,
+      "camera_updates": true,
+      "entry_return": true
+    },
+    "error": null,
+    "independent_pass": true,
+    "camera": {
+      "scope": "simulated garment detector",
+      "stamp_sim_s": 124.344,
+      "candidates": [],
+      "tags": [
+        {
+          "grid_box": [
+            1,
+            0
+          ],
+          "xy": [
+            1.731994705068116,
+            0.54008020200487
+          ],
+          "observations": 42
+        }
+      ]
+    },
+    "goals": {
+      "expected": 6,
+      "targets": 6,
+      "reached": 6,
+      "maximum_endpoint_error_m": 0.035811584818934525,
+      "no_extra_goals": true,
+      "all_goals_physically_reached": true,
+      "details": [
+        {
+          "index": 0,
+          "goal_id": "initial-stationary-scan",
+          "target_map_xy_m": [
+            -0.0005016223027966913,
+            -2.2951633921163525e-06
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 63.155,
+          "truth_sim_s": 63.188,
+          "target_world_xy_m": [
+            -0.00018057515681936786,
+            -2.1928022739729534e-05
+          ],
+          "actual_world_xy_m": [
+            -0.010572211794786623,
+            0.00224640188605384
+          ],
+          "endpoint_error_m": 0.01063632608519835
+        },
+        {
+          "index": 1,
+          "goal_id": "v7-v4-0",
+          "target_map_xy_m": [
+            0.6063942403049635,
+            -0.013933324793898671
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 70.678,
+          "truth_sim_s": 70.724,
+          "target_world_xy_m": [
+            0.6067313063314037,
+            0.013192827876365183
+          ],
+          "actual_world_xy_m": [
+            0.5901139111837694,
+            0.016680420614403987
+          ],
+          "endpoint_error_m": 0.016979432399201102
+        },
+        {
+          "index": 2,
+          "goal_id": "v7-v4-1",
+          "target_map_xy_m": [
+            1.2045654039542433,
+            -0.03929677915510196
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 78.036,
+          "truth_sim_s": 78.081,
+          "target_world_xy_m": [
+            1.2054383093379633,
+            0.01459654333684165
+          ],
+          "actual_world_xy_m": [
+            1.1696332594430636,
+            0.013912431308377271
+          ],
+          "endpoint_error_m": 0.035811584818934525
+        },
+        {
+          "index": 3,
+          "goal_id": "v7-v4-2",
+          "target_map_xy_m": [
+            1.7884250213791253,
+            -0.058878333138718694
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 85.099,
+          "truth_sim_s": 85.107,
+          "target_world_xy_m": [
+            1.7895895895998288,
+            0.021136567073470492
+          ],
+          "actual_world_xy_m": [
+            1.7655707978299178,
+            0.026131057181376104
+          ],
+          "endpoint_error_m": 0.02453257608822022
+        },
+        {
+          "index": 4,
+          "goal_id": "v7-v4-3",
+          "target_map_xy_m": [
+            2.3887722351962815,
+            -0.07286737157669887
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 93.171,
+          "truth_sim_s": 93.168,
+          "target_world_xy_m": [
+            2.3899619630463973,
+            0.03400060858625289
+          ],
+          "actual_world_xy_m": [
+            2.360683319819436,
+            0.031062885475072594
+          ],
+          "endpoint_error_m": 0.029425654899927746
+        },
+        {
+          "index": 5,
+          "goal_id": "return-entry",
+          "target_map_xy_m": [
+            -0.0005016223027966913,
+            -2.2951633921163525e-06
+          ],
+          "target_records": 1,
+          "reached_records": 1,
+          "pass": true,
+          "source_sim_s": 109.78,
+          "truth_sim_s": 109.736,
+          "target_world_xy_m": [
+            -0.00018057515681936786,
+            -2.1928022739729534e-05
+          ],
+          "actual_world_xy_m": [
+            0.03183354952145143,
+            -0.005395414736069029
+          ],
+          "endpoint_error_m": 0.03246195524570561
+        }
+      ],
+      "initial_world_from_map_yaw_rad": 0.044720856848140395,
+      "initial_world_from_map_translation_m": [
+        0.0003204430111011086,
+        2.7903483752043196e-06
+      ]
+    },
+    "inputs": {
+      "runtime": "80f0d7f95029a17db8f8419a4d183020004fe1f1a7123076f95d2356a5e53ade",
+      "launch": "2de9879d70093afc099fb2e25b6cd8be1b3955cd1c210203833d05c3d50f38b0",
+      "flight": "67a92e38935ff44ab5a4197335c12d54c4add991b911f6c48d3edf291eca43d3",
+      "truth": "c3dce0bdd8bb5487c046727169204b666262f50ccd77948c2d8647f00e843e09",
+      "summary": "b6ad425a048776ce5ed4b6cb9580ffbb011d669ab3626e22928c89f1f85b4044",
+      "observations": "fa3736f6be1d07f3f6b71b9b1a6cd1c4f8fd597953b44c5485f45475bc823ff9",
+      "goals": "cde7a66aff3e253d1bac25d6931a623b299813f0c83e092e1fe874963cb784d8"
+    }
+  }
+}

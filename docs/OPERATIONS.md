@@ -113,3 +113,25 @@ V7 now retains visited directions as fallback and the live adapter follows
 intermediate A* waypoints to backtrack around walls. This replay uses ideal
 virtual scans and complete planned segments. Live flight evidence above
 uses version 3, four moves and actual PX4/Gazebo dynamics.
+
+## Phase 5 camera and return component
+
+Use the Phase 4 command with m01_straight, a fresh run directory and
+`--exploration-policy v7 --rescue-demo --garment-fixture --duration 420`.
+Omit the fixture for the empty control. Replace the scoring command with
+
+```bash
+ev="evidence/evaluator/phase3/${run##*/}"
+python3 tests/phase3_metrics.py --kind return-demo --run "$run" --evaluator "$ev" \
+  --thresholds tests/phase3_acceptance.json --output "$ev/return.json"
+```
+
+[Trial results](camera-results.json) include all failures. Panel-05 used V7,
+reported one simulated red garment in cell (1,0) and returned. Empty-02 used
+Frontier and had no tags. Panel-04 stopped without a safe goal. The first
+panel produced an extra low-support tag and the original controller skipped
+a waypoint index. Later trials require five observations for publication.
+This is a development proxy. It does not detect general human survivors.
+The monitor is read-only on loopback inside the simulation namespace.
+The demo runs four moves and returns via the shared controller. Competition
+start and abort, energy-aware mission integration and full rescue are open.
