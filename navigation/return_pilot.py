@@ -15,6 +15,13 @@ class ReturnPilot(ExplorationPilot):
         now = self.observation()['clock_sim_s']
         if not 0 <= now-data['stamp_sim_s'] <= 1.:
             raise RuntimeError('camera observations unavailable or stale')
+        previous = getattr(self,'last_camera_stamp',None)
+        if previous is not None:
+            if data['stamp_sim_s'] < previous:
+                raise RuntimeError('camera time reversed')
+            if data['stamp_sim_s'] == previous:
+                return
+        self.last_camera_stamp = data['stamp_sim_s']
         self.record(event='CAMERA_OBSERVATION', source_sim_s=data['stamp_sim_s'],tags=data['tags'])
 
     def execute_targets(self,goals,targets,z):

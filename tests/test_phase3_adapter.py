@@ -43,7 +43,27 @@ s={'clock_sim_s':10.,'wall_monotonic_s':100.,'odom_stamp_sim_s':10.,
 for name in ('odom','map','tf','scan','health'):
  s[name+'_stamp_sim_s']=10.;s[name+'_receipt_wall_s']=100.
 with patch.object(m.mavutil,'mavlink_connection',side_effect=AssertionError('fixture must never connect')):
- if case=='mask':
+ if case=='camera-stamps':
+  from navigation.return_pilot import ReturnPilot
+  with tempfile.TemporaryDirectory() as root:
+   p.args=N(output=Path(root)/'flight')
+   frame=Path(root)/'rescue/current.json'
+   frame.parent.mkdir()
+   p.observation=lambda:{'clock_sim_s':10.}
+   def check(stamp):
+    frame.write_text(json.dumps(dict(stamp_sim_s=stamp,tags=[])))
+    ReturnPilot.check_camera(p)
+   check(9.5)
+   check(9.5)
+   assert len(records)==1
+   for stamp in [9.4,8.9,10.1]:
+    try:check(stamp)
+    except RuntimeError:pass
+    else:raise AssertionError(stamp)
+   check(9.8)
+   assert len(records)==2
+  print(json.dumps({'pass':True}))
+ elif case=='mask':
   with patch.object(m.time,'monotonic',return_value=100.):p.send_velocity((.12,-.08),.4,-1.5,s)
   a=calls[0]
   assert a[3]==m.mavutil.mavlink.MAV_FRAME_LOCAL_NED
@@ -228,6 +248,7 @@ class AdapterFixtures(unittest.TestCase):
     def test_mavlink_source_times_are_not_replaced_with_receive_time(self):self.check_case('source-times')
     def test_map_rotation_to_continuous_odom_velocity(self):self.check_case('map-odom-rotation')
     def test_tilted_map_preserves_fixed_odom_altitude(self):self.check_case('tilted-map-odom-rotation')
+    def test_camera_duplicate_reversal_and_staleness(self):self.check_case('camera-stamps')
     def test_land_attempt_survives_emergency_zero_failure(self):self.check_case('zero-failure-land')
     def test_land_attempt_survives_all_log_failures(self):self.check_case('log-failure-land')
     def test_excessive_tilt_inhibits_horizontal_scan_navigation(self):self.check_case('tilt-scan')

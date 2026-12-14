@@ -29,6 +29,8 @@ class RescueObserver(Node):
         self.tracker = LandmarkTracker(scoring_origin)
         self.calibration = None
         self.last_stamp = None
+        self.pending = None
+        self.retry = self.create_timer(.02, self.process_pending)
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer,self)
         self.calibration_sub = self.create_subscription(
@@ -43,8 +45,21 @@ class RescueObserver(Node):
             self.calibration = message
 
     def on_image(self,message):
+        # TF often arrives just after the image. Let the executor service
+        # those callbacks without blocking or substituting a later pose.
+        if self.pending is None:
+            self.pending = message
+        self.process_pending()
+
+    def process_pending(self):
+        message = self.pending
+        if message is None:
+            return
         current = stamp_s(message.header.stamp)
         latest = self.get_clock().now().nanoseconds*1e-9
+        if 0 < current-latest <= .25:
+            return
+        self.pending = None
         if not 0<=latest-current<=.25:
             return
         if self.last_stamp is not None and current-self.last_stamp < .2:
@@ -54,6 +69,10 @@ class RescueObserver(Node):
                 or (message.width,message.height)!=(info.width,info.height)
                 or message.encoding not in ('rgb8','bgr8') or message.step<message.width*3
                 or len(message.data)!=message.step*message.height):
+            return
+        if not self.buffer.can_transform('map',message.header.frame_id,
+                                         Time.from_msg(message.header.stamp)):
+            self.pending = message
             return
         self.last_stamp = current
         pixels = np.frombuffer(bytes(message.data),dtype=np.uint8).reshape(message.height,message.step)
