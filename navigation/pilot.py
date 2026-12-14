@@ -241,15 +241,19 @@ class NavigationPilot(Pilot):
         super().run()
         self.args.check_only=False
         self.configure_limits();self.wait_for_prearm_mapping()
-        deadline=time.monotonic()+10
+        # The fine grid needs additional independent scans while disarmed.
+        # Keep a finite deadline and report the last failed predicate.
+        deadline=time.monotonic()+(30 if getattr(self.args,'mission',False) else 10)
         while True:
             try:
                 s=self.observation();grid=self.current_grid(s)
-                if grid.clearance(*s['map_pose'][:2]) <= self.limits.reserved_radius_m+.05:
-                    raise RuntimeError('still waiting for safe initial footprint')
+                clearance=grid.clearance(*s['map_pose'][:2])
+                if clearance <= self.limits.reserved_radius_m+.05:
+                    raise RuntimeError(f'initial footprint clearance {clearance:.4f} m')
                 break
-            except (OSError,ValueError,RuntimeError):
-                if time.monotonic()>=deadline:raise RuntimeError('bounded navigation observation convergence failed')
+            except (OSError,ValueError,RuntimeError) as error:
+                if time.monotonic()>=deadline:
+                    raise RuntimeError(f'bounded navigation observation convergence failed: {error}') from error
                 self.pump(.05)
         pos=self.valid();self.origin=(pos.x,pos.y,pos.z);self.max_extent=float(goals.get('max_displacement_m',8))
         initial=s['map_pose'];self.planning_radius=self.limits.reserved_radius_m+.05

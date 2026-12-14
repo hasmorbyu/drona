@@ -105,3 +105,16 @@ suite09 stops, fine steering improved estimated swept clearance from
 0.4637 to 0.4643 m for Frontier and from 0.4638 to 0.4661 m for V7.
 These small differences are replay measurements only. A subsequent map
 update can still invalidate a segment. See DECISIONS.md and TESTING.md.
+
+### Fine steering and scoring correction
+
+At 63237b6, suite10 Frontier moved 0.308 m from launch and lost its safe
+route at the entry. The pilot reported landing and disarm. The original
+matrix marked both crossing flags true after only millimetres of boundary
+jitter. Replaying the independent trajectory with an 8 cm crossing band
+and an 8 cm physical launch-return tolerance clears both flags. The full
+mission verdict remains failed. V7 stayed disarmed with a final unknown
+cell limiting clearance to 0.411 m. The subsequent mission preflight
+change allows up to 30 seconds of disarmed map convergence and includes
+the last rejection reason. Its live impact remains unverified. All 296
+automated checks passed. M02–M15 full rescue trials remain outstanding.

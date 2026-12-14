@@ -28,9 +28,11 @@ def progress(path, entrance):
             farthest=max(farthest,math.dist(start,(x,y)))
             if z<=.7 or abs(y-entry_y)>=.5:
                 continue
-            if x>entry_x:
+            # Crossing jitter at the door cannot establish a mission return.
+            # Apply the same 8 cm tolerance used for the entry return target.
+            if x>entry_x+.08:
                 inside=True
-            if inside and x<entry_x:
+            if inside and x<entry_x-.08 and math.dist(start,(x,y))<=.08:
                 returned=True
     return dict(entered=inside,returned=returned,max_displacement_m=round(farthest,3))
 
