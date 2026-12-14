@@ -14,6 +14,27 @@ def read(path):
     return json.loads(path.read_text()) if path.exists() else {}
 
 
+def progress(path, entrance):
+    """Measure physical displacement and require crossings within the opening."""
+    entry_x,entry_y=entrance
+    inside=returned=False
+    start=None
+    farthest=0.
+    with path.open() as samples:
+        for line in samples:
+            x,y,z=json.loads(line)['xyz_m']
+            if start is None:
+                start=(x,y)
+            farthest=max(farthest,math.dist(start,(x,y)))
+            if z<=.7 or abs(y-entry_y)>=.5:
+                continue
+            if x>entry_x:
+                inside=True
+            if inside and x<entry_x:
+                returned=True
+    return dict(entered=inside,returned=returned,max_displacement_m=round(farthest,3))
+
+
 def score(run, world, policy, operator):
     ev=ROOT/'evidence/evaluator/phase3'/run.name
     path=ev/'return.json'
@@ -30,6 +51,13 @@ def score(run, world, policy, operator):
                  navigation=report.get('pass',False),errors=result.get('errors',[]),
                  failures=report.get('failed_checks',report.get('error')),final=last,
                  expected=len(layout['simulated_dummy_xy_m']))
+    # Use only evaluator telemetry here, including when a mission fails.
+    trajectory=ev/'trajectory.jsonl'
+    if not trajectory.is_file():
+        summary['trajectory_error']='no independent trajectory'
+        return summary
+    summary.update(progress(trajectory,layout['entry_exit_xy_m']))
+    returned=summary['returned']
     if not report.get('pass'):
         return summary
     frames=report.get('camera_samples')
@@ -47,14 +75,6 @@ def score(run, world, policy, operator):
     expected=sorted(cell(*xy) for xy in layout['simulated_dummy_xy_m'])
     seen=sorted(t['grid_box'] for t in tags)
     manifest=read(run/'runtime/launch.json')
-    # Passage through the public entrance must precede a return from inside.
-    entry=layout['entry_exit_xy_m'][0]
-    inside=False
-    returned=False
-    for line in (ev/'trajectory.jsonl').open():
-        x,y,z=json.loads(line)['xyz_m']
-        if z>.7 and x>entry:inside=True
-        if inside and x<entry and abs(y)<.5:returned=True
     summary.update(expected_cells=expected,detected_cells=seen,returned=returned,
                    passed=bool(operator==0 and result.get('pass') and manifest.get('world_sha256')==layout['world_sha256']
                                and expected==seen and returned and result['duration_wall_s']<=1800))

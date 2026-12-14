@@ -49,3 +49,37 @@ competition readiness. The controller performs a bounded return trial.
 The single competition ground station, integrated energy and link handling,
 full M01–M15 paired rescue flights, degradation tests, actual Pi 5 load,
 temperature, radio and real-world safety validation remain open.
+
+## Live M01 integration, 14 December 2026
+
+The GCS now supports loopback Start, Abort, battery telemetry and a link
+watchdog. The scripted client exercised the HTTP controls. Visual review
+and full mission validation remain open. A separate abort trial reported
+landing and disarm. The disconnect test also encountered stale transforms.
+The generated suite has 15 distinct topologies. Only M01 has paired live
+integration results here. See [operator instructions](OPERATIONS.md).
+
+Independent Gazebo trajectories give the maximum horizontal distance from
+the launch point in metres. A crossing requires an airborne sample within
+the doorway width. No row below completed a return or rescue.
+
+| Trial | Frontier | V7 |
+|---|---|---|
+| suite03 | 0.048, no safe goal | 0.107, no safe goal |
+| suite04 | 0.000, prearm refusal | 0.041, no safe goal |
+| suite05 | 0.536, entered then lost path | 0.008, stale camera |
+| suite06 | 2.835, entered then lost path | 0.000, prearm refusal |
+
+For suite06 Frontier, the last plan on map 3da8c8d4 reported INVALID_START.
+At map (2.818, -0.115) the wall estimate left roughly 0.417 m of clearance.
+The pilot reported landing and disarm inside the maze. The return evaluator
+failed. V7's final launch snapshot left 0.441 m to unknown space. Neither
+met the 0.46258 m planning requirement. The V7 failure occurred before
+branch selection, so the latest camera fix remains unverified on V7.
+
+The next investigation should compare synchronized raw scan endpoints,
+transforms and occupied cell edges around the second doorway. Retain the
+unknown-cell exclusion and swept footprint. Check the 250,000-cell limit
+and 8 m exploration extent before claiming large-map coverage. Preserve
+the original evidence under evidence/phase6 and evidence/evaluator/phase6.
+No competition readiness, hardware endurance or human detection is implied.
