@@ -25,6 +25,10 @@ class ExplorationPilot(NavigationPilot):
         super().execute_targets(goals,targets,z)
         policy = {'frontier':Frontier,'v7':V7}[self.args.exploration_policy]()
         mission = getattr(self.args,'mission',False)
+        if mission:
+            # Leave room for tracking error and map updates inside the
+            # existing independent development boundary.
+            policy.envelope = (tuple(targets[0][1]), self.max_extent-.20)
         self.authority_until = time.monotonic()+(320 if mission else 230)
         self.next_index = len(targets)
         self.clear_revisions = []
@@ -100,8 +104,17 @@ class ExplorationPilot(NavigationPilot):
                     policy.record(goal,False)
                     self.record(event='EXPLORATION_NO_PROGRESS',index=index)
                     continue
-                heading = yaw  # Full-circle LiDAR needs no yaw slew during translation.
+                heading = yaw
+                # The forward camera, unlike the scanner, must turn to
+                # observe lateral corridors. Ignore small course changes.
+                if mission and math.dist((x,y),target) >= .35:
+                    course = math.atan2(target[1]-y,target[0]-x)
+                    if abs(math.remainder(course-yaw,2*math.pi)) > math.pi/4:
+                        heading = course
             if math.dist(targets[0][1],target) > self.max_extent-.1:
+                if mission and completed:
+                    self.record(event='RETURN_TRIGGER',reason='exploration extent')
+                    return
                 raise RuntimeError('exploration goal outside bounded flight extent')
             request = {'goal_id':f'{policy.version}-{index}','timeout_s':35.,'xy_m':list(target)}
             ordinal = self.next_index

@@ -181,6 +181,13 @@ class Frontier:
 
     def __init__(self):
         self.attempted = deque(maxlen=12)
+        self.envelope = None
+
+    def within_envelope(self, point):
+        if self.envelope is None:
+            return True
+        centre, limit = self.envelope
+        return math.dist(centre,point) <= limit
 
     def score(self, candidate, length, radius):
         # Bounded gain and risk terms so units cannot dominate by grid scale.
@@ -198,11 +205,12 @@ class Frontier:
         if grid.clearance(*position) <= radius:
             return ExplorationDecision('DEGRADED')
         options = [v for v in viewpoints(grid, position, radius)
-                   if all(math.dist(v.xy,xy) > (.25 if reached else .15)
+                   if self.within_envelope(v.xy) and all(math.dist(v.xy,xy) > (.25 if reached else .15)
                           for xy,reached in self.attempted)]
         remote_options = bool(options)
         if not options:
-            options = list(observation_steps(grid,position,radius,self.attempted))
+            options = [v for v in observation_steps(grid,position,radius,self.attempted)
+                       if self.within_envelope(v.xy)]
         candidates = self.candidates(position, yaw, grid, options)
         deadline = began+1.45
         # Adjacent frontier fragments often request nearly identical A*
@@ -232,7 +240,7 @@ class Frontier:
             self.trace.append((candidate.xy,route.status,route.elapsed_s))
             if route.status == 'TIMEOUT' and sum(x[0]==candidate.xy for x in self.trace)<(4 if remote_options else 5):
                 retry.append(candidate)
-            if route.status != 'SUCCESS':
+            if route.status != 'SUCCESS' or not all(map(self.within_envelope,route.path)):
                 continue
             score = self.score(candidate, route.cost_m, radius)
             goal = ExplorationGoal(candidate.xy,candidate.heading,grid.revision,
@@ -248,6 +256,8 @@ class Frontier:
         # steps before declaring the entire neighbourhood inaccessible.
         if remote_options:
             for candidate in observation_steps(grid,position,radius,self.attempted):
+                if not self.within_envelope(candidate.xy):
+                    continue
                 remaining = deadline-time.monotonic()
                 if remaining < .01:
                     return ExplorationDecision('PLANNING_TIMEOUT')
@@ -255,7 +265,7 @@ class Frontier:
                 self.trace.append((candidate.xy,route.status,route.elapsed_s))
                 if route.status == 'TIMEOUT':
                     return ExplorationDecision('PLANNING_TIMEOUT')
-                if route.status == 'SUCCESS':
+                if route.status == 'SUCCESS' and all(map(self.within_envelope,route.path)):
                     return ExplorationDecision('RUNNING',ExplorationGoal(
                         candidate.xy,candidate.heading,grid.revision,self.version,
                         self.score(candidate,route.cost_m,radius),route.path))

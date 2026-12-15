@@ -32,6 +32,19 @@ class ExplorationFixtures(unittest.TestCase):
         ordered = policy.candidates((1.,1.),0.,sample_grid(),[straight,narrow,wide])
         self.assertEqual(ordered,[wide,narrow,straight])
 
+    def test_mission_boundary_filters_remote_and_fallback_goals(self):
+        from unittest.mock import patch
+        grid = sample_grid()
+        far = Viewpoint((2.,1.),0.,10,.7)
+        near = Viewpoint((1.4,1.),0.,8,.7)
+        for policy in (Frontier(),V7()):
+            policy.envelope = ((1.,1.),.55)
+            with patch('navigation.exploration.viewpoints',return_value=[far]), \
+                 patch('navigation.exploration.observation_steps',return_value=[far,near]):
+                decision = policy.select(grid,(1.,1.),0.,.46)
+            self.assertEqual(decision.goal.xy,near.xy)
+            self.assertTrue(all(policy.within_envelope(xy) for xy in decision.goal.path))
+
     def test_v7_turn_does_not_switch_search_mode(self):
         policy = V7()
         grid = sample_grid(False)

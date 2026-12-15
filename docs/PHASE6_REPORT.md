@@ -179,3 +179,20 @@ failed before these respective passes. V7 gained a branch-local hover
 preference after suite20v. Its next initial target remained near 0.88 m.
 One accepted trial per policy does not demonstrate repeatability. Neither
 trial proves full maze coverage or physical flight readiness. Phase 6 is open.
+
+## M02–M04 initial live flights
+
+[Independent results](rescue-s22.json) show two M02 passes. Frontier
+travelled up to 2.741 m and V7 up to 2.621 m from launch. Both observed
+cell (8, 0) and returned. This brings the tally to 4 of 30.
+
+M03 Frontier lost clearance at the entrance. M03 V7 and both M04 policies
+requested targets beyond the development boundary and landed inside.
+Four braking commands on M04 Frontier and one on M03 V7 lacked a preceding
+valid plan for the current revision. These flights failed.
+
+The follow-up code restricts candidate locations, fallback steps and
+planned route vertices to the existing extent less 20 cm. Course changes
+over 45 degrees on moves of at least 35 cm turn the forward camera.
+On M03, s23m3f subsequently lost clearance and s23m3v exceeded the source
+scan freshness limit by 16 ms. Neither run passed.
