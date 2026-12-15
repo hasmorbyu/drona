@@ -57,6 +57,19 @@ def wall_returns(ranges, low, high, increment):
     return result
 
 
+def mapping_ranges(ranges, low, high, increment):
+    """Encode Gazebo +inf misses below the physical sensor limit for Karto.
+
+    The mapping threshold sits below that limit so these rays provide
+    traversal evidence without a hit at the far end. Invalid readings are
+    never converted to valid ranges. Keep a wholly blind scan unchanged.
+    """
+    fitted = wall_returns(ranges, low, high, increment)
+    if any(low <= value < high for value in ranges):
+        return [high-.01 if value == math.inf else value for value in fitted]
+    return fitted
+
+
 def main():
     import rclpy
     from rclpy.qos import qos_profile_sensor_data
@@ -67,7 +80,7 @@ def main():
     publisher = node.create_publisher(LaserScan, '/drona/mapping/scan', 5)
 
     def callback(scan):
-        scan.ranges = wall_returns(scan.ranges, scan.range_min, scan.range_max, scan.angle_increment)
+        scan.ranges = mapping_ranges(scan.ranges, scan.range_min, scan.range_max, scan.angle_increment)
         publisher.publish(scan)
 
     node.create_subscription(LaserScan, '/drona/sensors/lidar', callback, qos_profile_sensor_data)

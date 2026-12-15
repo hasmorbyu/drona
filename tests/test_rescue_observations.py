@@ -26,8 +26,10 @@ class Observations(unittest.TestCase):
 
     def test_unresolved_opening(self):
         def grid(n):
-            return Grid(width=20,height=20,resolution=.1,origin_x=0,origin_y=0,
+            return Grid(width=20,height=20,resolution=.1,origin_x=1,origin_y=0,
                         origin_yaw=0,data=[-1 if i%20==19 and i//20<n else 0
                                            for i in range(400)],revision='fixture')
         self.assertTrue(unresolved_opening(grid(12),.46))
         self.assertFalse(unresolved_opening(grid(2),.46))
+        self.assertTrue(unresolved_opening(grid(5),.46,[(0,0)]))
+        self.assertFalse(unresolved_opening(grid(5),.46,[(3,0)]))

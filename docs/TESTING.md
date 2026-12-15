@@ -239,3 +239,8 @@ before starting another flight. Keep evaluator inputs separate from the pilot.
 The rescue regression run on 15 December passed 314 automated checks
 with make check, including the synthetic obstacle, survey, envelope and
 weighted planner tests. Mission acceptance requires separate live scores.
+
+Run `python3 tests/rescue_scorecard.py` for the local rescue-v3 history
+from the first M01 pass onward. Add `--write` to regenerate the Markdown
+scorecard and JSON ledger from the saved independent results. Scores are
+per flight and may span different software versions.

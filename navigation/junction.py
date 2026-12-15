@@ -15,7 +15,7 @@ def side_views(grid, position, axis):
 
 
 class JunctionSurvey:
-    """Bounded camera looks and short cross-room baselines near the fence."""
+    """Bounded camera looks and short cross-room baselines at visible junctions."""
 
     def __init__(self):
         self.visited = []
@@ -28,7 +28,7 @@ class JunctionSurvey:
             self.pending = None
             if grid.segment_clear(position, target, radius):
                 return target, bearing
-        if distance < limit-1.25 or grid.clearance(*position) <= radius+.045:
+        if distance < .9 or grid.clearance(*position) <= radius+.045:
             return None
         axis = math.atan2(position[1]-home[1], position[0]-home[0])
         for side, bearing in side_views(grid,position,axis):

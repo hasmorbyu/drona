@@ -15,7 +15,7 @@ class ExplorationPilot(NavigationPilot):
     def observe_openings(self,grid):
         if self.clear_revisions and grid.revision==self.clear_revisions[-1]:
             return
-        if unresolved_opening(grid,self.planning_radius):
+        if unresolved_opening(grid,self.planning_radius,self.confirmed_tags):
             self.clear_revisions.clear()
         else:
             self.clear_revisions=(self.clear_revisions+[grid.revision])[-2:]
@@ -33,8 +33,9 @@ class ExplorationPilot(NavigationPilot):
         self.authority_until = time.monotonic()+(320 if mission else 230)
         self.next_index = len(targets)
         self.clear_revisions = []
+        self.visits = []
         survey = JunctionSurvey()
-        scans = completed = rejected = retries = 0
+        scans = completed = rejected = retries = marginal = 0
         for index in range(40 if mission else 9):
             if mission:
                 self.check_camera()
@@ -122,12 +123,21 @@ class ExplorationPilot(NavigationPilot):
                     # Avoid committing to a marginal hover after a confirmed
                     # detection. Two sensor standard deviations are 4 cm.
                     if self.confirmed_tags and grid.clearance(*target)<self.planning_radius+.04:
-                        self.record(event='RETURN_TRIGGER',reason='insufficient observation clearance')
-                        return
+                        policy.record(goal,False)
+                        marginal += 1
+                        self.record(event='MARGINAL_VIEW_REJECTED',target=target,attempt=marginal)
+                        if marginal >= 3:
+                            self.record(event='RETURN_TRIGGER',reason='no alternate hover clearance')
+                            return
+                        continue
+                    marginal = 0
                 heading = yaw
                 # The forward camera, unlike the scanner, must turn to
                 # observe lateral corridors. Ignore small course changes.
-                if mission and math.dist((x,y),target) >= .35:
+                # Backtracking toward the entry does not need a yaw reversal.
+                # Preserve the side view while crossing the room for parallax.
+                if (mission and math.dist((x,y),target) >= .35
+                        and math.dist(target,targets[0][1]) >= math.dist((x,y),targets[0][1])-.1):
                     course = math.atan2(target[1]-y,target[0]-x)
                     if abs(math.remainder(course-yaw,2*math.pi)) > math.pi/4:
                         heading = course
@@ -175,7 +185,11 @@ class ExplorationPilot(NavigationPilot):
                 self.record(event='EXPLORATION_REJECTED',goal_id=request['goal_id'])
                 continue
             if goal is not None:
-                if math.dist(target,goal.xy)<.01:
+                if mission:
+                    stop = tuple(self.observation()['map_pose'][:2])
+                    self.visits.append(stop)
+                    policy.record_stop(goal,stop,self.limits.goal_tolerance_m)
+                elif math.dist(target,goal.xy)<.01:
                     policy.record(goal,True)
                 completed += 1
                 if completed == 4 and not mission:

@@ -233,3 +233,19 @@ checks a lateral shift of at most 24 mm. Both legs must pass the swept
 footprint check. Each used correction is recorded for independent scoring.
 These runs demonstrate one accepted flight per policy. Earlier failures
 remain relevant to repeatability.
+
+## All 30 combinations attempted
+
+See the [live scorecard](RESCUE_SCORECARD.md) and [trial ledger](rescue-trials.json).
+After s30, both policies had accepted runs on M01, M02, M05, M06, M08
+and M15. The remaining 18 combinations still required verification.
+The software changed between trials. This is not a single-version benchmark.
+
+M04 V7 reached home in 84.29 s, but the independent evaluator requires
+each dynamic goal within 60 s. Long returns now request a previously
+observed clear midpoint when available. The pilot allows at most 59 s per
+leg inside its existing return budget. The evaluator was unchanged.
+M12 found only one of six survivors on each flight. The revised search
+records adjusted stops, retries marginal viewpoints and checks for
+fragmented unknown boundaries beyond existing tags. The preflight,
+navigation, timing and search changes passed 319 automated tests.

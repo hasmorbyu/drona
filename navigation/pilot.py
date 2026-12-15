@@ -317,6 +317,17 @@ class NavigationPilot(Pilot):
         if self.control_sim is None:raise RuntimeError('missing previous command clock')
         sim_dt=clock-self.control_sim
         if not 0<=sim_dt<=.2:raise RuntimeError('navigation simulation control cadence/reset')
+        # PX4 telemetry may arrive before the next ROS /clock snapshot.
+        # Wait only for a new observation within the existing cadence budget.
+        # Never alter stamps or send motion from a misaligned sample.
+        if getattr(getattr(self,'args',None),'mission',False):
+            for key,field,scale in (('ESTIMATOR_STATUS','time_usec',1e-6),
+                                    ('OPTICAL_FLOW_RAD','time_usec',1e-6),
+                                    ('DISTANCE_SENSOR','time_boot_ms',.001)):
+                if key in self.state:
+                    delta=getattr(self.state[key][1],field)*scale-clock
+                    if .05 < delta <= .10:
+                        return None
         if ahead or wall_dt<.035 or sim_dt<=0:return None
         return min(wall_dt,sim_dt)
 

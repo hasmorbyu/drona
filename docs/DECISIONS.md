@@ -274,3 +274,22 @@ the per-goal overlay. Raw scan safety runs every tick. SLAM cells remain
 unchanged. Missions can choose up to 1.6 m on a fully checked segment.
 V7 prefers 8 cm additional hover room within each branch when available.
 This preference does not authorize motion or replace the planner.
+
+## 15 December 2026 — Large rescue maps and graph timing
+
+The M10 source map exceeded 250,000 cells. Rescue navigation now keeps
+a whole-cell window around the map origin. The exterior stays blocked.
+The GCS reads the full mapping snapshot when available. The independent
+planner limit is unchanged. Raw SLAM input is bounded to twice that limit.
+
+In M11 and M14, long straight passages produced positive-infinity LiDAR
+misses. Karto ignores samples at or above its maximum. The rescue adapter
+encodes a positive-infinity miss at 11.99 m on a partially valid 12 m scan
+and uses an 11.95 m hit threshold. The resulting ray is traced without
+claiming a wall. The raw safety topic is unchanged.
+
+Trials vary in graph cadence. M03 Frontier s30m3f confirmed the lateral tag
+but landed inside on a 201 ms transform source age. Subsequent trials test
+a 450 ms graph insertion interval and 900 ms map publication interval,
+without restamping transforms or relaxing freshness. Use each run's
+source and mapping/scan-turns.yaml to identify its configuration.

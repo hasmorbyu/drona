@@ -62,3 +62,13 @@ class SurveyTests(unittest.TestCase):
             self.assertTrue(grid.segment_clear(point,end,.46258))
         self.assertIsNone(centred_aim(grid,(1.,.5),(2.,.5),.46258))
         self.assertIsNone(centred_aim(grid,(1.,.45),(2.,.45),.46258))
+
+    def test_long_return_uses_clear_observed_midpoint(self):
+        from navigation.return_route import return_stops
+        home,start=(1.,1.),(9.,1.)
+        grid=Grid(width=100,height=20,resolution=.1,origin_x=0,origin_y=0,
+                  origin_yaw=0,data=[0]*2000,revision='home')
+        visits=[(2.,1.),(5.,.47),(5.25,1.),(7.,1.)]
+        self.assertEqual(return_stops(grid,visits,start,home,.46),((5.25,1.),home))
+        self.assertEqual(return_stops(grid,visits,(4.,1.),home,.46),(home,))
+        self.assertEqual(return_stops(grid,[],start,home,.46),(home,))

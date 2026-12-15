@@ -60,3 +60,14 @@ class WallFitTests(unittest.TestCase):
         raw = [1.+.02*(-1)**i for i in range(31)]
         raw[14:17] = [.94]*3
         self.assertEqual(wall_returns(raw,.12,12,.009)[15],.94)
+
+    def test_range_misses_and_invalid_data_are_distinct(self):
+        from mapping.scan_filter import mapping_ranges
+        raw = [1.,math.inf,math.nan,-math.inf,0.,11.8]
+        output = mapping_ranges(raw,.12,12,.009)
+        self.assertGreater(output[1],11.95)
+        self.assertLess(output[1],12.)
+        self.assertTrue(math.isnan(output[2]))
+        self.assertEqual(output[3:],raw[3:])
+        self.assertEqual(raw[1],math.inf)
+        self.assertEqual(mapping_ranges([math.inf]*20,.12,12,.009),[math.inf]*20)

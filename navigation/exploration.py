@@ -218,6 +218,13 @@ class Frontier:
     def record(self, goal, reached):
         self.attempted.append((goal.xy, reached))
 
+    def record_stop(self, goal, position, tolerance):
+        """Remember a real observation without closing a distant V7 branch."""
+        if math.dist(goal.xy,position) <= tolerance:
+            self.record(goal,True)
+        else:
+            self.attempted.append((tuple(position), True))
+
     def select(self, grid: Grid, position, yaw, radius):
         began = time.monotonic()
         self.trace = []
@@ -384,14 +391,22 @@ class V7(Frontier):
             self.nodes[self.active].visited.add(self.branch(self.position,goal.xy,self.reference_yaw))
 
 
-def unresolved_opening(grid, radius):
+def unresolved_opening(grid, radius, tags=()):
     """A conservative size test on connected free/unknown boundaries.
 
     A gap whose entire bounding box is narrower than the swept diameter
     cannot be an opening on its own. This is a return heuristic, never
     clearance authority or a declaration that the arena is fully mapped.
     """
+    # A distant wall sampled through a doorway splits into many short
+    # fragments. Do not infer exhaustion while a sizeable fragment remains
+    # farther from the launch origin than every confirmed grid box.
+    horizon = max((math.hypot(max(abs(x),abs(x+1)),max(abs(y),abs(y+1)))
+                   for x,y in tags),default=math.inf)
     for cluster in frontier_clusters(grid):
+        if (len(cluster)*grid.resolution >= radius/2
+                and math.hypot(*grid.cell_to_world(*cluster[0])) > horizon+radius):
+            return True
         xs,ys = zip(*cluster)
         if grid.resolution*math.hypot(max(xs)-min(xs)+1,max(ys)-min(ys)+1) >= 2*radius:
             return True

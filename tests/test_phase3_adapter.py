@@ -51,6 +51,11 @@ with patch.object(m.mavutil,'mavlink_connection',side_effect=AssertionError('fix
               data=[0]*1600,revision='test')
   assert p.control_dt(dict(clock_sim_s=5.,odom_stamp_sim_s=5.001)) is None
   assert p.control_dt(dict(clock_sim_s=5.,odom_stamp_sim_s=5.))==.04
+  p.control_wall=99.95;p.control_sim=4.95
+  p.state['ESTIMATOR_STATUS']=(100.,N(time_usec=5063000))
+  with patch.object(m.time,'monotonic',return_value=100.):
+   assert p.control_dt(dict(clock_sim_s=5.)) is None
+   assert p.control_dt(dict(clock_sim_s=5.07)) is not None
   p.braking_segment(grid,(1.,1.),(.3,0.),{},None)
   assert records[0]['event']=='plan'
   assert math.isclose(records[0]['result'].path[-1][0],1.21)

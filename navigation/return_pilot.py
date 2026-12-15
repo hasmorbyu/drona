@@ -4,6 +4,7 @@ import math
 import time
 
 from navigation.exploration_pilot import ExplorationPilot
+from navigation.return_route import return_stops
 
 
 class ReturnPilot(ExplorationPilot):
@@ -32,12 +33,23 @@ class ReturnPilot(ExplorationPilot):
         home = tuple(targets[0][1])
         state = self.observation()
         self.authority_until = time.monotonic()+90
-        request = dict(goal_id='return-entry',timeout_s=85.,xy_m=list(home))
-        self.record(event='NAV_GOAL_TARGET',source_sim_s=state['clock_sim_s'],
-                    goal_id=request['goal_id'],index=self.next_index,target_map_xy_m=home,
-                    xy_m=home,frame='map',goal_map_revision=state['map_revision'])
-        self.navigate_goal(self.next_index,request,home,state['map_pose'][2],z)
-        self.check_camera()
+        stops = (home,)
+        if getattr(self.args,'mission',False):
+            stops = return_stops(self.current_grid(state),self.visits,
+                                 state['map_pose'][:2],home,self.planning_radius)
+        for target in stops:
+            state = self.observation()
+            remaining = self.authority_until-time.monotonic()-5.
+            if remaining < 1:
+                raise RuntimeError('return authority budget exhausted')
+            name = 'return-entry' if target == home else 'return-observation'
+            request = dict(goal_id=name,timeout_s=min(59.,remaining),xy_m=list(target))
+            self.record(event='NAV_GOAL_TARGET',source_sim_s=state['clock_sim_s'],
+                        goal_id=name,index=self.next_index,target_map_xy_m=target,
+                        xy_m=target,frame='map',goal_map_revision=state['map_revision'])
+            self.navigate_goal(self.next_index,request,target,state['map_pose'][2],z)
+            self.next_index += 1
+            self.check_camera()
         error = math.dist(self.observation()['map_pose'][:2],home)
         if error > .08:
             raise RuntimeError('outside entry tolerance')

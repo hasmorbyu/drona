@@ -9,6 +9,7 @@ import time
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from navigation.grid import Grid, MAX_CELLS
+from navigation.window import planning_window
 from localization.frames import quaternion_matrix_wxyz
 
 import numpy as np
@@ -57,7 +58,8 @@ class NavigationTransformListener(TransformListener):
 
 
 class Observer(Node):
-    def __init__(self,output):
+    def __init__(self,output,windowed=False):
+        self.windowed=windowed
         super().__init__('drona_navigation_observer',parameter_overrides=[Parameter('use_sim_time',value=True)])
         self.output=output;output.mkdir(parents=True,exist_ok=True)
         self.odom=self.scan=self.map_state=self.health=None
@@ -76,7 +78,7 @@ class Observer(Node):
         now=time.monotonic()
         try:
             values=list(m.data);p=m.info.origin.position;q=m.info.origin.orientation
-            if m.header.frame_id!='map' or not 0<m.info.width*m.info.height<=MAX_CELLS or len(values)!=m.info.width*m.info.height:
+            if m.header.frame_id!='map' or not 0<m.info.width*m.info.height<=MAX_CELLS*(2 if self.windowed else 1) or len(values)!=m.info.width*m.info.height:
                 raise ValueError('invalid grid dimensions/frame')
             if not math.isfinite(m.info.resolution) or not .01<=m.info.resolution<=.5:
                 raise ValueError('invalid grid resolution/data')
@@ -87,6 +89,8 @@ class Observer(Node):
                   'resolution':m.info.resolution,'width':m.info.width,'height':m.info.height,
                   'origin':{'position':[p.x,p.y,p.z],'quaternion_xyzw':[q.x,q.y,q.z,q.w]},'data':values,
                   'source':'Live SLAM Toolbox, no world geometry'}
+            if self.windowed:
+                data=planning_window(data,yaw)
             revision=Grid.from_snapshot(data).revision
             data['revision']=revision
             # Publish a complete slot before advertising it in state.json.
@@ -193,8 +197,8 @@ class Observer(Node):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
-    rclpy.init();node=Observer(a.output)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,required=True);p.add_argument('--windowed',action='store_true');a=p.parse_args()
+    rclpy.init();node=Observer(a.output,a.windowed)
     try:rclpy.spin(node)
     except KeyboardInterrupt:pass
     finally:

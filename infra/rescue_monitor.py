@@ -145,7 +145,7 @@ def main():
                 if token and secrets.compare_digest(self.headers.get('X-Drona',''),token):
                     (a.control/'link').touch()
                 payload = json.dumps({
-                    'map':snapshot(a.navigation/'map.json'),
+                    'map':(snapshot(a.navigation.parent/'mapping-observation'/'map.json') if token else None) or snapshot(a.navigation/'map.json'),
                     'mission':fresh(a.control/'state.json') if token else None,
                     'state':fresh(a.navigation/'state.json'),
                     'rescue':fresh(a.rescue/'current.json'),

@@ -45,6 +45,23 @@ class ExplorationFixtures(unittest.TestCase):
             self.assertEqual(decision.goal.xy,near.xy)
             self.assertTrue(all(policy.within_envelope(xy) for xy in decision.goal.path))
 
+    def test_adjusted_stop_does_not_close_unfinished_branch(self):
+        from navigation.exploration import Node
+        goal = Viewpoint((2.,1.),0.,10,.7)
+        for policy in (Frontier(),V7()):
+            if isinstance(policy,V7):
+                policy.position = (1.,1.)
+                policy.nodes.append(Node(policy.position,(True,)*4))
+                policy.active = 0
+            policy.record_stop(goal,(1.6,1.),.06)
+            self.assertEqual(policy.attempted[-1],((1.6,1.),True))
+            if isinstance(policy,V7):
+                self.assertFalse(policy.nodes[0].visited)
+            policy.record_stop(goal,(1.98,1.),.06)
+            self.assertEqual(policy.attempted[-1],(goal.xy,True))
+            if isinstance(policy,V7):
+                self.assertEqual(policy.nodes[0].visited,{0})
+
     def test_v7_turn_does_not_switch_search_mode(self):
         policy = V7()
         grid = sample_grid(False)

@@ -248,7 +248,7 @@ def main():
                   '--navigation',output/'navigation-observation','--rescue',output/'rescue']+(['--control',output/'gcs'] if args.gcs else []))
         navigation_command = None
         if args.navigation_goals:
-            start('navigation-observer',overlay_command([sys.executable,'navigation/observe.py','--output',output/'navigation-observation']))
+            start('navigation-observer',overlay_command([sys.executable,'navigation/observe.py','--output',output/'navigation-observation'] + (['--windowed'] if args.world in RESCUE_WORLDS else [])))
             navigation_command = [ROOT/'.cache/px4-venv/bin/python','navigation/pilot.py',
                 '--launch',manifest_path,'--output',output/'flight','--execute-sitl-navigation',
                 '--mapping-health',output/'mapping-observation/status.json','--sensor-health',output/'sensor-health.json',
