@@ -42,8 +42,17 @@ def wall_returns(ranges, low, high, increment):
         if len(estimates) != half:
             continue
         fit = median(estimates)
-        if (abs(centre-fit) <= .04 and max(abs(x-fit) for x in estimates) <= .045
-                and abs(median(estimates[:4])-median(estimates[4:])) <= .025):
+        # On noisy walls reject an isolated spike only if seven symmetric
+        # pairs agree. Keep coherent depth changes and clean narrow features.
+        if (fit-centre > .025 and min(abs(ranges[i-1]-centre),abs(ranges[i+1]-centre)) < .012):
+            result[i] = centre
+            continue
+        if abs(centre-fit) > .04:
+            if (max(estimates)-min(estimates) < .018
+                    or min(abs(ranges[i-1]-centre),abs(ranges[i+1]-centre)) < .025):
+                continue
+        if (abs(centre-fit) <= .07 and sum(abs(x-fit) <= .04 for x in estimates) >= 7
+                and abs(median(estimates[:4])-median(estimates[4:])) <= .035):
             result[i] = fit
     return result
 

@@ -2,7 +2,8 @@
 import math
 import time
 
-from navigation.exploration import Frontier, V7, safe_step, unresolved_opening
+from navigation.exploration import Frontier, V7, crossing_endpoint, safe_step, unresolved_opening
+from navigation.junction import JunctionSurvey
 from navigation.guidance import limit_velocity
 from navigation.pilot import NavigationPilot
 from navigation.safety import assess
@@ -32,6 +33,7 @@ class ExplorationPilot(NavigationPilot):
         self.authority_until = time.monotonic()+(320 if mission else 230)
         self.next_index = len(targets)
         self.clear_revisions = []
+        survey = JunctionSurvey()
         scans = completed = rejected = retries = 0
         for index in range(40 if mission else 9):
             if mission:
@@ -77,11 +79,22 @@ class ExplorationPilot(NavigationPilot):
             self.record(event='EXPLORATION_DECISION',algorithm=policy.version,
                         status=decision.status,map_revision=grid.revision,
                         attempts=getattr(policy,'trace',[]))
-            if decision.status == 'PLANNING_TIMEOUT' and retries < 2:
-                retries += 1
-                continue
+            if decision.status == 'PLANNING_TIMEOUT':
+                if retries < 2:
+                    retries += 1
+                    continue
+                if mission and completed:
+                    self.record(event='RETURN_TRIGGER',reason='policy retries exhausted')
+                    return
+            else:
+                retries = 0
             goal = decision.goal
-            if goal is None:
+            look = survey.next_pose(grid,(x,y),*policy.envelope,self.planning_radius) if mission else None
+            if look is not None:
+                target,heading = look
+                goal = None
+                self.record(event='JUNCTION_SURVEY',target=target,bearing=heading)
+            elif goal is None:
                 if mission and completed and decision.status=='NO_SAFE_GOAL' and scans>=2:
                     self.record(event='RETURN_TRIGGER',reason='no reachable observation after scans')
                     return
@@ -104,6 +117,13 @@ class ExplorationPilot(NavigationPilot):
                     policy.record(goal,False)
                     self.record(event='EXPLORATION_NO_PROGRESS',index=index)
                     continue
+                if mission:
+                    target = crossing_endpoint(grid,(x,y),target,self.planning_radius,policy.envelope)
+                    # Avoid committing to a marginal hover after a confirmed
+                    # detection. Two sensor standard deviations are 4 cm.
+                    if self.confirmed_tags and grid.clearance(*target)<self.planning_radius+.04:
+                        self.record(event='RETURN_TRIGGER',reason='insufficient observation clearance')
+                        return
                 heading = yaw
                 # The forward camera, unlike the scanner, must turn to
                 # observe lateral corridors. Ignore small course changes.
@@ -160,4 +180,7 @@ class ExplorationPilot(NavigationPilot):
                 completed += 1
                 if completed == 4 and not mission:
                     return
+        if mission and completed:
+            self.record(event='RETURN_TRIGGER',reason='observation budget exhausted')
+            return
         raise RuntimeError('bounded exploration observation budget exhausted')

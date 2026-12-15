@@ -1,0 +1,36 @@
+[
+  {
+    "world": "rescue_m05",
+    "policy": "frontier",
+    "run": "s26m5f-rescue_m05-frontier",
+    "operator": 0,
+    "passed": true,
+    "navigation": true,
+    "errors": [],
+    "failures": [],
+    "final": {
+      "wall_elapsed": 135.54592543800027,
+      "wall_monotonic_s": 10844.265962771,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 51
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 3.486,
+    "expected_cells": [
+      [
+        11,
+        -1
+      ]
+    ],
+    "detected_cells": [
+      [
+        11,
+        -1
+      ]
+    ]
+  }
+]

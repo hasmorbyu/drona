@@ -1,7 +1,7 @@
 """Bounded shared A* on live known-free occupancy; no exploration policy.
 
 Eight-connected search rejects corner cutting and validates every swept circular
-edge, including exact start/goal connectors. Euclidean heuristic is admissible
+edge, including exact start/goal connectors. Default Euclidean heuristic is admissible
 for distance plus nonnegative clearance-risk cost. Post-search simplification
 checks the same full-circle geometry; no optimality claim is made for its output.
 """
@@ -26,7 +26,11 @@ class PlanResult:
     reason: str
 
 
-def plan(grid, start, goal, radius, *, max_expansions=100000, timeout_s=.2):
+def plan(grid, start, goal, radius, *, max_expansions=100000, timeout_s=.2,
+         prioritize_progress=False):
+    # Weighted A* for live replanning trades cost optimality for progress.
+    # The route still passes all footprint and simplification checks.
+    weight = 1.5 if prioritize_progress else 1.
     began = time.monotonic()
     expanded = 0
     revision = grid.revision if isinstance(grid, Grid) else ''
@@ -94,7 +98,7 @@ def plan(grid, start, goal, radius, *, max_expansions=100000, timeout_s=.2):
     for node, cost in initial.items():
         centre = grid.cell_to_world(node % grid.width, node//grid.width)
         costs[node], parents[node] = cost, None
-        heapq.heappush(queue, (cost+math.dist(centre, goal), cost, serial, node))
+        heapq.heappush(queue, (cost+weight*math.dist(centre, goal), cost, serial, node))
         serial += 1
     neighbours = ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1))
     found = False
@@ -138,7 +142,7 @@ def plan(grid, start, goal, radius, *, max_expansions=100000, timeout_s=.2):
             if total < costs.get(other, math.inf) and grid.edge_clear(ix, iy, jx, jy, radius):
                 costs[other], parents[other] = total, node
                 centre = grid.cell_to_world(jx, jy)
-                heapq.heappush(queue, (total+math.dist(centre, goal), total, serial, other))
+                heapq.heappush(queue, (total+weight*math.dist(centre, goal), total, serial, other))
                 serial += 1
     if not found:
         return result('NO_PATH', 'known-free inflated map has no connected route')

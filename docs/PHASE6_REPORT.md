@@ -196,3 +196,30 @@ planned route vertices to the existing extent less 20 cm. Course changes
 over 45 degrees on moves of at least 35 cm turn the forward camera.
 On M03, s23m3f subsequently lost clearance and s23m3v exceeded the source
 scan freshness limit by 16 ms. Neither run passed.
+
+## Live rescue checkpoint after M07 diagnostics
+
+[M05 Frontier](rescue-s26m5f.json) returned with cell (11, -1), independently
+confirmed. This is the fifth accepted map and policy combination across
+revisions. M06 Frontier physically returned but lacked a prior valid plan
+for one braking command on a new map revision, so the evaluator rejected it.
+
+In the 19 s22–s26 trials there were three passes, five clearance stops,
+five scan-alignment stops, three boundary aborts, one exploration timeout,
+one command-plan failure and one control timing failure. These include
+retries and do not represent 19 distinct missions.
+
+The live planner now uses weighted A* for bounded mission searches. On the
+s24m5v final map, default search took 223 ms and expanded 3,010 nodes.
+Weighted search took 33 ms and expanded 214 nodes in a local replay.
+These single timings do not establish a worst-case bound. All segments
+retain the same swept clearance checks. The new camera survey is limited
+to the outer part of the development envelope. Its pending movement is
+checked again after turning.
+
+The follow-up scan filter lowered RMS error on a seeded 10,500-ray flat
+wall sample from 10.44 to 8.36 mm. Raw safety scans are unchanged. A
+confirmed tag and marginal next hover can trigger an early return, which
+may leave survivors undiscovered. A timeout triggers a return attempt after
+two consecutive retries. Neither trigger establishes coverage. Independent
+scoring still requires every expected cell. M12 has six simulated survivors.

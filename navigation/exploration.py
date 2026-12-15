@@ -176,6 +176,25 @@ def safe_step(grid, start, goal, radius, *, max_step=.62):
     return best[1] if best else target
 
 
+def crossing_endpoint(grid, start, target, radius, envelope):
+    """Avoid stopping in a throat if the same heading opens into free space."""
+    distance = math.dist(start,target)
+    if distance < .2 or grid.clearance(*target) >= radius+.07:
+        return target
+    centre,limit = envelope
+    dx,dy = (target[0]-start[0])/distance,(target[1]-start[1])/distance
+    # No turn or unknown space is inferred beyond the requested viewpoint.
+    for extra in (.2,.4,.6,.8,1.):
+        if distance+extra > 1.65:
+            break
+        end = target[0]+dx*extra,target[1]+dy*extra
+        if math.dist(centre,end) > limit or not grid.segment_clear(start,end,radius):
+            break
+        if grid.clearance(*end) >= radius+.07:
+            return end
+    return target
+
+
 class Frontier:
     version = 'frontier-v4'
 
@@ -236,7 +255,8 @@ class Frontier:
             if remaining < .01:
                 break
             candidate = pending.popleft()
-            route = plan(grid, position, candidate.xy, radius, timeout_s=min(.2,remaining))
+            route = plan(grid, position, candidate.xy, radius, timeout_s=min(.2,remaining),
+                             prioritize_progress=self.envelope is not None)
             self.trace.append((candidate.xy,route.status,route.elapsed_s))
             if route.status == 'TIMEOUT' and sum(x[0]==candidate.xy for x in self.trace)<(4 if remote_options else 5):
                 retry.append(candidate)
@@ -261,7 +281,8 @@ class Frontier:
                 remaining = deadline-time.monotonic()
                 if remaining < .01:
                     return ExplorationDecision('PLANNING_TIMEOUT')
-                route = plan(grid,position,candidate.xy,radius,timeout_s=min(.2,remaining))
+                route = plan(grid,position,candidate.xy,radius,timeout_s=min(.2,remaining),
+                             prioritize_progress=self.envelope is not None)
                 self.trace.append((candidate.xy,route.status,route.elapsed_s))
                 if route.status == 'TIMEOUT':
                     return ExplorationDecision('PLANNING_TIMEOUT')

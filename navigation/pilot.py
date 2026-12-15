@@ -429,7 +429,8 @@ class NavigationPilot(Pilot):
             if not path and pending is None:
                 # Planning runs independently of the command heartbeat. Cold A*
                 # can use its bounded200ms budget without pausing velocity/HOLD.
-                pending={'future':self.executor.submit(plan,grid,position,target,self.planning_radius,timeout_s=.2),
+                pending={'future':self.executor.submit(plan,grid,position,target,self.planning_radius,
+                                                       timeout_s=.2,prioritize_progress=getattr(self.args,'mission',False)),
                          'start':position,'state':s,'snapshot':snapshot}
             active=min(path_index,len(path)-1) if path else 0
             direction=(path[active][0]-position[0],path[active][1]-position[1]) if path else (0.,0.)

@@ -235,3 +235,7 @@ Use a different label with --policy v7 for the other algorithm. Inspect
 evidence/evaluator/phase6/<label>/matrix.json and require passed=true.
 The command exits nonzero for failed trials. Review any interruption
 before starting another flight. Keep evaluator inputs separate from the pilot.
+
+The rescue regression run on 15 December passed 314 automated checks
+with make check, including the synthetic obstacle, survey, envelope and
+weighted planner tests. Mission acceptance requires separate live scores.

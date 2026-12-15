@@ -25,7 +25,7 @@ from tf2_ros import Buffer, TransformListener, TransformException
 
 
 def stamp_s(stamp):
-    return stamp.sec+stamp.nanosec*1e-9
+    return (stamp.sec*1_000_000_000+stamp.nanosec)*1e-9
 
 
 def atomic(path,value):

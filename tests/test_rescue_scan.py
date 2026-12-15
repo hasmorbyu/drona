@@ -49,3 +49,14 @@ class WallFitTests(unittest.TestCase):
             return sum((a-b)**2 for a,b in zip(scan,wall))
         self.assertLess(error(fit),error(raw))
         self.assertEqual(len(fit),len(raw))
+
+    def test_narrow_features_on_clean_wall_and_cluster_on_noisy_wall(self):
+        from mapping.scan_filter import wall_returns
+        for width in range(1,7):
+            raw = [1.]*31
+            start = 15-width//2
+            raw[start:start+width] = [.94]*width
+            self.assertEqual(wall_returns(raw,.12,12,.009)[15],.94)
+        raw = [1.+.02*(-1)**i for i in range(31)]
+        raw[14:17] = [.94]*3
+        self.assertEqual(wall_returns(raw,.12,12,.009)[15],.94)

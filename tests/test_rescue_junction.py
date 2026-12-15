@@ -1,0 +1,51 @@
+"""Side views cannot grant clearance for the vehicle."""
+import unittest
+from unittest.mock import patch
+
+from navigation.grid import Grid
+from navigation.junction import JunctionSurvey
+from navigation.planner import plan
+
+
+class SurveyTests(unittest.TestCase):
+    def test_translation_revalidated_after_camera_turn(self):
+        def room(blocked):
+            data = [0]*10000
+            if blocked:
+                data[50*100+55] = 100
+            return Grid(width=100,height=100,resolution=.1,origin_x=0,
+                        origin_y=0,origin_yaw=0,data=data,revision=str(blocked))
+        survey = JunctionSurvey()
+        args = ((5.,5.),(1.,5.),4.8,.46)
+        self.assertEqual(survey.next_pose(room(False),*args)[0],args[0])
+        self.assertIsNotNone(survey.pending)
+        with patch('navigation.junction.side_views',return_value=[]):
+            self.assertIsNone(survey.next_pose(room(True),*args))
+        self.assertIsNone(survey.pending)
+
+    def test_weighted_replan_rechecks_every_edge(self):
+        data = [0]*10000
+        for y in range(60):
+            data[y*100+50] = -1
+        grid = Grid(width=100,height=100,resolution=.1,origin_x=0,
+                    origin_y=0,origin_yaw=0,data=data,revision='barrier')
+        result = plan(grid,(2.,5.),(8.,5.),.46,prioritize_progress=True,timeout_s=2)
+        self.assertEqual(result.status,'SUCCESS')
+        self.assertGreater(len(result.path),2)
+        for a,b in zip(result.path,result.path[1:]):
+            self.assertTrue(grid.segment_clear(a,b,.46))
+
+    def test_crossing_needs_visible_safe_exit_within_envelope(self):
+        from navigation.exploration import crossing_endpoint
+        data = [0]*10000
+        for y in (29,50):
+            for x in range(30,50):
+                data[y*100+x]=100
+        def choose(limit):
+            grid=Grid(width=100,height=100,resolution=.05,origin_x=0,origin_y=0,
+                      origin_yaw=0,data=data,revision='throat')
+            return crossing_endpoint(grid,(1.4,2.),(2.1,2.),.46,((1.4,2.),limit))
+        self.assertGreater(choose(2.)[0],2.5)
+        self.assertEqual(choose(.8),(2.1,2.))
+        data[40*100+53]=-1
+        self.assertEqual(choose(2.),(2.1,2.))
