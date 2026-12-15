@@ -23,7 +23,7 @@ from flight_gps_denied import Pilot, Abort, health_error
 from development_interlock import progress_error
 from pymavlink import mavutil
 from navigation.grid import Grid
-from navigation.obstacles import scan_hits, add_obstacles
+from navigation.obstacles import scan_hits, add_obstacles, blocking_hits
 from navigation.vehicle import guarded_radius
 from navigation.guidance import mission_heading_reference
 from navigation.planner import plan
@@ -380,10 +380,16 @@ class NavigationPilot(Pilot):
             if (blocked_scan is not None and s['scan_stamp_sim_s'] > blocked_scan
                     and math.hypot(*self.previous_velocity) < 1e-6
                     and math.hypot(*s['odom_velocity'][:2]) < .04):
-                hits.extend(scan_hits(s))
-                self.record(event='OBSTACLE_SCAN', source_sim_s=s['scan_stamp_sim_s'],
-                            map_pose=s['map_pose'], scan=s['scan'])
-                path=();overlay=None;blocked_scan=None
+                # Preserve raw emergency checks on every tick. A single
+                # transient stop must not freeze unrelated walls into the map.
+                confirmed = (blocking_hits(s,blocked_target,self.limits.reserved_radius_m)
+                             if getattr(self.args,'mission',False) else scan_hits(s))
+                if confirmed:
+                    hits.extend(confirmed)
+                    self.record(event='OBSTACLE_SCAN', source_sim_s=s['scan_stamp_sim_s'],
+                                map_pose=s['map_pose'], scan=s['scan'])
+                    path=();overlay=None
+                blocked_scan=None
             snapshot=self.map_snapshot
             if hits:
                 if overlay is None or overlay[0]!=grid.revision:
@@ -441,6 +447,7 @@ class NavigationPilot(Pilot):
                 why='NO_SAFE_PATH' if not path else decision.reason
                 if why=='LIVE_SCAN_BLOCKS_SEGMENT' and blocked_scan is None:
                     blocked_scan=s['scan_stamp_sim_s']
+                    blocked_target=path[active]
                 self.transition('HOLD',why,s)
                 desired=(0.,0.);command_yaw=self.previous_yaw
                 if time.monotonic()-blocked_since>3:raise RuntimeError('bounded navigation hold: '+why)

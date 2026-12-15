@@ -166,3 +166,16 @@ is to compare synchronized scan endpoints, poses and wall-cell votes at
 these two snapshots. The launch enclosure correction did not resolve this
 interior issue. M02–M15 live rescue trials are outstanding. The 299 passing
 automated checks are separate from flight acceptance.
+
+## 15 December 2026 — First independently accepted M01 rescue flights
+
+| Policy | Maximum displacement | Correct cell | Entered and returned | Evaluator |
+|---|---:|---|---|---|
+| [Frontier](rescue-suite20f.json) | 2.740 m | (8, 0) | Yes | Pass |
+| [V7](rescue-suite21v.json) | 4.020 m | (8, 0) | Yes | Pass |
+
+Both used the GCS start and live SLAM in rescue-v3. Suite19f and suite20v
+failed before these respective passes. V7 gained a branch-local hover
+preference after suite20v. Its next initial target remained near 0.88 m.
+One accepted trial per policy does not demonstrate repeatability. Neither
+trial proves full maze coverage or physical flight readiness. Phase 6 is open.

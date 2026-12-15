@@ -33,3 +33,13 @@ class ObstacleTests(unittest.TestCase):
         self.state['scan']['mount_xy'][0] = .2
         with self.assertRaises(ValueError):
             scan_hits(self.state)
+
+    def test_fresh_scan_confirms_only_hits_in_stopped_sweep(self):
+        from navigation.obstacles import blocking_hits
+        self.state['scan'].update(angle_increment=math.pi/2, ranges=[.67,.49,None,None])
+        self.assertEqual(blocking_hits(self.state,(1.,2.),.413),[(1.,1.67)])
+        self.state['scan']['ranges'][0] = None
+        self.assertEqual(blocking_hits(self.state,(1.,2.),.413),[])
+        self.assertEqual(blocking_hits(self.state,(1.,1.),.413),[])
+        self.state['scan']['ranges'][1] = .39
+        self.assertEqual(len(blocking_hits(self.state,(1.,1.),.413)),1)

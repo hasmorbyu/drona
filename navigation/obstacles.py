@@ -34,3 +34,17 @@ def add_obstacles(base, hits):
     updated = Grid.from_snapshot(snapshot)
     snapshot['revision'] = updated.revision
     return updated, snapshot
+
+
+def blocking_hits(state, target, radius):
+    """Recheck the stopped vehicle's intended sweep on a fresh scan."""
+    x, y = state['map_pose'][:2]
+    dx, dy = target[0]-x, target[1]-y
+    length_sq = dx*dx + dy*dy
+    result = []
+    for a, b in scan_hits(state):
+        t = ((a-x)*dx + (b-y)*dy)/length_sq if length_sq else 0.
+        t = min(1., max(0., t))
+        if math.hypot(a-x-t*dx, b-y-t*dy) <= radius:
+            result.append((a, b))
+    return result

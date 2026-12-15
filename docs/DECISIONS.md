@@ -264,3 +264,13 @@ wall seconds. Request current estimator flags at 4 Hz from the SITL build
 instead of 1 Hz. Retain the watchdog and immediate source/fault publication.
 The GCS test operator may retry an explicitly rejected Start only after a
 fresh ready observation, and still requires rejection of duplicate Start.
+
+## 15 December 2026 — Rescue doorway traversal
+
+Suite19f stopped near a doorway. Its 94.1 s scan produced 480 local hits,
+none intersecting the remaining direct sweep at the reserved radius. Rescue
+flights now confirm the blockage after braking before persisting hits in
+the per-goal overlay. Raw scan safety runs every tick. SLAM cells remain
+unchanged. Missions can choose up to 1.6 m on a fully checked segment.
+V7 prefers 8 cm additional hover room within each branch when available.
+This preference does not authorize motion or replace the planner.

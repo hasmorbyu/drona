@@ -23,6 +23,15 @@ class ExplorationFixtures(unittest.TestCase):
         self.assertTrue(grid.segment_clear((1.,1.),decision.goal.xy,.46))
         self.assertEqual(decision.goal.revision, grid.revision)
 
+    def test_v7_prefers_room_to_hover_within_the_same_branch(self):
+        policy = V7()
+        policy.view_radius = .46
+        narrow = Viewpoint((1.,1.4),0.,10,.47)
+        wide = Viewpoint((1.,1.7),0.,10,.6)
+        straight = Viewpoint((1.2,1.),0.,10,.8)
+        ordered = policy.candidates((1.,1.),0.,sample_grid(),[straight,narrow,wide])
+        self.assertEqual(ordered,[wide,narrow,straight])
+
     def test_v7_turn_does_not_switch_search_mode(self):
         policy = V7()
         grid = sample_grid(False)
@@ -89,6 +98,21 @@ class ExplorationFixtures(unittest.TestCase):
         step=safe_step(grid,start,goal,.46258)
         self.assertGreater(grid.segment_clearance(start,step),.49)
         self.assertLess(math.dist(step,goal),math.dist(start,goal))
+
+    def test_longer_step_still_requires_a_clear_sweep(self):
+        from navigation.exploration import safe_step
+        data = [0]*6400
+        def corridor():
+            return Grid(width=160,height=40,resolution=.025,origin_x=0,
+                        origin_y=0,origin_yaw=0,data=list(data),revision='test')
+        start,goal=(1.,.5),(3.,.5)
+        step=safe_step(corridor(),start,goal,.46258,max_step=1.6)
+        self.assertAlmostEqual(step[0],2.6)
+        data[20*160+90]=100
+        grid=corridor()
+        short=safe_step(grid,start,goal,.46258,max_step=1.6)
+        self.assertLess(short[0],2.)
+        self.assertTrue(grid.segment_clear(start,short,.46258))
 
     def test_closed_map_exhaustion(self):
         self.assertEqual(Frontier().select(sample_grid(False),(1.,1.),0.,.46).status, 'EXHAUSTED')

@@ -130,14 +130,14 @@ def observation_steps(grid, position, radius, history):
                 break
 
 
-def safe_step(grid, start, goal, radius):
+def safe_step(grid, start, goal, radius, *, max_step=.62):
     """Choose a short, visible step with extra headroom near turns."""
     distance = math.dist(start,goal)
     direction = math.atan2(goal[1]-start[1],goal[0]-start[0])
     options = []
     for offset in (0,1,-1,2,-2,3,-3,4,-4,5,-5):
         angle = direction + offset*math.pi/12
-        for length in (min(.62,distance),.45,.30,.20):
+        for length in dict.fromkeys((min(max_step,distance),.62,.45,.30,.20)):
             if length > distance:
                 continue
             xy = start[0]+length*math.cos(angle), start[1]+length*math.sin(angle)
@@ -285,6 +285,7 @@ class V7(Frontier):
         self.active = None
         self.reference_yaw = 0.
         self.last_decision = None
+        self.view_radius = 0.
 
     @staticmethod
     def branch(position, xy, yaw):
@@ -333,6 +334,7 @@ class V7(Frontier):
         # Visited directions remain available for A* backtracking to a
         # remote unresolved branch when preferred goals are unreachable.
         return sorted(options, key=lambda c: (c not in fresh, order.index(self.branch(position,c.xy,reference)),
+                                                       c.clearance < self.view_radius + .08,
                                                        math.dist(position,c.xy),c.xy))
 
     def score(self, candidate, length, radius):
@@ -341,6 +343,7 @@ class V7(Frontier):
 
     def select(self, grid, position, yaw, radius):
         self.position = position
+        self.view_radius = radius
         self.register_node(position,grid,radius)
         return super().select(grid,position,yaw,radius)
 

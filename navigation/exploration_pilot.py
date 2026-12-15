@@ -92,7 +92,10 @@ class ExplorationPilot(NavigationPilot):
             else:
                 # Reobserve before committing to a distant frontier.
                 waypoint = next((pt for pt in goal.path[1:] if math.dist((x,y),pt)>.08),goal.xy)
-                target = safe_step(grid,(x,y),waypoint,self.planning_radius)
+                # Cross a visible constriction without scheduling a hover
+                # in its throat. Every candidate still needs a clear sweep.
+                target = safe_step(grid,(x,y),waypoint,self.planning_radius,
+                                   max_step=1.6 if mission else .62)
                 if target is None:
                     policy.record(goal,False)
                     self.record(event='EXPLORATION_NO_PROGRESS',index=index)

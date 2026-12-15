@@ -159,3 +159,8 @@ Use rescue-v3 and the status publication patch for new paired flights.
 Retain the earlier v2 trials and distinguish simulator geometry fixes from
 policy performance. Full physical entry, correct tags, return and landing
 remain required on each map for both policies.
+
+## 15 December — Live rescue matrix
+
+M01 passed on Frontier suite20f and V7 suite21v. Continue serial, independently
+scored M02–M15 flights. Retain failures as well as passes. See PHASE6_REPORT.md.

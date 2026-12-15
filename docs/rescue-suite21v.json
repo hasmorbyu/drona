@@ -1,0 +1,36 @@
+[
+  {
+    "world": "rescue_m01",
+    "policy": "v7",
+    "run": "suite21v-rescue_m01-v7",
+    "operator": 0,
+    "passed": true,
+    "navigation": true,
+    "errors": [],
+    "failures": [],
+    "final": {
+      "wall_elapsed": 154.74681207899994,
+      "wall_monotonic_s": 8016.481088535,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 56
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 4.02,
+    "expected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "detected_cells": [
+      [
+        8,
+        0
+      ]
+    ]
+  }
+]

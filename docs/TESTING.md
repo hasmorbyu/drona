@@ -221,3 +221,17 @@ using actual collision boxes and 720 rays. The GCS fixture alternates ready
 and unhealthy observations around a rejected Start. Run make check before
 SITL. Inspect the per-run localization/observations.jsonl estimator_sources
 timestamps and mapping-observation/status.json independently of flight pass.
+
+## Serial rescue flights
+
+From the repository root with the existing rescue-v3 arenas, use a new
+label per flight. The following example starts one headless SITL trial.
+
+```bash
+unshare --user --map-root-user --net bash -c 'ip link set lo up && source /opt/ros/lyrical/setup.bash && export ROS_LOG_DIR=$(mktemp -d) && python3 tests/rescue_matrix.py trial01f 1 --policy frontier'
+```
+
+Use a different label with --policy v7 for the other algorithm. Inspect
+evidence/evaluator/phase6/<label>/matrix.json and require passed=true.
+The command exits nonzero for failed trials. Review any interruption
+before starting another flight. Keep evaluator inputs separate from the pilot.
