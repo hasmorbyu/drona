@@ -223,3 +223,13 @@ confirmed tag and marginal next hover can trigger an early return, which
 may leave survivors undiscovered. A timeout triggers a return attempt after
 two consecutive retries. Neither trigger establishes coverage. Independent
 scoring still requires every expected cell. M12 has six simulated survivors.
+
+### M06 paired live acceptance
+
+[The s30 scores](rescue-s30-m06.json) confirm both policies returned
+with cell (5, 0). Maximum displacement was 1.134 m on Frontier and
+2.016 m on V7. A rolling steering point looks up to 14 cm ahead and
+checks a lateral shift of at most 24 mm. Both legs must pass the swept
+footprint check. Each used correction is recorded for independent scoring.
+These runs demonstrate one accepted flight per policy. Earlier failures
+remain relevant to repeatability.

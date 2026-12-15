@@ -23,6 +23,7 @@ from flight_gps_denied import Pilot, Abort, health_error
 from development_interlock import progress_error
 from pymavlink import mavutil
 from navigation.grid import Grid
+from navigation.centring import centred_aim
 from navigation.obstacles import scan_hits, add_obstacles, blocking_hits
 from navigation.vehicle import guarded_radius
 from navigation.guidance import mission_heading_reference
@@ -433,7 +434,14 @@ class NavigationPilot(Pilot):
                                                        timeout_s=.2,prioritize_progress=getattr(self.args,'mission',False)),
                          'start':position,'state':s,'snapshot':snapshot}
             active=min(path_index,len(path)-1) if path else 0
-            direction=(path[active][0]-position[0],path[active][1]-position[1]) if path else (0.,0.)
+            # A rolling steering point is never a new mission goal. The
+            # original leg remains authoritative for progress and arrival.
+            steering_started = time.monotonic()
+            steering = None
+            if path and getattr(self.args,'mission',False):
+                steering = centred_aim(grid,position,path[active],self.planning_radius)
+            aim = steering or (path[active] if path else position)
+            direction = aim[0]-position[0],aim[1]-position[1]
             clearance=grid.clearance(*position)
             direction_odom=tuple(odom_from_map_xy@direction)
             decision=assess(self.safety_state(s,clearance,direction_odom),self.limits)
@@ -448,7 +456,7 @@ class NavigationPilot(Pilot):
                 why='NO_SAFE_PATH' if not path else decision.reason
                 if why=='LIVE_SCAN_BLOCKS_SEGMENT' and blocked_scan is None:
                     blocked_scan=s['scan_stamp_sim_s']
-                    blocked_target=path[active]
+                    blocked_target=aim
                 self.transition('HOLD',why,s)
                 desired=(0.,0.);command_yaw=self.previous_yaw
                 if time.monotonic()-blocked_since>3:raise RuntimeError('bounded navigation hold: '+why)
@@ -457,9 +465,19 @@ class NavigationPilot(Pilot):
             else:
                 self.transition('GO',decision.reason,s)
                 blocked_since=None
-                command=follow_path(path,position,velocity_map,previous_map,dt,clearance,
-                  limits=self.limits,yaw=s['map_pose'][2],target_yaw=target_heading,path_index=path_index,speed_limit_m_s=decision.speed_limit_m_s)
-                path_index=command.path_index
+                if steering is not None:
+                    from navigation.planner import PlanResult
+                    leg = (position,steering,path[active])
+                    segments = list(zip(leg,leg[1:]))
+                    result = PlanResult('SUCCESS',leg,grid.revision,
+                        sum(math.dist(a,b) for a,b in segments),
+                        min(grid.segment_clearance(a,b) for a,b in segments),
+                        0,time.monotonic()-steering_started,'centred approach to active waypoint')
+                    self.plan_event(result,position,path[active],s,revalidated=True,snapshot=snapshot)
+                command=follow_path(leg if steering is not None else path,position,velocity_map,previous_map,dt,clearance,
+                  limits=self.limits,yaw=s['map_pose'][2],target_yaw=target_heading,path_index=1 if steering is not None else path_index,speed_limit_m_s=decision.speed_limit_m_s)
+                if steering is None:
+                    path_index=command.path_index
                 desired=tuple(odom_from_map_xy@command.velocity_xy)
                 # Avoid restarting the yaw ramp at measured heading each
                 # tick when PX4 tracks with a delay. Arrival still uses

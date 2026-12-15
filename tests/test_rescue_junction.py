@@ -49,3 +49,16 @@ class SurveyTests(unittest.TestCase):
         self.assertEqual(choose(.8),(2.1,2.))
         data[40*100+53]=-1
         self.assertEqual(choose(2.),(2.1,2.))
+
+    def test_tight_approach_steers_away_from_either_wall(self):
+        from navigation.centring import centred_aim
+        grid=Grid(width=160,height=40,resolution=.025,origin_x=0,origin_y=0,
+                  origin_yaw=0,data=[0]*6400,revision='corridor')
+        for y in (.475,.525):
+            start,end=(1.,y),(2.,y)
+            point = centred_aim(grid,start,end,.46258)
+            self.assertLess(abs(point[1]-.5),abs(y-.5))
+            self.assertTrue(grid.segment_clear(start,point,.46258))
+            self.assertTrue(grid.segment_clear(point,end,.46258))
+        self.assertIsNone(centred_aim(grid,(1.,.5),(2.,.5),.46258))
+        self.assertIsNone(centred_aim(grid,(1.,.45),(2.,.45),.46258))

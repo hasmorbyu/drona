@@ -1,0 +1,70 @@
+[
+  {
+    "world": "rescue_m06",
+    "policy": "frontier",
+    "run": "s30m6f-rescue_m06-frontier",
+    "operator": 0,
+    "passed": true,
+    "navigation": true,
+    "errors": [],
+    "failures": [],
+    "final": {
+      "wall_elapsed": 95.63106697999956,
+      "wall_monotonic_s": 7243.46467574,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 68
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 1.134,
+    "expected_cells": [
+      [
+        5,
+        0
+      ]
+    ],
+    "detected_cells": [
+      [
+        5,
+        0
+      ]
+    ]
+  },
+  {
+    "world": "rescue_m06",
+    "policy": "v7",
+    "run": "s30m6v-rescue_m06-v7",
+    "operator": 0,
+    "passed": true,
+    "navigation": true,
+    "errors": [],
+    "failures": [],
+    "final": {
+      "wall_elapsed": 133.85953592899932,
+      "wall_monotonic_s": 7460.997492066,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 65
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 2.016,
+    "expected_cells": [
+      [
+        5,
+        0
+      ]
+    ],
+    "detected_cells": [
+      [
+        5,
+        0
+      ]
+    ]
+  }
+]
