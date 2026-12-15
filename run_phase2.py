@@ -243,7 +243,7 @@ def main():
         if args.rescue_demo:
             verdict['scope']='Phase 5 offline camera and return trial'
             start('rescue-observer',overlay_command([sys.executable,'navigation/rescue_observer.py',
-                  '--output',output/'rescue','--scoring-origin','0','0']))
+                  '--output',output/'rescue','--scoring-origin','0','0'] + (['--calibrated-garments'] if args.world in RESCUE_WORLDS else [])))
             start('rescue-monitor',[sys.executable,'infra/rescue_monitor.py',
                   '--navigation',output/'navigation-observation','--rescue',output/'rescue']+(['--control',output/'gcs'] if args.gcs else []))
         navigation_command = None
@@ -256,7 +256,7 @@ def main():
             if args.rescue_demo:
                 navigation_command.append('--rescue-demo')
                 if args.world in RESCUE_WORLDS:
-                    navigation_command.append('--mission')
+                    navigation_command.extend(['--mission','--supervisor-pid',str(os.getpid())])
             if args.exploration_policy:
                 navigation_command.extend(('--exploration-policy',args.exploration_policy))
         if args.execute_development_flight:

@@ -31,6 +31,7 @@ def main():
             params['slam_toolbox']['ros__parameters'].update(
                 resolution=.024, minimum_time_interval=.15, map_update_interval=.5,
                 correlation_search_space_smear_deviation=.025,
+                transform_publish_period=.02,
                 # Similar corridor scans several metres apart alias in
                 # the default 8 m loop window. Keep local revisits only.
                 loop_search_maximum_distance=.75,

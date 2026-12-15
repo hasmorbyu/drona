@@ -43,7 +43,36 @@ s={'clock_sim_s':10.,'wall_monotonic_s':100.,'odom_stamp_sim_s':10.,
 for name in ('odom','map','tf','scan','health'):
  s[name+'_stamp_sim_s']=10.;s[name+'_receipt_wall_s']=100.
 with patch.object(m.mavutil,'mavlink_connection',side_effect=AssertionError('fixture must never connect')):
- if case=='slot':
+ if case=='stop-plan':
+  p.planning_radius=.463
+  p.plan_event=lambda result,*a,**kw:records.append(dict(event='plan',result=result))
+  p.args=N(mission=True)
+  grid=m.Grid(width=40,height=40,resolution=.05,origin_x=0,origin_y=0,origin_yaw=0,
+              data=[0]*1600,revision='test')
+  assert p.control_dt(dict(clock_sim_s=5.,odom_stamp_sim_s=5.001)) is None
+  assert p.control_dt(dict(clock_sim_s=5.,odom_stamp_sim_s=5.))==.04
+  p.braking_segment(grid,(1.,1.),(.3,0.),{},None)
+  assert records[0]['event']=='plan'
+  assert math.isclose(records[0]['result'].path[-1][0],1.21)
+  p.braking_segment(grid,(1.5,1.),(.3,0.),{},None)
+  assert records[-1]['event']=='BRAKING_SEGMENT_BLOCKED'
+  assert sum(r['event']=='plan' for r in records)==1
+  print(json.dumps({'pass':True}))
+ elif case=='lost-supervisor':
+  p.supervisor_pid=123
+  p.phase='navigate'
+  p.cleaning=False
+  with patch.object(m.os,'getppid',return_value=124):
+   try:p.pump(.01)
+   except m.Abort as e:assert 'supervisor' in str(e)
+   else:raise AssertionError('orphaned pilot')
+   p.phase='land'
+   p.last_heartbeat_poll=m.time.monotonic()
+   with patch.object(m.Pilot,'pump') as pump:
+    p.pump(.01)
+    pump.assert_called_once()
+  print(json.dumps({'pass':True}))
+ elif case=='slot':
   with tempfile.TemporaryDirectory() as tmp:
    root=Path(tmp)
    p.grid=None
@@ -309,6 +338,8 @@ class AdapterFixtures(unittest.TestCase):
     def test_map_rotation_to_continuous_odom_velocity(self):self.check_case('map-odom-rotation')
     def test_tilted_map_preserves_fixed_odom_altitude(self):self.check_case('tilted-map-odom-rotation')
     def test_slow_hover_and_stalled_or_reversed_clocks(self):self.check_case('slow-hover')
+    def test_stopping_route_and_clock_order(self):self.check_case('stop-plan')
+    def test_lost_supervisor_aborts_but_allows_landing(self):self.check_case('lost-supervisor')
     def test_map_slot_during_publication_and_tampering(self):self.check_case('slot')
     def test_bounded_telemetry_drain(self):self.check_case('queued-flow')
     def test_camera_duplicate_reversal_and_staleness(self):self.check_case('camera-stamps')

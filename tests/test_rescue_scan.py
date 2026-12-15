@@ -20,3 +20,32 @@ class ScanFilterTests(unittest.TestCase):
     def test_invalid_neighbour_prevents_smoothing(self):
         raw = [1, math.nan, 1, .98, 1, 1, 1]
         self.assertEqual(denoise(raw, .12, 12)[3], .98)
+
+class WallFitTests(unittest.TestCase):
+    def test_oblique_wall_with_central_noise(self):
+        from mapping.scan_filter import wall_returns
+        step = 2*math.pi/719
+        raw = [.7/math.cos(.75+j*step) for j in range(-8,9)]
+        expected = raw[8]
+        raw[8] -= .025
+        self.assertAlmostEqual(wall_returns(raw,.12,12,step)[8],expected)
+        self.assertAlmostEqual(raw[8],expected-.025)
+
+    def test_near_object_and_missing_returns_preserved(self):
+        from mapping.scan_filter import wall_returns
+        for value in (.25,.91,math.inf,0):
+            raw = [1.]*8+[value]+[1.]*8
+            self.assertEqual(wall_returns(raw,.12,12,.009)[8],value)
+
+    def test_flat_wall_noise_and_working_range(self):
+        from mapping.scan_filter import wall_returns
+        import random
+        rng=random.Random(41)
+        step=2*math.pi/719
+        wall=[.5/math.cos(j*step) for j in range(-55,56)]
+        raw=[v+rng.gauss(0,.02) for v in wall]
+        fit=wall_returns(raw,.12,12,step)
+        def error(scan):
+            return sum((a-b)**2 for a,b in zip(scan,wall))
+        self.assertLess(error(fit),error(raw))
+        self.assertEqual(len(fit),len(raw))

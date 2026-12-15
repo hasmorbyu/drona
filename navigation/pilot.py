@@ -10,6 +10,7 @@ from dataclasses import asdict
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import signal
 import sys
@@ -67,6 +68,9 @@ class NavigationPilot(Pilot):
         self.executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix="drona-plan")
 
     def pump(self,seconds):
+        supervisor=getattr(self,'supervisor_pid',None)
+        if supervisor and not self.cleaning and self.phase!='land' and os.getppid()!=supervisor:
+            raise Abort('navigation supervisor lost')
         # HEARTBEAT is fixed at1Hz in pinned PX4 and has no source timestamp.
         # Standard REQUEST_MESSAGE obtains an actual firmware response; it does
         # not fabricate state or weaken the unchanged1.5wallsecond watchdog.
@@ -303,14 +307,34 @@ class NavigationPilot(Pilot):
         """Persistent command timing across goals; never invent a fresh dt."""
         now=time.monotonic();clock=s['clock_sim_s']
         if not math.isfinite(clock):raise RuntimeError('invalid control clock')
-        if self.control_wall is None:return .04
+        # Do not issue motion against an odometry sample ahead of /clock.
+        # The normal cadence watchdog still bounds how long we may wait.
+        ahead = s.get('odom_stamp_sim_s',clock)>clock
+        if self.control_wall is None:return None if ahead else .04
         wall_dt=now-self.control_wall
         if not 0<=wall_dt<=.2:raise RuntimeError('navigation wall control cadence/reset')
         if self.control_sim is None:raise RuntimeError('missing previous command clock')
         sim_dt=clock-self.control_sim
         if not 0<=sim_dt<=.2:raise RuntimeError('navigation simulation control cadence/reset')
-        if wall_dt<.035 or sim_dt<=0:return None
+        if ahead or wall_dt<.035 or sim_dt<=0:return None
         return min(wall_dt,sim_dt)
+
+    def braking_segment(self,grid,position,velocity,state,snapshot):
+        """Check the predicted stopping segment when a route disappears."""
+        from navigation.safety import stopping_distance
+        speed=math.hypot(*velocity)
+        if speed<=1e-9:
+            return
+        scale=stopping_distance(speed,self.limits)/speed
+        end=tuple(float(x+v*scale) for x,v in zip(position,velocity))
+        # A bend cannot substitute for a straight-line braking manoeuvre.
+        if not grid.segment_clear(position,end,self.planning_radius):
+            self.record(event='BRAKING_SEGMENT_BLOCKED',map_revision=grid.revision)
+            return
+        result=plan(grid,position,end,self.planning_radius,timeout_s=.02)
+        if result.status=='SUCCESS' and len(result.path)==2:
+            self.plan_event(result,position,end,state,snapshot=snapshot)
+            self.record(event='BRAKING_SEGMENT',map_revision=grid.revision,end=end)
 
     def navigate_goal(self,index,goal,target,target_heading,z):
         deadline=time.monotonic()+goal.get('timeout_s',60.)
@@ -385,6 +409,9 @@ class NavigationPilot(Pilot):
             # Map updates revalidate the entire remaining route against actual
             # current occupancy. Only valid routes retain control authority.
             if path and revision!=grid.revision:
+                if (getattr(self.args,'mission',False) and getattr(self,'confirmed_tags',())
+                        and hasattr(self,'clear_revisions') and goal['goal_id']!='return-entry'):
+                    self.observe_openings(grid)
                 remaining=(position,*path[min(path_index,len(path)-1):])
                 if all(grid.segment_clear(a,b,self.planning_radius) for a,b in zip(remaining,remaining[1:])):
                     from navigation.planner import PlanResult
@@ -417,6 +444,8 @@ class NavigationPilot(Pilot):
                 self.transition('HOLD',why,s)
                 desired=(0.,0.);command_yaw=self.previous_yaw
                 if time.monotonic()-blocked_since>3:raise RuntimeError('bounded navigation hold: '+why)
+                if not path and getattr(self.args,'mission',False):
+                    self.braking_segment(grid,position,previous_map,s,snapshot)
             else:
                 self.transition('GO',decision.reason,s)
                 blocked_since=None
@@ -452,6 +481,7 @@ def main():
     for name in ['launch','output','mapping-health','sensor-health','observations','goals']:p.add_argument('--'+name,type=Path,required=True)
     p.add_argument('--execute-sitl-navigation',action='store_true',required=True)
     p.add_argument('--mission',action='store_true')
+    p.add_argument('--supervisor-pid',type=int)
     p.add_argument('--rescue-demo',action='store_true')
     p.add_argument('--exploration-policy',choices=('frontier','v7'))
     a=p.parse_args()
@@ -469,7 +499,10 @@ def main():
         if a.rescue_demo:
             from navigation.return_pilot import ReturnPilot
             pilot_type=ReturnPilot
+    if a.mission and a.supervisor_pid!=os.getppid():
+        p.error('mission requires a live supervisor')
     pilot=pilot_type(a)
+    pilot.supervisor_pid=a.supervisor_pid
     pilot.drain_navigation_queue=bool(a.exploration_policy)
     def stop(signum,frame):
         if not pilot.cleaning:raise Abort(signal.Signals(signum).name)

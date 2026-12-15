@@ -10,6 +10,7 @@ class Detection:
     bearing_rad: float
     confidence: float
     appearance: int = 0
+    bounds: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -82,12 +83,69 @@ def dummy_bearings(image_rgb, focal_x, centre_x):
         mask = cv2.inRange(hue, (lower, 160, 90), (upper, 255, 255))
         count, _, stats, centres = cv2.connectedComponentsWithStats(mask)
         for i in range(1,count):
-            _,_,width,height,area = stats[i]
+            left,top,width,height,area = map(int,stats[i])
+            if (left<=1 or top<=1 or left+width>=image.shape[1]-1
+                    or top+height>=image.shape[0]-1):
+                continue
             if width >= 5 and height >= 10 and area >= 70 and height/width >= 1.1:
                 focal_offset = centre_x-float(centres[i,0])
                 detections.append(Detection(math.atan2(focal_offset,focal_x),
-                                            min(1., .65+area/1200),appearance))
+                                            min(1., .65+area/1200),appearance,(left,top,width,height,area)))
     return detections
+
+
+class GarmentTracker:
+    """Calibrated simulator torso geometry, independent of target locations."""
+    def __init__(self, origin):
+        self.origin = origin
+        self.groups = []
+
+    def observe(self, position, rotation, k, detection):
+        import numpy as np
+        left,top,width,height,area = detection.bounds
+        # Reject fragments and implausible silhouettes. The simulated
+        # garment is 0.60 m tall on a 0.28 m square torso.
+        if (height < 45 or not 1.22 <= height/width <= 2.65
+                or area < .65*height*width or detection.confidence < .85):
+            return
+        u = (left+width/2-k[2])/k[0]
+        upper,lower = [rotation @ np.array([u,(v-k[5])/k[4],1.])
+                       for v in (top,top+height)]
+        a,b = (math.hypot(*r[:2]) for r in (upper,lower))
+        if min(a,b) < .1:
+            return
+        slope = upper[2]/a-lower[2]/b
+        if not math.isfinite(slope) or slope <= 0:
+            return
+        distance = .60/slope+.14
+        if not .6 <= distance <= 10:
+            return
+        direction = upper[:2]/a+lower[:2]/b
+        norm = math.hypot(*direction)
+        if norm < 1.9:
+            return
+        xy = tuple(float(p+d*distance/norm) for p,d in zip(position,direction))
+        if not all(map(math.isfinite,xy)):
+            return
+        matches = [points for colour,points in self.groups
+                   if colour == detection.appearance and math.dist(points[0][1],xy)<.42]
+        if not matches and len(self.groups)<24:
+            self.groups.append((detection.appearance,[(position,xy)]))
+        elif len(matches)==1 and len(matches[0])<64:
+            if all(math.dist(position,p)>=.12 for p,_ in matches[0]):
+                matches[0].append((position,xy))
+
+    def tags(self):
+        from statistics import median
+        result = []
+        for _,points in self.groups:
+            xy = tuple(median(axis) for axis in zip(*(p for _,p in points)))
+            cell = tuple(math.floor(v-o) for v,o in zip(xy,self.origin))
+            support = sum(math.dist(xy,p)<.25 and
+                          tuple(math.floor(v-o) for v,o in zip(p,self.origin))==cell
+                          for _,p in points)
+            result.append(Tag(cell,xy,support))
+        return result
 
 
 @dataclass(frozen=True)

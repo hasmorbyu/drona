@@ -18,15 +18,15 @@ from tf2_ros import Buffer, TransformException, TransformListener
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from localization.frames import quaternion_matrix_wxyz
 from navigation.observe import atomic, stamp_s
-from navigation.rescue import Detection, LandmarkTracker, dummy_bearings
+from navigation.rescue import Detection, LandmarkTracker, GarmentTracker, dummy_bearings
 
 
 class RescueObserver(Node):
-    def __init__(self, output, scoring_origin):
+    def __init__(self, output, scoring_origin, calibrated=False):
         super().__init__('drona_rescue_observer',
                          parameter_overrides=[Parameter('use_sim_time',value=True)])
         self.output = output
-        self.tracker = LandmarkTracker(scoring_origin)
+        self.tracker = (GarmentTracker if calibrated else LandmarkTracker)(scoring_origin)
         self.calibration = None
         self.last_stamp = None
         self.pending = None
@@ -84,6 +84,10 @@ class RescueObserver(Node):
             q = pose.rotation
             rotation = quaternion_matrix_wxyz([q.w,q.x,q.y,q.z])
             for detection in dummy_bearings(rgb,info.k[0],info.k[2]):
+                if isinstance(self.tracker,GarmentTracker):
+                    self.tracker.observe((pose.translation.x,pose.translation.y),
+                                         rotation,info.k,detection)
+                    continue
                 b = detection.bearing_rad
                 ray = rotation@[-math.sin(b),0.,math.cos(b)]
                 if math.hypot(*ray[:2]) > .5:
@@ -106,6 +110,7 @@ class RescueObserver(Node):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--calibrated-garments',action='store_true')
     p.add_argument('--scoring-origin',type=float,nargs=2,required=True,
                    help='Public competition grid origin in map metres')
     a = p.parse_args()
@@ -113,7 +118,7 @@ def main():
         p.error('finite grid origin and fresh observer output required')
     a.output.mkdir(parents=True)
     rclpy.init()
-    node = RescueObserver(a.output,tuple(a.scoring_origin))
+    node = RescueObserver(a.output,tuple(a.scoring_origin),a.calibrated_garments)
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:

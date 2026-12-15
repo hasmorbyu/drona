@@ -87,6 +87,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('label')
     parser.add_argument('numbers',type=int,nargs='+',choices=range(1,16))
+    parser.add_argument('--policy',choices=('frontier','v7'),help='single-policy diagnostic run')
     args=parser.parse_args()
     if not args.label.replace('-','').isalnum():parser.error('invalid label')
     output=ROOT/'evidence/evaluator/phase6'/args.label
@@ -94,7 +95,7 @@ def main():
     rows=[]
     for number in args.numbers:
         world=f'rescue_m{number:02d}'
-        for policy in ('frontier','v7'):
+        for policy in ((args.policy,) if args.policy else ('frontier','v7')):
             run=ROOT/'evidence/phase6'/f'{args.label}-{world}-{policy}'
             if run.exists() or (ROOT/'evidence/evaluator/phase3'/run.name).exists():
                 raise SystemExit('Run name already in use')

@@ -2,7 +2,7 @@
 import math
 import time
 
-from navigation.exploration import Frontier, V7, safe_step
+from navigation.exploration import Frontier, V7, safe_step, unresolved_opening
 from navigation.guidance import limit_velocity
 from navigation.pilot import NavigationPilot
 from navigation.safety import assess
@@ -10,6 +10,14 @@ from navigation.safety import assess
 
 class ExplorationPilot(NavigationPilot):
     success_marker = 'PASS_PHASE4_EXPLORATION_COMPONENT'
+
+    def observe_openings(self,grid):
+        if self.clear_revisions and grid.revision==self.clear_revisions[-1]:
+            return
+        if unresolved_opening(grid,self.planning_radius):
+            self.clear_revisions.clear()
+        else:
+            self.clear_revisions=(self.clear_revisions+[grid.revision])[-2:]
 
     def execute_targets(self,goals,targets,z):
         if any(goal.get('xy_m') != [0,0] for goal,_,_ in targets):
@@ -19,6 +27,7 @@ class ExplorationPilot(NavigationPilot):
         mission = getattr(self.args,'mission',False)
         self.authority_until = time.monotonic()+(320 if mission else 230)
         self.next_index = len(targets)
+        self.clear_revisions = []
         scans = completed = rejected = retries = 0
         for index in range(40 if mission else 9):
             if mission:
@@ -34,6 +43,12 @@ class ExplorationPilot(NavigationPilot):
             observation = self.observation()
             grid = self.current_grid(observation)
             x,y,yaw = observation['map_pose']
+            if mission and completed and self.confirmed_tags:
+                self.observe_openings(grid)
+                if len(self.clear_revisions)>=2:
+                    self.record(event='RETURN_TRIGGER',reason='confirmed tags and no remaining doorway-sized frontier',
+                                checked_maps=self.clear_revisions)
+                    return
             worker = self.executor.submit(policy.select,grid,(x,y),yaw,self.planning_radius)
             deadline = time.monotonic()+2.
             # Stay in the shared odom command loop while policy work runs.
@@ -92,7 +107,24 @@ class ExplorationPilot(NavigationPilot):
                         goal_id=request['goal_id'],index=ordinal,target_map_xy_m=request['xy_m'],
                         xy_m=request['xy_m'],frame='map',goal_map_revision=grid.revision)
             try:
-                self.navigate_goal(ordinal,request,target,heading,z)
+                started=time.monotonic()
+                try:
+                    self.navigate_goal(ordinal,request,target,heading,z)
+                except RuntimeError as blocked:
+                    if not mission or str(blocked)!='bounded navigation hold: NO_SAFE_PATH':
+                        raise
+                    state=self.observation()
+                    position=tuple(state['map_pose'][:2])
+                    current=self.current_grid(state)
+                    remaining=request['timeout_s']-(time.monotonic()-started)
+                    if (remaining<2 or math.hypot(*self.previous_velocity)>.001
+                            or math.hypot(*state['odom_velocity'][:2])>.04
+                            or not current.segment_clear(position,target,self.planning_radius)):
+                        raise
+                    # Reacquire the same target only if a fresh map now
+                    # certifies the entire step. Keep the original deadline.
+                    self.record(event='EXPLORATION_REACQUIRED',goal_id=request['goal_id'])
+                    self.navigate_goal(ordinal,dict(request,timeout_s=remaining),target,heading,z)
             except RuntimeError as error:
                 if str(error) != 'bounded navigation hold: NO_SAFE_PATH' or rejected >= 2:
                     raise

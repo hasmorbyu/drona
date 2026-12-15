@@ -348,3 +348,17 @@ class V7(Frontier):
         super().record(goal,reached)
         if reached and self.active is not None:
             self.nodes[self.active].visited.add(self.branch(self.position,goal.xy,self.reference_yaw))
+
+
+def unresolved_opening(grid, radius):
+    """A conservative size test on connected free/unknown boundaries.
+
+    A gap whose entire bounding box is narrower than the swept diameter
+    cannot be an opening on its own. This is a return heuristic, never
+    clearance authority or a declaration that the arena is fully mapped.
+    """
+    for cluster in frontier_clusters(grid):
+        xs,ys = zip(*cluster)
+        if grid.resolution*math.hypot(max(xs)-min(xs)+1,max(ys)-min(ys)+1) >= 2*radius:
+            return True
+    return False

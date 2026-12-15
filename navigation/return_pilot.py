@@ -15,6 +15,7 @@ class ReturnPilot(ExplorationPilot):
         now = self.observation()['clock_sim_s']
         if not 0 <= now-data['stamp_sim_s'] <= 1.:
             raise RuntimeError('camera observations unavailable or stale')
+        self.confirmed_tags = tuple(sorted(tuple(t['grid_box']) for t in data['tags'] if t['observations']>=5))
         previous = getattr(self,'last_camera_stamp',None)
         if previous is not None:
             if data['stamp_sim_s'] < previous:

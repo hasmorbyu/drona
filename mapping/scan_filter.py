@@ -1,5 +1,6 @@
 """Denoise locally continuous returns for SLAM only. Safety retains raw scans."""
 from statistics import median
+import math
 
 
 def denoise(ranges, low, high):
@@ -16,6 +17,37 @@ def denoise(ranges, low, high):
     return result
 
 
+def wall_returns(ranges, low, high, increment):
+    """Estimate the central ray of a locally continuous planar surface.
+
+    On a straight wall r(theta) = d / cos(theta-normal). Symmetric
+    inverse-range pairs cancel the unknown wall angle. Require support
+    on both sides and retain discontinuities and isolated close objects.
+    """
+    result = denoise(ranges, low, high)
+    half = 8
+    weights = [2*math.cos(j*increment) for j in range(1,half+1)]
+    for i in range(half, len(ranges)-half):
+        centre = ranges[i]
+        if not low <= centre <= min(high,2.5):
+            continue
+        estimates = []
+        for j, weight in enumerate(weights,1):
+            a,b = ranges[i-j],ranges[i+j]
+            if not (low <= a <= high and low <= b <= high):
+                break
+            if max(abs(a-centre),abs(b-centre)) > .16:
+                break
+            estimates.append(weight*a*b/(a+b))
+        if len(estimates) != half:
+            continue
+        fit = median(estimates)
+        if (abs(centre-fit) <= .04 and max(abs(x-fit) for x in estimates) <= .045
+                and abs(median(estimates[:4])-median(estimates[4:])) <= .025):
+            result[i] = fit
+    return result
+
+
 def main():
     import rclpy
     from rclpy.qos import qos_profile_sensor_data
@@ -26,7 +58,7 @@ def main():
     publisher = node.create_publisher(LaserScan, '/drona/mapping/scan', 5)
 
     def callback(scan):
-        scan.ranges = denoise(scan.ranges, scan.range_min, scan.range_max)
+        scan.ranges = wall_returns(scan.ranges, scan.range_min, scan.range_max, scan.angle_increment)
         publisher.publish(scan)
 
     node.create_subscription(LaserScan, '/drona/sensors/lidar', callback, qos_profile_sensor_data)
