@@ -1686,5 +1686,193 @@
     "returned": false,
     "max_displacement_m": 2.805,
     "sources_sha256": "ffb0c5e16e1f0647f8b7cf5cd9e16945921889840422c59cd302c8481b8863ed"
+  },
+  {
+    "world": "rescue_m11",
+    "policy": "frontier",
+    "run": "s31m11f-rescue_m11-frontier",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached",
+      "no_emergency_command_step_in_normal_flight",
+      "camera_updates",
+      "entry_return"
+    ],
+    "final": {
+      "wall_elapsed": 63.58791427899996,
+      "wall_monotonic_s": 11906.624439905,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "navigation safety: OPTICAL_FLOW_UNUSABLE",
+      "landing_disarm_verified": true,
+      "battery_percent": 63
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 0.47,
+    "sources_sha256": "0afba019e0ae1dad957c3f4bca6173dcb6539398aa3076a6c9e937297d9fb02e"
+  },
+  {
+    "world": "rescue_m11",
+    "policy": "v7",
+    "run": "s31m11v-rescue_m11-v7",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [],
+    "failures": [
+      "all_goals_physically_reached",
+      "commands_have_valid_plan"
+    ],
+    "final": {
+      "wall_elapsed": 179.1349013449999,
+      "wall_monotonic_s": 12110.172129529,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 66
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 5.689,
+    "sources_sha256": "0afba019e0ae1dad957c3f4bca6173dcb6539398aa3076a6c9e937297d9fb02e"
+  },
+  {
+    "world": "rescue_m14",
+    "policy": "frontier",
+    "run": "s31m14f-rescue_m14-frontier",
+    "operator": 0,
+    "passed": true,
+    "navigation": true,
+    "errors": [],
+    "failures": [],
+    "final": {
+      "wall_elapsed": 371.56875275200036,
+      "wall_monotonic_s": 12529.197744083,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 61
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 7.724,
+    "expected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "detected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "sources_sha256": "0afba019e0ae1dad957c3f4bca6173dcb6539398aa3076a6c9e937297d9fb02e"
+  },
+  {
+    "world": "rescue_m14",
+    "policy": "v7",
+    "run": "s31m14v-rescue_m14-v7",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached"
+    ],
+    "final": {
+      "wall_elapsed": 141.2272518660011,
+      "wall_monotonic_s": 12897.612577225,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "bounded navigation hold: NO_SAFE_PATH",
+      "landing_disarm_verified": true,
+      "battery_percent": 63
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 2.291,
+    "sources_sha256": "d0f3acab8c11b2d935d0fa6dbe9b00708815ed12bdd95adc51ae47be5c1ed366"
+  },
+  {
+    "world": "rescue_m07",
+    "policy": "frontier",
+    "run": "s31m7f-rescue_m07-frontier",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached",
+      "commands_have_valid_plan",
+      "command_gap_bounded",
+      "no_emergency_command_step_in_normal_flight"
+    ],
+    "final": {
+      "wall_elapsed": 406.23002833600003,
+      "wall_monotonic_s": 13373.652389998,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "navigation live state unhealthy: ['map->odom source scan stale/unaligned']",
+      "landing_disarm_verified": true,
+      "battery_percent": 62
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 7.783,
+    "sources_sha256": "d0f3acab8c11b2d935d0fa6dbe9b00708815ed12bdd95adc51ae47be5c1ed366"
+  },
+  {
+    "world": "rescue_m07",
+    "policy": "v7",
+    "run": "s31m7v-rescue_m07-v7",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached",
+      "entry_return"
+    ],
+    "final": {
+      "wall_elapsed": 173.90148438799952,
+      "wall_monotonic_s": 13832.435137652,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "bounded navigation hold: NO_SAFE_PATH",
+      "landing_disarm_verified": true,
+      "battery_percent": 69
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 2.404,
+    "sources_sha256": "d0bcf6ae5a9f6f445b34c1b813d3b6dbc0a9f51b98294086e00b0b79cc49706d"
   }
 ]

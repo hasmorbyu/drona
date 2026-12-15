@@ -184,14 +184,17 @@ def crossing_endpoint(grid, start, target, radius, envelope):
     centre,limit = envelope
     dx,dy = (target[0]-start[0])/distance,(target[1]-start[1])/distance
     # No turn or unknown space is inferred beyond the requested viewpoint.
-    for extra in (.2,.4,.6,.8,1.):
-        if distance+extra > 1.65:
+    # A short step can end inside a passage. Look for room on the far
+    # side, checking every complete sweep from the actual position.
+    for extra in (.2,.4,.6,.8,1.,1.2,1.4):
+        if distance+extra > 2.7:
             break
-        end = target[0]+dx*extra,target[1]+dy*extra
-        if math.dist(centre,end) > limit or not grid.segment_clear(start,end,radius):
-            break
-        if grid.clearance(*end) >= radius+.07:
-            return end
+        x,y = target[0]+dx*extra,target[1]+dy*extra
+        for shift in (0.,.012,-.012,.024,-.024,.036,-.036):
+            end = x-dy*shift,y+dx*shift
+            if (math.dist(centre,end) <= limit and grid.clearance(*end) >= radius+.07
+                    and grid.segment_clear(start,end,radius)):
+                return end
     return target
 
 

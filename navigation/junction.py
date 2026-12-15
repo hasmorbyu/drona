@@ -34,7 +34,7 @@ class JunctionSurvey:
         for side, bearing in side_views(grid,position,axis):
             if any(s == side and math.dist(old,position) < 1.6 for s,old in self.visited):
                 continue
-            for step in (.72,-.72,.60,-.60):
+            for step in (1.2,.96,.72,.60,-1.2,-.96,-.72,-.60):
                 target = (position[0]+step*math.cos(axis), position[1]+step*math.sin(axis))
                 if (math.dist(target,home) <= limit and grid.clearance(*target)>radius+.045
                         and grid.segment_clear(position,target,radius)):

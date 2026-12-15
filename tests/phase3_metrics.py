@@ -112,14 +112,26 @@ def checked_map(snapshot):
 
 def path_clearance(snapshot, path):
     """Independently bound every swept segment against unknown/occupied/boundary."""
-    origin, transform, extent, lows, highs = checked_map(snapshot)
+    return geometry_clearance(checked_map(snapshot),path)
+
+
+def geometry_clearance(geometry,path):
+    origin, transform, extent, lows, highs = geometry
     if not isinstance(path, (list, tuple)) or not path:
         raise ValueError('empty/nonlist path')
     local = [transform.T @ (point(p)-origin) for p in path]
     minimum = math.inf
     for a, b in zip(local, local[1:] or local):
         boundary = float(np.min([*a, *b, *(extent-a), *(extent-b)]))
-        minimum = min(minimum, boundary, segment_box_clearance(a, b, lows, highs))
+        # Outside this rectangle every box is strictly farther than 1 m.
+        # If a nearer box cannot be proven, use the complete set.
+        low, high = np.minimum(a,b)-1., np.maximum(a,b)+1.
+        close = ((highs[:,0] >= low[0]) & (lows[:,0] <= high[0]) &
+                 (highs[:,1] >= low[1]) & (lows[:,1] <= high[1]))
+        distance = segment_box_clearance(a,b,lows[close],highs[close])
+        if distance >= 1.:
+            distance = segment_box_clearance(a,b,lows,highs)
+        minimum = min(minimum,boundary,distance)
     return minimum
 
 
@@ -139,6 +151,7 @@ def map_revision(snapshot):
 def plan_metrics(records, run, guard_radius, criteria):
     plans = [row for row in records if row.get('event') == 'NAV_PLAN']
     details, valid_revisions, durations = [], set(), []
+    last_key = None
     for row in plans:
         detail = {'status': row.get('status'), 'map_revision': row.get('map_revision'), 'pass': False}
         details.append(detail)
@@ -162,13 +175,19 @@ def plan_metrics(records, run, guard_radius, criteria):
             payload = location.read_bytes()
             if hashlib.sha256(payload).hexdigest() != row['map_snapshot_sha256']:
                 raise ValueError('map snapshot hash mismatch')
-            snapshot = json.loads(payload)
-            if snapshot.get('revision') != row['map_revision'] or map_revision(snapshot) != row['map_revision']:
-                raise ValueError('map revision mismatch')
+            # The bytes are re-read and hashed above for every record.
+            # Cache only the most recent verified map, never a plan verdict.
+            key = (row['map_snapshot_sha256'],row['map_revision'])
+            if key != last_key:
+                snapshot = json.loads(payload)
+                if snapshot.get('revision') != row['map_revision'] or map_revision(snapshot) != row['map_revision']:
+                    raise ValueError('map revision mismatch')
+                geometry = checked_map(snapshot)
+                last_key = key
             path = row['path']
             if np.linalg.norm(point(path[0])-point(row['start_map_xy_m'])) > 1e-8 or np.linalg.norm(point(path[-1])-point(row['goal_map_xy_m'])) > 1e-8:
                 raise ValueError('path does not contain exact requested endpoints')
-            minimum = path_clearance(snapshot, path)
+            minimum = geometry_clearance(geometry, path)
             detail.update(independent_minimum_clearance_m=minimum, required_radius_m=radius,
                           map_snapshot_sha256=row['map_snapshot_sha256'])
             detail['pass'] = minimum + 1e-9 >= radius and elapsed <= criteria['max_plan_elapsed_s']+1e-9

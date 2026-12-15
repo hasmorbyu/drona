@@ -249,3 +249,21 @@ M12 found only one of six survivors on each flight. The revised search
 records adjusted stops, retries marginal viewpoints and checks for
 fragmented unknown boundaries beyond existing tags. The preflight,
 navigation, timing and search changes passed 319 automated tests.
+
+## 16 December 2026 — M14 Frontier acceptance
+
+M14 Frontier passed s31m14f, including the correct (8, 0) tag, physical
+return and landing. M14 V7 and both M11 policies cleared their previous
+preflight failures but did not pass the full mission. Together with M07,
+these trials bring the cumulative score to 13/30 before s32.
+
+Earlier M11 V7 chose an observation point with only 0.4795 m clearance.
+On replay the extended crossing found an endpoint with 0.5613 m clearance
+and a swept minimum of 0.4663 m. The survey now considers forward camera
+baselines up to 1.2 m and still rechecks the path after turning.
+
+The independent checker now reuses geometry for consecutive identical
+verified maps and prunes distant boxes only when an exact closer match
+exists. Its plan records matched the original checker exactly for all
+3,208 records from s31m14f, s30m4v and s29m6f, including rejected plans.
+The thresholds and required checks are unchanged.
