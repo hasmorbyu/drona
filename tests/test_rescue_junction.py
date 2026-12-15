@@ -72,3 +72,11 @@ class SurveyTests(unittest.TestCase):
         self.assertEqual(return_stops(grid,visits,start,home,.46),((5.25,1.),home))
         self.assertEqual(return_stops(grid,visits,(4.,1.),home,.46),(home,))
         self.assertEqual(return_stops(grid,[],start,home,.46),(home,))
+
+    def test_sparse_return_visits_split_a_long_clear_leg(self):
+        from navigation.return_route import return_stops
+        grid=Grid(width=100,height=20,resolution=.1,origin_x=0,origin_y=0,
+                  origin_yaw=0,data=[0]*2000,revision='sparse')
+        stop,home=return_stops(grid,[(2.,1.),(8.,1.)],(9.,1.),(1.,1.),.46)
+        self.assertEqual(stop,(5.,1.))
+        self.assertEqual(home,(1.,1.))

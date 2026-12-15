@@ -7,6 +7,8 @@ Uses only the Python standard library in both ROS and isolated PX4 processes.
 """
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field
+from functools import lru_cache
+from navigation.map_rows import encode_cells
 import hashlib
 import json
 import math
@@ -16,6 +18,13 @@ from numbers import Integral, Real
 MAX_CELLS = 250_000
 OCCUPIED_THRESHOLD = 50
 Point = tuple[float, float]
+
+
+@lru_cache(maxsize=1024)
+def _blocked(row):
+    if min(row) < -1 or max(row) > 100:
+        raise ValueError('occupancy values must be integer -1 or 0..100')
+    return tuple(x for x,v in enumerate(row) if v < 0 or v >= OCCUPIED_THRESHOLD)
 
 
 def finite_number(value):
@@ -103,14 +112,11 @@ class Grid:
         values = tuple(self.data)
         # JSON and ROS deliver native ints. Avoid ABC dispatch per cell
         # while preserving Integral support and rejecting booleans.
-        if not all(type(v) is int for v in values):
+        if set(map(type, values)) != {int}:
             if any(not isinstance(v, Integral) or isinstance(v, bool) for v in values):
                 raise ValueError('occupancy values must be integer -1 or 0..100')
             values = tuple(map(int, values))
-        if min(values) < -1 or max(values) > 100:
-            raise ValueError('occupancy values must be integer -1 or 0..100')
-        rows = tuple(tuple(x for x,v in enumerate(values[i:i+self.width])
-                           if v < 0 or v >= OCCUPIED_THRESHOLD)
+        rows = tuple(_blocked(values[i:i+self.width])
                      for i in range(0,len(values),self.width))
         object.__setattr__(self, 'data', values)
         object.__setattr__(self, '_rows', rows)
@@ -118,8 +124,8 @@ class Grid:
         object.__setattr__(self, '_cos', math.cos(self.origin_yaw))
         object.__setattr__(self, '_sin', math.sin(self.origin_yaw))
 
-    @classmethod
-    def from_snapshot(cls, snapshot):
+    @staticmethod
+    def snapshot_geometry(snapshot):
         """Read mapping/monitor.py's live OccupancyGrid JSON schema.
 
         Revision hashes geometry/data, not publication time: identical republished
@@ -139,11 +145,23 @@ class Grid:
             geometry = dict(width=snapshot['width'], height=snapshot['height'],
                             resolution=snapshot['resolution'], origin_x=xyz[0],
                             origin_y=xyz[1], origin_yaw=yaw, data=snapshot['data'])
-            revision = hashlib.sha256(json.dumps(geometry, sort_keys=True, separators=(',', ':'),
-                                                 allow_nan=False).encode()).hexdigest()
-            return cls(**geometry, revision=revision)
+            # Preserve the original sorted JSON hash, including float formatting.
+            metadata = dict(geometry)
+            values = metadata.pop('data')
+            if not isinstance(values, (tuple, list)):
+                raise ValueError('expected occupancy array')
+            cells = encode_cells(values).replace(b',\n', b',')
+            suffix = json.dumps(metadata, sort_keys=True, separators=(',', ':'),
+                                allow_nan=False).encode()[1:]
+            revision = hashlib.sha256(b'{"data":[' + cells + b'],' + suffix).hexdigest()
+            return geometry, revision
         except (KeyError, TypeError, OverflowError) as error:
             raise ValueError('invalid occupancy snapshot: '+str(error)) from error
+
+    @classmethod
+    def from_snapshot(cls, snapshot):
+        geometry, revision = cls.snapshot_geometry(snapshot)
+        return cls(**geometry, revision=revision)
 
     def _local(self, xy):
         x, y = point(xy)

@@ -1874,5 +1874,210 @@
     "returned": false,
     "max_displacement_m": 2.404,
     "sources_sha256": "d0bcf6ae5a9f6f445b34c1b813d3b6dbc0a9f51b98294086e00b0b79cc49706d"
+  },
+  {
+    "world": "rescue_m03",
+    "policy": "frontier",
+    "run": "s32m3f-rescue_m03-frontier",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached",
+      "finite_commands",
+      "commands_have_valid_plan",
+      "entry_return"
+    ],
+    "final": {
+      "wall_elapsed": 159.52095046600152,
+      "wall_monotonic_s": 17380.040890117,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "navigation observation missing/stale",
+      "landing_disarm_verified": true,
+      "battery_percent": 64
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 7.157,
+    "sources_sha256": "83f54bef03b83f97a1b656e48cd147327d6e0e81c0cb5c75f2e2204be8b695aa"
+  },
+  {
+    "world": "rescue_m03",
+    "policy": "v7",
+    "run": "s32m3v-rescue_m03-v7",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [],
+    "failures": [
+      "command_gap_bounded"
+    ],
+    "final": {
+      "wall_elapsed": 296.5592123960014,
+      "wall_monotonic_s": 17705.891703193,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 51
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 7.75,
+    "sources_sha256": "83f54bef03b83f97a1b656e48cd147327d6e0e81c0cb5c75f2e2204be8b695aa"
+  },
+  {
+    "world": "rescue_m03",
+    "policy": "v7",
+    "run": "s33m3v-rescue_m03-v7",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [],
+    "failures": [
+      "command_gap_bounded"
+    ],
+    "final": {
+      "wall_elapsed": 288.4375292620025,
+      "wall_monotonic_s": 20697.360041849,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 62
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 7.7,
+    "sources_sha256": "9caea30bad38b297a968515e41e5fcd55a4229fb84860da864c3eec88e80caf9"
+  },
+  {
+    "world": "rescue_m03",
+    "policy": "frontier",
+    "run": "s33m3f-rescue_m03-frontier",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": "empty/duplicate/malformed goal IDs",
+    "final": {
+      "wall_elapsed": 22.0587990540007,
+      "wall_monotonic_s": 20793.937966562,
+      "phase": "prestream",
+      "result": "FAIL",
+      "reason": "navigation observation missing/stale",
+      "landing_disarm_verified": null,
+      "battery_percent": 100
+    },
+    "expected": 1,
+    "entered": false,
+    "returned": false,
+    "max_displacement_m": 0.0,
+    "sources_sha256": "9caea30bad38b297a968515e41e5fcd55a4229fb84860da864c3eec88e80caf9"
+  },
+  {
+    "world": "rescue_m03",
+    "policy": "frontier",
+    "run": "s34m3f-rescue_m03-frontier",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached",
+      "commands_have_valid_plan",
+      "no_emergency_command_step_in_normal_flight",
+      "entry_return"
+    ],
+    "final": {
+      "wall_elapsed": 252.38755824100008,
+      "wall_monotonic_s": 21135.591186936,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "bounded navigation goal timeout: return-observation",
+      "landing_disarm_verified": true,
+      "battery_percent": 70
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 7.768,
+    "sources_sha256": "4bdd09af41fde19fc0d04f335e88c21e690e06220d9c6fc27ae370a0f9f2feec"
+  },
+  {
+    "world": "rescue_m03",
+    "policy": "v7",
+    "run": "s34m3v-rescue_m03-v7",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached",
+      "entry_return"
+    ],
+    "final": {
+      "wall_elapsed": 90.82927334299893,
+      "wall_monotonic_s": 21282.183550056,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "bounded navigation hold: NO_SAFE_PATH",
+      "landing_disarm_verified": true,
+      "battery_percent": 59
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 2.674,
+    "sources_sha256": "4bdd09af41fde19fc0d04f335e88c21e690e06220d9c6fc27ae370a0f9f2feec"
+  },
+  {
+    "world": "rescue_m03",
+    "policy": "v7",
+    "run": "s35m3v-rescue_m03-v7",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached",
+      "commands_have_valid_plan",
+      "entry_return"
+    ],
+    "final": {
+      "wall_elapsed": 217.46284803600065,
+      "wall_monotonic_s": 21586.643141158,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "bounded navigation hold: NO_SAFE_PATH",
+      "landing_disarm_verified": true,
+      "battery_percent": 74
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 7.729,
+    "sources_sha256": "6f93282ae11ba240f1ebb6e35581c87f7852a72e05fd5ec7dc3d6b26cc97ef09"
   }
 ]

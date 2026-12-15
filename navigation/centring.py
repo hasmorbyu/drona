@@ -9,7 +9,13 @@ def centred_aim(grid, start, goal, radius):
         return None
     dx = (goal[0]-start[0])/length
     dy = (goal[1]-start[1])/length
+    # Begin aligning before the vehicle reaches the narrowest part. The
+    # near sample still controls when clearance is already marginal.
     ahead = min(.14, length/2)
+    farther = min(.26, length*.75)
+    if (grid.clearance(start[0]+dx*farther,start[1]+dy*farther)+.008
+            < grid.clearance(start[0]+dx*ahead,start[1]+dy*ahead)):
+        ahead = farther
     x, y = start[0]+dx*ahead, start[1]+dy*ahead
     base = grid.clearance(x,y)
     if base > radius+.055:

@@ -190,7 +190,7 @@ def crossing_endpoint(grid, start, target, radius, envelope):
         if distance+extra > 2.7:
             break
         x,y = target[0]+dx*extra,target[1]+dy*extra
-        for shift in (0.,.012,-.012,.024,-.024,.036,-.036):
+        for shift in (0.,.012,-.012,.024,-.024,.036,-.036,.048,-.048,.06,-.06,.084,-.084,.108,-.108):
             end = x-dy*shift,y+dx*shift
             if (math.dist(centre,end) <= limit and grid.clearance(*end) >= radius+.07
                     and grid.segment_clear(start,end,radius)):

@@ -23,6 +23,7 @@ from flight_gps_denied import Pilot, Abort, health_error
 from development_interlock import progress_error
 from pymavlink import mavutil
 from navigation.grid import Grid
+from navigation.map_rows import load_map
 from navigation.centring import centred_aim
 from navigation.obstacles import scan_hits, add_obstacles, blocking_hits
 from navigation.vehicle import guarded_radius
@@ -96,7 +97,7 @@ class NavigationPilot(Pilot):
             if 'map_slot' in s and (type(slot) is not int or slot not in (0,1)):
                 raise RuntimeError('invalid map slot')
             name='map.json' if slot is None else f'map-{slot}.json'
-            raw=(self.args.observations/name).read_bytes();m=json.loads(raw)
+            raw=(self.args.observations/name).read_bytes();m=load_map(raw)
             if m.get('revision')!=s['map_revision']:raise RuntimeError('atomic map/state revision convergence pending')
             grid=Grid.from_snapshot(m)
             if grid.revision!=s['map_revision']:raise RuntimeError('map revision does not match geometry')
@@ -417,8 +418,8 @@ class NavigationPilot(Pilot):
                 self.plan_event(result,pending['start'],target,pending['state'],snapshot=pending['snapshot'])
                 if result.status=='SUCCESS':
                     remaining=(position,*result.path[1:])
-                    if all(grid.segment_clear(a,b,self.planning_radius) for a,b in zip(remaining,remaining[1:])):
-                        path=remaining;path_index=1;revision=None
+                    # Force full validation below before granting motion authority.
+                    path=remaining;path_index=1;revision=None
                 pending=None
             if path:
                 active=min(path_index,len(path)-1)
@@ -428,7 +429,7 @@ class NavigationPilot(Pilot):
             # current occupancy. Only valid routes retain control authority.
             if path and revision!=grid.revision:
                 if (getattr(self.args,'mission',False) and getattr(self,'confirmed_tags',())
-                        and hasattr(self,'clear_revisions') and goal['goal_id']!='return-entry'):
+                        and hasattr(self,'clear_revisions') and goal['goal_id'] not in ('return-entry','return-observation')):
                     self.observe_openings(grid)
                 remaining=(position,*path[min(path_index,len(path)-1):])
                 if all(grid.segment_clear(a,b,self.planning_radius) for a,b in zip(remaining,remaining[1:])):
@@ -509,7 +510,8 @@ class NavigationPilot(Pilot):
             if settled_since is not None and time.monotonic()-settled_since>=.5:
                 self.record(event='NAV_GOAL_REACHED',goal_id=goal['goal_id'],index=index,source_sim_s=s['odom_stamp_sim_s'],
                   target_map_xy_m=list(target),actual_map_xy_m=list(position),actual_odom_xy_m=s['odom_position'][:2]);return
-            self.pump(.04)
+            # Leave more time for map changes and full route validation.
+            self.pump(.025 if getattr(self.args,'mission',False) else .04)
         raise RuntimeError('bounded navigation goal timeout: '+goal['goal_id'])
 
 

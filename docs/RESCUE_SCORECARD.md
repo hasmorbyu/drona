@@ -10,7 +10,7 @@ Local flight logs are under `evidence/phase6/<run>`. Independent reports are und
 |---|---|---|
 | M01 | Passed (`suite20f`) | Passed (`suite21v`) |
 | M02 | Passed (`s22m2f`) | Passed (`s22m2v`) |
-| M03 | navigation live state unhealthy: ['map->odom source scan stale/unaligned'] (`s30m3f`) | navigation safety: FUTURE_INNOVATION (`s30m3v`) |
+| M03 | bounded navigation goal timeout: return-observation (`s34m3f`) | bounded navigation hold: NO_SAFE_PATH (`s35m3v`) |
 | M04 | navigation safety: OPTICAL_FLOW_UNUSABLE (`s30m4f`) | all_goals_physically_reached (`s30m4v`) |
 | M05 | Passed (`s26m5f`) | Passed (`s30m5v`) |
 | M06 | Passed (`s30m6f`) | Passed (`s30m6v`) |

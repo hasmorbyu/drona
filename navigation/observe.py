@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Live ROS navigation observations only; no flight commands or simulator access."""
 import argparse
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -9,6 +8,7 @@ import time
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from navigation.grid import Grid, MAX_CELLS
+from navigation.map_rows import dump_map
 from navigation.window import planning_window
 from localization.frames import quaternion_matrix_wxyz
 
@@ -31,7 +31,11 @@ def stamp_s(stamp):
 
 def atomic(path,value):
     temporary=path.with_suffix('.tmp')
-    temporary.write_text(json.dumps(value,allow_nan=False)+'\n');temporary.replace(path)
+    if 'data' in value:
+        temporary.write_bytes(dump_map(value))
+    else:
+        temporary.write_text(json.dumps(value,allow_nan=False)+'\n')
+    temporary.replace(path)
 
 
 def yaw_of(q):
@@ -91,7 +95,14 @@ class Observer(Node):
                   'source':'Live SLAM Toolbox, no world geometry'}
             if self.windowed:
                 data=planning_window(data,yaw)
-            revision=Grid.from_snapshot(data).revision
+            # ROS int8 cells are validated here. Only the pilot needs
+            # the per-row obstacle index for queries on this snapshot.
+            cells=np.asarray(m.data)
+            if cells.min() < -1 or cells.max() > 100:
+                raise ValueError('invalid occupancy values')
+            if max(abs(v) for v in data['origin']['position'][:2])>1e9:
+                raise ValueError('out of bounds map origin')
+            _,revision=Grid.snapshot_geometry(data)
             data['revision']=revision
             # Publish a complete slot before advertising it in state.json.
             # Keep the prior slot readable during the callback/timer gap.
