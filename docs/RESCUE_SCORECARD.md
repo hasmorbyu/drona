@@ -1,6 +1,6 @@
 # Rescue flight scorecard
 
-**13/30** map and policy combinations have at least one accepted live simulation.
+**14/30** map and policy combinations have at least one accepted live simulation.
 Results span software revisions. A pass does not establish repeatability or physical flight readiness.
 Each entry shows the latest pass if one exists, otherwise the latest failure.
 The [trial ledger](rescue-trials.json) includes failed attempts and source manifest hashes.
@@ -10,7 +10,7 @@ Local flight logs are under `evidence/phase6/<run>`. Independent reports are und
 |---|---|---|
 | M01 | Passed (`suite20f`) | Passed (`suite21v`) |
 | M02 | Passed (`s22m2f`) | Passed (`s22m2v`) |
-| M03 | bounded navigation goal timeout: return-observation (`s34m3f`) | bounded navigation hold: NO_SAFE_PATH (`s35m3v`) |
+| M03 | bounded navigation hold: NO_SAFE_PATH (`s1798008028004902191m3f`) | Passed (`s1798008028004902191m3v`) |
 | M04 | navigation safety: OPTICAL_FLOW_UNUSABLE (`s30m4f`) | all_goals_physically_reached (`s30m4v`) |
 | M05 | Passed (`s26m5f`) | Passed (`s30m5v`) |
 | M06 | Passed (`s30m6f`) | Passed (`s30m6v`) |

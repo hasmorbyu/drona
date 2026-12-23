@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Run serial Gazebo rescues, or replay virtual scans on fresh layouts."""
+import argparse
+import fcntl
+import json
+from pathlib import Path
+import random
+import secrets
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parent
+sys.path[:0] = [str(ROOT/'tests'), str(ROOT/'simulation')]
+from rescue_scorecard import collect, reason
+
+POLICIES = ('frontier', 'v7')
+LAUNCH = """set -e
+ip link set lo up
+source /opt/ros/lyrical/setup.bash
+export ROS_LOG_DIR="$(mktemp -d)"
+exec python3 tests/rescue_matrix.py "$@"
+"""
+
+
+def select(args, seed):
+    maps = args.maps or list(range(1,16))
+    if args.random:
+        maps = random.Random(seed).sample(maps, args.random)
+    passed = {(r['world'],r['policy']) for r in collect() if r.get('passed') is True} if args.remaining else set()
+    return [(n,p) for n in maps for p in POLICIES if args.policy in (None,p)
+            and (f'rescue_m{n:02}',p) not in passed]
+
+
+def replay(count, seed, output):
+    from airmouse_arenas import generate
+    layouts = []
+    for i in range(count):
+        folder = output/str(i)
+        generate(folder,'seeded',seed+i)
+        layouts.append(folder/'evaluator-layout.json')
+    report = output/'replay.json'
+    subprocess.run([sys.executable,'tests/benchmark_exploration.py',*layouts,'--output',report],
+                   cwd=ROOT,check=True)
+    for trial in json.loads(report.read_text())['trials']:
+        for r in trial['runs']:
+            print(trial['world'],r['algorithm'],r['status'],f"{r['observed_free_fraction']:.1%} observed")
+    print('Virtual scans only. Results in',report)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument('--random', type=int, choices=range(1,16), metavar='N', help='sample N rescue maps')
+    mode.add_argument('--new', type=int, choices=range(1,51), metavar='N', help='virtual scans on N generated mazes')
+    mode.add_argument('--remaining',action='store_true',help='only pairs without an accepted local flight')
+    cli.add_argument('maps',type=int,nargs='*',metavar='MAP')
+    cli.add_argument('--policy',choices=POLICIES)
+    cli.add_argument('--seed',type=int)
+    cli.add_argument('--list',action='store_true',help='preview without launching')
+    a = cli.parse_args()
+    if any(n not in range(1,16) for n in a.maps) or len(set(a.maps)) != len(a.maps):
+        cli.error('use distinct map numbers 1 to 15')
+    if (a.random or a.new) and a.maps or a.new and a.policy:
+        cli.error('random modes choose maps automatically and new mazes use both policies')
+    seed = a.seed if a.seed is not None else secrets.randbelow(2**31)
+    if a.random or a.new:
+        print('Seed',seed,flush=True)
+    batch = time.time_ns()
+    if a.new:
+        if not a.list:
+            replay(a.new, seed, ROOT/'evidence/replays'/str(batch))
+        return 0
+    pairs = select(a,seed)
+    print(len(pairs),'flights', ' '.join(f'M{n:02}/{p}' for n,p in pairs),flush=True)
+    if a.list or not pairs:
+        return 0
+    out = ROOT/'evidence/evaluator/phase6'
+    out.mkdir(parents=True,exist_ok=True)
+    lock = (out/'.rescue.lock').open('a')
+    try:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BlockingIOError:
+        cli.error('another rescue batch is running')
+    passed = 0
+    for i,(n,p) in enumerate(pairs,1):
+        label = f's{batch}m{n}{p[0]}'
+        print(f'[{i}/{len(pairs)}]',label,flush=True)
+        code = subprocess.run(['unshare','--user','--map-root-user','--net','bash','-c',
+                               LAUNCH,'rescue',label,str(n),'--policy',p],cwd=ROOT).returncode
+        path = out/label/'matrix.json'
+        if code not in (0,1) or not path.is_file():
+            raise SystemExit(f'No verified result for {label}. Check the simulator before restarting.')
+        row, = json.loads(path.read_text())
+        passed += row['passed'] is True
+        print(f'M{n:02} {p} {reason(row)}. {passed}/{i} passed this batch.',flush=True)
+    return int(passed != len(pairs))
+
+
+if __name__ == '__main__':
+    sys.exit(main())

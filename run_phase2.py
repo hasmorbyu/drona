@@ -320,7 +320,10 @@ def main():
             if args.gcs:
                 control=output/'gcs'
                 def fresh_file(path,seconds):
-                    try:return 0 <= time.time()-path.stat().st_mtime <= seconds
+                    try:
+                        # The monitor may touch the link during stat().
+                        modified = path.stat().st_mtime
+                        return 0 <= time.time()-modified <= seconds
                     except OSError:return False
                 linked=fresh_file(control/'link',5)
                 requested=(control/'start').exists()

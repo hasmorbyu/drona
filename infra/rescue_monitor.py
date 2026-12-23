@@ -94,7 +94,8 @@ def snapshot(path):
 
 def fresh(path,age=2.):
     try:
-        if 0 <= time.time()-path.stat().st_mtime <= age:
+        modified = path.stat().st_mtime
+        if 0 <= time.time()-modified <= age:
             return snapshot(path)
     except OSError:
         pass

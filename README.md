@@ -9,6 +9,35 @@ Start with the [operator guide and capabilities](docs/OPERATIONS.md),
 [verification plan](docs/TESTING.md) and [navigation report](docs/PHASE3_REPORT.md).
 Real aircraft operation is outside the verified scope.
 
+## Run rescue tests on the provisioned workstation
+
+Open a terminal in this checkout and choose one command.
+
+| Test | Command |
+|---|---|
+| All 15 maps with both policies | `./rescue` |
+| Selected maps with both policies | `./rescue 3 7 12` |
+| Just V7 on M03 | `./rescue 3 --policy v7` |
+| Five random maps with both policies | `./rescue --random 5` |
+| Repeat a map selection | `./rescue --random 5 --seed 42` |
+| Pairs without any accepted local flight | `./rescue --remaining` |
+| Three new mazes with virtual scans | `./rescue --new 3 --seed 42` |
+
+Gazebo runs headless, one flight at a time. The launcher starts the ground
+station test operator, sets up isolated networking and runs independent
+checks. Keep the computer awake. Each flight takes several minutes. Add
+`--list` to preview a flight selection. Seeds repeat map selection. Flight
+timing and outcomes can vary. The launcher prints each result and exits
+with a nonzero status if any flight failed. Interrupted flights without a
+verdict stop the queue. Evidence stays under `evidence/evaluator/phase6`.
+Run `python3 tests/rescue_scorecard.py` for cumulative results across builds.
+Use the full suite for verification on a single build.
+
+The `--new` option runs both navigation algorithms on newly generated
+layouts with simulated range scans and a 12-goal limit. Read coverage
+and stopping reasons in `evidence/replays`. This mode omits flight dynamics,
+camera rescue and landing. Only the fixed rescue maps count toward 30.
+
 ## Phase 1 reference commands
 
 ## Local provisioning
