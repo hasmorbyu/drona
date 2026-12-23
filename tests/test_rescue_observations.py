@@ -6,6 +6,16 @@ from navigation.grid import Grid
 
 
 class Observations(unittest.TestCase):
+    def test_camera_grid_uses_launch_heading(self):
+        from navigation.rescue import launch_axes
+        for angle in (-.045,.045,1.5):
+            c,s=np.cos(angle),np.sin(angle)
+            rot=np.array([[c,-s,0.],[s,c,0.],[0.,0.,1.]])
+            axes=launch_axes(rot)
+            np.testing.assert_allclose(axes @ rot, np.eye(3),atol=1e-12)
+            point=np.array([2.2,-5.5,1.])
+            np.testing.assert_allclose(axes @ (rot @ point),point)
+
     def test_calibrated_height_and_view_separation(self):
         tracker = GarmentTracker((0.,0.))
         rotation=np.array([[0,0,1],[-1,0,0],[0,-1,0]])

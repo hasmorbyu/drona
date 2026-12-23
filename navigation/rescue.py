@@ -94,6 +94,17 @@ def dummy_bearings(image_rgb, focal_x, centre_x):
     return detections
 
 
+def launch_axes(rotation):
+    """Map a horizontal vector into the grid defined by the launch heading."""
+    import numpy as np
+    x,y = rotation[:2,0]
+    norm = math.hypot(x,y)
+    if not math.isfinite(norm) or norm < .9:
+        raise ValueError('invalid launch attitude')
+    c,s = x/norm,y/norm
+    return np.array([[c,s,0.],[-s,c,0.],[0.,0.,1.]])
+
+
 class GarmentTracker:
     """Calibrated simulator torso geometry, independent of target locations."""
     def __init__(self, origin):

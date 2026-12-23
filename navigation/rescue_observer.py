@@ -18,6 +18,7 @@ from tf2_ros import Buffer, TransformException, TransformListener
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from localization.frames import quaternion_matrix_wxyz
 from navigation.observe import atomic, stamp_s
+from navigation.rescue import launch_axes
 from navigation.rescue import Detection, LandmarkTracker, GarmentTracker, dummy_bearings
 
 
@@ -29,6 +30,7 @@ class RescueObserver(Node):
         self.tracker = (GarmentTracker if calibrated else LandmarkTracker)(scoring_origin)
         self.calibration = None
         self.last_stamp = None
+        self.grid_axes = None
         self.pending = None
         self.retry = self.create_timer(.02, self.process_pending)
         self.buffer = Buffer()
@@ -83,9 +85,19 @@ class RescueObserver(Node):
                                                 Time.from_msg(message.header.stamp)).transform
             q = pose.rotation
             rotation = quaternion_matrix_wxyz([q.w,q.x,q.y,q.z])
+            if isinstance(self.tracker,GarmentTracker):
+                # Scoring axes follow the takeoff pad. Freeze them before
+                # the first camera publication required for GCS readiness.
+                if self.grid_axes is None:
+                    base = self.buffer.lookup_transform('map','base_link',
+                              Time.from_msg(message.header.stamp)).transform.rotation
+                    self.grid_axes = launch_axes(quaternion_matrix_wxyz(
+                        [base.w,base.x,base.y,base.z]))
+                position = self.grid_axes @ [pose.translation.x,pose.translation.y,0.]
+                rotation = self.grid_axes @ rotation
             for detection in dummy_bearings(rgb,info.k[0],info.k[2]):
                 if isinstance(self.tracker,GarmentTracker):
-                    self.tracker.observe((pose.translation.x,pose.translation.y),
+                    self.tracker.observe(tuple(position[:2]),
                                          rotation,info.k,detection)
                     continue
                 b = detection.bearing_rad
@@ -103,6 +115,7 @@ class RescueObserver(Node):
             frame.replace(self.output/'camera.jpg')
         atomic(self.output/'current.json',{'scope':'simulated garment detector',
                'stamp_sim_s':current,
+               'grid_axes':self.grid_axes.tolist() if self.grid_axes is not None else None,
                'candidates':[asdict(t) for t in self.tracker.tags() if t.observations<5],
                'tags':[asdict(t) for t in self.tracker.tags() if t.observations>=5]})
 
