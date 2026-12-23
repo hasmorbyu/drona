@@ -7,7 +7,12 @@ import time
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('action',choices=['start','abort','disconnect'])
+parser.add_argument('--live')
 args=parser.parse_args()
+display=None
+if args.live:
+    from live_panel import Panel
+    display=Panel(args.live,lambda: request('POST','/abort',204))
 host='127.0.0.1:8765'
 headers={'Origin':'http://'+host}
 def request(method,path,status=200):
@@ -26,6 +31,7 @@ def request(method,path,status=200):
 
 deadline=time.monotonic()+100
 while True:
+    if display:display.events()
     try:
         html=request('GET','/').decode()
         break
@@ -43,6 +49,8 @@ while time.monotonic()<deadline+480:
         if started:break
         raise
     state=data['mission'] or {}
+    if display:
+        display.update(data,request('GET','/camera.jpg') if data['rescue'] else None)
     if (not started and state.get('ready') and data['map']
             and (data['state'] or {}).get('ready') and data['rescue']):
         assert request('GET','/camera.jpg').startswith(b'\xff\xd8')

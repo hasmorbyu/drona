@@ -23,8 +23,13 @@ Open a terminal in this checkout and choose one command.
 | Pairs without any accepted local flight | `./rescue --remaining` |
 | Three new mazes with virtual scans | `./rescue --new 3 --seed 42` |
 
-Gazebo runs headless, one flight at a time. The launcher starts the ground
-station test operator, sets up isolated networking and runs independent
+Gazebo opens alongside a DRONA GCS window with live camera, map,
+vehicle position and confirmed cells. Flights start automatically once
+sensors are ready. Abort stops the batch. Use `./rescue --headless` for
+unattended runs. Desktop mode requires PyQt6 and a graphical session.
+The launcher uses Bubblewrap for loopback-only networking on Ubuntu,
+falling back to unshare where Bubblewrap is absent. Run as your usual
+desktop user. The launcher runs one flight at a time with independent
 checks. Keep the computer awake. Each flight takes several minutes. Add
 `--list` to preview a flight selection. Seeds repeat map selection. Flight
 timing and outcomes can vary. The launcher prints each result and exits

@@ -85,6 +85,7 @@ def score(run, world, policy, operator):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--live',action='store_true')
     parser.add_argument('label')
     parser.add_argument('numbers',type=int,nargs='+',choices=range(1,16))
     parser.add_argument('--policy',choices=('frontier','v7'),help='single-policy diagnostic run')
@@ -100,11 +101,12 @@ def main():
             if run.exists() or (ROOT/'evidence/evaluator/phase3'/run.name).exists():
                 raise SystemExit('Run name already in use')
             print(run.name,flush=True)
-            client=subprocess.Popen([sys.executable,'tests/gcs_operator.py','start'],cwd=ROOT)
+            client=subprocess.Popen([sys.executable,'tests/gcs_operator.py','start',
+                                     *(['--live',world+' / '+policy] if args.live else [])],cwd=ROOT)
             try:
                 code=subprocess.run([sys.executable,'run_phase3.py','--execute-sitl-navigation',
                     '--goals','tests/development/navigation/exploration_bootstrap.json',
-                    '--world',world,'--headless','--duration','600','--require-offline',
+                    '--world',world,*([] if args.live else ['--headless']),'--duration','600','--require-offline',
                     '--exploration-policy',policy,'--rescue-demo','--gcs','--output',str(run)],
                     cwd=ROOT,stdout=subprocess.DEVNULL).returncode
             finally:
@@ -113,7 +115,8 @@ def main():
                     client.terminate()
                     client.wait(timeout=5)
             result=read(run/'result.json')
-            if code not in (0,1) or not result or result.get('operator_interrupted'):
+            if (code not in (0,1) or not result or result.get('operator_interrupted')
+                    or result.get('operator_abort') or (args.live and client.returncode != 0)):
                 raise SystemExit('Review interrupted trial before another flight')
             row=score(run,world,policy,client.returncode)
             rows.append(row)
