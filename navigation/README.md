@@ -1,6 +1,6 @@
 # Phase 3 shared safe navigation
 
-Use the [operator guide](../docs/OPERATIONS.md) for validated commands.
+Use the [operator guide](../docs/getting-started/OPERATIONS.md) for validated commands.
 `obstacles.py` adds measured close-range returns after braking. The layer
 expires at the end of the goal and never clears unknown or occupied cells.
 
@@ -51,7 +51,7 @@ python3 tests/phase3_metrics.py \
 A report with `pass: null` uses proposed calibration criteria. Inspect its
 individual checks before freezing the criteria for formal runs.
 
-Read interfaces/phase3.md and docs/PHASE3_REPORT.md for acceptance status and
+Read interfaces/phase3.md and docs/phases/PHASE3_REPORT.md for acceptance status and
 limitations. Operational navigation never reads evaluator trajectories or world
 layouts. `tests/phase3_metrics.py` independently evaluates geometry, truth coverage,
 endpoints, clearance and command timing under evidence/evaluator/phase3/.

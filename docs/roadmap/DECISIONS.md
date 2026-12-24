@@ -67,7 +67,7 @@ relaxed. This supports the tested profile; it is not unique-cause proof of every
 old contact failure or exact hardware fidelity. Low-texture and DDS-loss repeats
 on the same profile both pass their expected-negative checks while the runtime
 results correctly remain FAIL. Final offline/release status is recorded in
-docs/PHASE2_REPORT.md. Earlier failed runs and decisions remain unchanged history.
+docs/phases/PHASE2_REPORT.md. Earlier failed runs and decisions remain unchanged history.
 
 D75 (Phase2 verification boundary): The final current-profile offline mapping/yaw
 run passes full frozen accuracy, all ten goals, all four physical turn endpoints

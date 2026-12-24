@@ -5,8 +5,8 @@ without GPS. It runs a simulated guarded quadrotor in Gazebo with PX4
 software in the loop (SITL). The normal controller sees sensor observations.
 A separate evaluator compares the result against simulated motion.
 
-Start with the [operator guide and capabilities](docs/OPERATIONS.md),
-[verification plan](docs/TESTING.md) and [navigation report](docs/PHASE3_REPORT.md).
+Start with the [operator guide and capabilities](docs/getting-started/OPERATIONS.md),
+[verification plan](docs/experiments/TESTING.md) and [navigation report](docs/phases/PHASE3_REPORT.md).
 Real aircraft operation is outside the verified scope.
 
 ## Run rescue tests on the provisioned workstation

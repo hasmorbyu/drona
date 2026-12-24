@@ -14,7 +14,7 @@ Build DRONA, a realistic, offline-capable digital twin and software testbench fo
 - Offline local control center, development vs competition mode, QGC-integrated mission view, persistence, ROS bags/events, automatic benchmark dashboard; implement these in their allocated later phases only.
 
 ## Architecture
-Gazebo physical truth + sensors → PX4 SITL and ROS sensor bridge → state odometry / SLAM Toolbox occupancy map → mission manager → one selected exploration policy → shared A* → bounded safety-guidance → PX4 offboard control. Camera → survivor detector → 3D-relative location/grid association → live GCS. Simulator ground truth → physically and logically separate test evaluator only. `docs/ARCHITECTURE.md` defines message/frame and failure contracts.
+Gazebo physical truth + sensors → PX4 SITL and ROS sensor bridge → state odometry / SLAM Toolbox occupancy map → mission manager → one selected exploration policy → shared A* → bounded safety-guidance → PX4 offboard control. Camera → survivor detector → 3D-relative location/grid association → live GCS. Simulator ground truth → physically and logically separate test evaluator only. `docs/architecture/ARCHITECTURE.md` defines message/frame and failure contracts.
 
 ## Phase roadmap, dependencies and verification
 1. **Simulation foundation (VERIFIED):** inspect system; prove or reject native compatible PX4/Gazebo/ROS setup; fall back to isolated supported stack if needed; launch stock PX4 x500, then configurable generic quadrotor and simple worlds, simulated horizontal LiDAR/camera/optical-flow/down-range interfaces. Prove arming (test-only), takeoff, hover, bounded translation, turn, landing, Gazebo/PX4/QGC connectivity, sensor topics, simulation time, restart/cleanup. Tests and evidence mandatory. No SLAM/navigation/dual-algorithm code.
@@ -30,34 +30,34 @@ Gazebo physical truth + sensors → PX4 SITL and ROS sensor bridge → state odo
 - At least a safe test chamber and straight corridor world; world dimensions and collider sizes validated; drone fits inside launch bounds at spawn.
 - LiDAR, camera, optical flow and range sensor streams are observable or, for unimplemented model fidelity, explicitly marked incomplete and Phase 1 fails until minimum agreed interfaces pass. Do not substitute perfect true pose in flight logic.
 - Automated tests cover world spawn, sensor message freshness, interface health, startup/shutdown, and reproducible scripts. Manual observations documented with screenshot/video if supported; record what wasn't verified.
-- Git checkpoint, updated `docs/PLAN.md`, `docs/TESTING.md`, `docs/DECISIONS.md`, phase report: completed items, tests/run outcomes, visual checks, deviations, unresolved risks, next-phase dependencies. **STOP AND REQUEST APPROVAL.**
+- Git checkpoint, updated `docs/roadmap/PLAN.md`, `docs/experiments/TESTING.md`, `docs/roadmap/DECISIONS.md`, phase report: completed items, tests/run outcomes, visual checks, deviations, unresolved risks, next-phase dependencies. **STOP AND REQUEST APPROVAL.**
 
 ## Multi-agent strategy
-Lead owns architecture, interface design, merge, final tests, and Git. During Phase 1 optionally delegate environment/PX4, Gazebo vehicle/world, and validation tasks after publishing interface contracts and file ownership. Use isolated worktrees or non-overlapping files; integrate through lead, run regressions; never imply real subagents ran if unavailable. Every phase reassess parallelism. Full details in `AGENTS.md` and `docs/PLAN.md`.
+Lead owns architecture, interface design, merge, final tests, and Git. During Phase 1 optionally delegate environment/PX4, Gazebo vehicle/world, and validation tasks after publishing interface contracts and file ownership. Use isolated worktrees or non-overlapping files; integrate through lead, run regressions; never imply real subagents ran if unavailable. Every phase reassess parallelism. Full details in `AGENTS.md` and `docs/roadmap/PLAN.md`.
 
 ## Change policy
 Confirmed choices are authoritative; substitute versions/hardware defaults only when objectively needed and explicitly record deviations. Firmware changes are consequential: if PX4 fails both paths, provide exact evidence and ArduPilot compatible proof-of-concept, request approval before primary switch. Don't use an inability to run browser/UI or hardware as proof of success. Document actual versus assumed behavior.
 
 ## Authoritative file map
 - `AGENTS.md`: execution protocol, safe multi-agent ownership, phase boundaries.
-- `docs/PRD.md`: objectives, complete scope, user journeys, nonfunctional requirements and acceptance criteria.
-- `docs/DESIGN.md`: interface states, layouts, accessibility, GCS UX.
-- `docs/ARCHITECTURE.md`: actual software boundaries, hardware, sensor/ROS/PX4/TF contracts, failure behaviours.
-- `docs/ALGORITHMS.md`: both exploration algorithms, A*, faithful V7 and decision/goal contracts.
-- `docs/SCENARIOS.md`: full multiple-maze suite, geometry rules, seeds, holdout and leak prevention.
-- `docs/PLAN.md`: ordered phases, dependencies, current status, review procedure.
-- `docs/TESTING.md`: test matrix, metrics, reproducible experiments, evidence and release gates.
-- `docs/DECISIONS.md`: decision history, confirmed/proposed/deferred and documented compatibility exceptions.
+- `docs/architecture/PRD.md`: objectives, complete scope, user journeys, nonfunctional requirements and acceptance criteria.
+- `docs/architecture/DESIGN.md`: interface states, layouts, accessibility, GCS UX.
+- `docs/architecture/ARCHITECTURE.md`: actual software boundaries, hardware, sensor/ROS/PX4/TF contracts, failure behaviours.
+- `docs/architecture/ALGORITHMS.md`: both exploration algorithms, A*, faithful V7 and decision/goal contracts.
+- `docs/experiments/SCENARIOS.md`: full multiple-maze suite, geometry rules, seeds, holdout and leak prevention.
+- `docs/roadmap/PLAN.md`: ordered phases, dependencies, current status, review procedure.
+- `docs/experiments/TESTING.md`: test matrix, metrics, reproducible experiments, evidence and release gates.
+- `docs/roadmap/DECISIONS.md`: decision history, confirmed/proposed/deferred and documented compatibility exceptions.
 - `reference/`: immutable original NIDAR brief, V7 algorithm document, original electronics document.
 
 ## Implementation checkpoint update — 19 November 2026
-Phase1 foundation is implemented and verified on the experimentally tested native stack. Read docs/PHASE1_REPORT.md, docs/TESTING.md and docs/DECISIONS.md before resuming. The system is stopped for owner review; Phase2 is NOT authorised. Development flights use simulated GNSS; no GPS-denied autonomy or physical flight readiness is claimed.
+Phase1 foundation is implemented and verified on the experimentally tested native stack. Read docs/phases/PHASE1_REPORT.md, docs/experiments/TESTING.md and docs/roadmap/DECISIONS.md before resuming. The system is stopped for owner review; Phase2 is NOT authorised. Development flights use simulated GNSS; no GPS-denied autonomy or physical flight readiness is claimed.
 
 ## Current authorisation — 22 November 2026
 Owner explicitly authorised Phase2 localisation/mapping, superseding the earlier Phase1-only handoff boundary. Phases3–6 are not authorised. No Git commit/push/GitHub write without a separate explicit owner request. interfaces/phase2.md is the current integration contract.
 
 ## Phase 2 verification handoff
-Read docs/PHASE2_REPORT.md before resuming. The current five-world matrix, current
+Read docs/phases/PHASE2_REPORT.md before resuming. The current five-world matrix, current
 negative safety tests, combined offline mapping/yaw flight, original Phase1 actual
 regression,180 static/unit tests, actual ROS reset/convergence fixtures, SDF and
 integrity checks pass within stated simulation limits. Source truth remains

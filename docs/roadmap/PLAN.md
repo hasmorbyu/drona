@@ -9,7 +9,7 @@ on existing position-uncertainty limits. Phase 4 exploration, Phase 5 rescue and
 Phase 6 benchmarking now have development components. Track verified outcomes,
 remaining gates and reproduction steps in `PROJECT_CHANGES_MADE.md`.
 
-CURRENT STATE (23 November 2026): **PHASES1/2 VERIFIED AND CHECKPOINTED; PHASE3 AUTHORISED / IN PROGRESS; PHASES4–6 NOT AUTHORISED.** See docs/PHASE1_REPORT.md and docs/PHASE2_REPORT.md for actual evidence, results, deviations and dependencies.
+CURRENT STATE (23 November 2026): **PHASES1/2 VERIFIED AND CHECKPOINTED; PHASE3 AUTHORISED / IN PROGRESS; PHASES4–6 NOT AUTHORISED.** See docs/phases/PHASE1_REPORT.md and docs/phases/PHASE2_REPORT.md for actual evidence, results, deviations and dependencies.
 
 ## Phase 1 — Simulation foundation: AUTHORISED
 Dependencies: original source docs read, architecture contracts agreed. Work: environment diagnostic, native PX4/Lyrical/Jetty compatibility attempt with bounded fail decision, isolated 24.04/Jazzy/Harmonic/PX4 fallback, Gazebo+PX4 stock x500 smoke, configurable generic guarded quadrotor, test chamber and straight corridor, simulated LiDAR/camera/optical flow/downrange interfaces, operator-controlled flight safety tests, QGC connectivity, robust startup/cleanup and pinned versions. Acceptance: documented actual Gazebo physics/PX4 telemetry, takeoff hover move yaw land, sensor feeds with clock/frame/timestamps; repeatable documented tests, no accidental truth leakage; operator test only. Do NOT add SLAM, A*, V7, Frontier, camera inference, missions or fancy dashboard. Conclude test/visual inspection/fix/commit/report/STOP.
@@ -64,7 +64,7 @@ Specialists used disjoint-directory patches in the shared checkout; no simultane
 
 ## Phase 1 completion
 
-Native PX4/Gazebo/ROS state and real stock/custom flights passed. Generic normal flights05/06, airborne abort07, production sensor streams, and loopback-only combined stack passed with independent physical evidence. Final make check:39 tests pass plus syntax checks. No host package/source-reference changes, firmware switch or hardware actions. Remaining limitations and Phase2 dependencies are explicit in docs/PHASE1_REPORT.md. Owner approval is required before progressing.
+Native PX4/Gazebo/ROS state and real stock/custom flights passed. Generic normal flights05/06, airborne abort07, production sensor streams, and loopback-only combined stack passed with independent physical evidence. Final make check:39 tests pass plus syntax checks. No host package/source-reference changes, firmware switch or hardware actions. Remaining limitations and Phase2 dependencies are explicit in docs/phases/PHASE1_REPORT.md. Owner approval is required before progressing.
 
 Phase 1 implementation checkpoint: `471307f432ae768546710b72ff300001d4e0e519`. Subsequent report-only commit records the identifier; no functional changes follow acceptance.
 
@@ -96,7 +96,7 @@ counted as completed agent work.
 rows using frozen hashes and fresh maps. Current low-texture and airborne DDS-loss
 checks pass expected-negative validation, preserving underlying failed runtimes.
 Final current-profile offline mapping/yaw passes all ten maneuvers, four physical yaw endpoints, frozen accuracy and loopback-only checks. Integrity/cleanup/preservation checks also pass.
-See docs/PHASE2_REPORT.md. Phase3 remains unauthorised; no Git checkpoint is allowed
+See docs/phases/PHASE2_REPORT.md. Phase3 remains unauthorised; no Git checkpoint is allowed
 without a separate explicit owner request.
 
 ## Phase 2 completion boundary
@@ -144,7 +144,7 @@ stopping distance in1.2m corridors. No truth fallback or relaxed margin.
 
 ## 14 December 2026
 
-The seven Phase 3 navigation cases passed across separate runs. See docs/navigation-results.json. Continue with live exploration and remaining regression checks.
+The seven Phase 3 navigation cases passed across separate runs. See docs/experiments/results/navigation-results.json. Continue with live exploration and remaining regression checks.
 
 ### Live rescue acceptance
 

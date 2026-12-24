@@ -57,12 +57,12 @@ or override a failed sensor check.
 
 | Phase | Capability | Where to inspect it |
 |---|---|---|
-| 1 | Gazebo models the airframe, sensors and environment. PX4 simulates the flight controller. | `simulation/`, `infra/`, [flight evidence](PHASE1_REPORT.md) |
-| 2 | Optical flow and range help estimate motion without GPS. LiDAR and SLAM Toolbox build a 5 cm occupancy grid. | `localization/`, `mapping/`, [mapping evidence](PHASE2_REPORT.md) |
-| 3 | A* searches known free space. Guidance limits speed and acceleration. Live checks can hold or land the vehicle. | `navigation/`, [trial history](PHASE3_REPORT.md) |
-| 4 | Frontier seeks unexplored boundaries. V7 tracks junctions and branch preferences. Both depend on Phase 3. | [Policy requirements](ALGORITHMS.md) |
-| 5 | The intended rescue mission observes survivors, assigns 1 m grid locations and returns to the entrance under one ground station. | [Mission requirements](PRD.md) |
-| 6 | Paired trials must compare policies on the same starting conditions, including failures. Hardware profiling is separate. | [Benchmark requirements](TESTING.md) |
+| 1 | Gazebo models the airframe, sensors and environment. PX4 simulates the flight controller. | `simulation/`, `infra/`, [flight evidence](../phases/PHASE1_REPORT.md) |
+| 2 | Optical flow and range help estimate motion without GPS. LiDAR and SLAM Toolbox build a 5 cm occupancy grid. | `localization/`, `mapping/`, [mapping evidence](../phases/PHASE2_REPORT.md) |
+| 3 | A* searches known free space. Guidance limits speed and acceleration. Live checks can hold or land the vehicle. | `navigation/`, [trial history](../phases/PHASE3_REPORT.md) |
+| 4 | Frontier seeks unexplored boundaries. V7 tracks junctions and branch preferences. Both depend on Phase 3. | [Policy requirements](../architecture/ALGORITHMS.md) |
+| 5 | The intended rescue mission observes survivors, assigns 1 m grid locations and returns to the entrance under one ground station. | [Mission requirements](../architecture/PRD.md) |
+| 6 | Paired trials must compare policies on the same starting conditions, including failures. Hardware profiling is separate. | [Benchmark requirements](../experiments/TESTING.md) |
 
 Simulator truth belongs to the evaluator. Flight controllers cannot use the
 known layout or survivor coordinates. No result here authorises connecting
@@ -86,11 +86,11 @@ unshare --user --map-root-user --net bash -c '
 bash tests/check_exploration.sh "$run"
 ```
 
-[Six independently scored flights](exploration-results.json) passed the
+[Six independently scored flights](../experiments/results/exploration-results.json) passed the
 bounded component check. Each ran four exploration moves after a stationary
 bootstrap. The earlier bend trials stopped on invalid starting clearance.
 The correction scores intermediate steps by progress and clearance.
-The four additional virtual layouts are [recorded separately](virtual-pairs.json).
+The four additional virtual layouts are [recorded separately](../experiments/results/virtual-pairs.json).
 V7 stalled on the loop after six goals. Neither policy has demonstrated
 complete coverage of every maze. These trials do not measure rescue success.
 
@@ -104,7 +104,7 @@ and similarly branch 11, seeded 73 and seeded 101.
 python3 tests/benchmark_exploration.py evidence/arenas/{branch-11,loop-29,seeded-73,seeded-101}/evaluator-layout.json --max-goals 50 --output "evidence/evaluator/phase6/replay-$(date +%s).json"
 ```
 
-[All eight full virtual replays](full-maze-pairs.json) observed every free
+[All eight full virtual replays](../experiments/results/full-maze-pairs.json) observed every free
 cell. The final policy status was NO_SAFE_GOAL in every case. The independent
 evaluator can see remaining unseen cells are walls. The policy cannot assume
 that. The route attempts include timeouts, followed by successful alternative
@@ -126,7 +126,7 @@ python3 tests/phase3_metrics.py --kind return-demo --run "$run" --evaluator "$ev
   --thresholds tests/phase3_acceptance.json --output "$ev/return.json"
 ```
 
-[Trial results](camera-results.json) include all failures. Panel-05 used V7,
+[Trial results](../experiments/results/camera-results.json) include all failures. Panel-05 used V7,
 reported one simulated red garment in cell (1,0) and returned. Empty-02 used
 Frontier and had no tags. Panel-04 stopped without a safe goal. The first
 panel produced an extra low-support tag and the original controller skipped

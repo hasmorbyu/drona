@@ -71,8 +71,8 @@ Remaining work is the explicitly listed Phase 2 dependencies and later-phase sco
 
 ## Visual evidence
 
-![Independent custom-vehicle physics trajectory](../evidence/evaluator/custom-flight-06/trajectory.png)
+![Independent custom-vehicle physics trajectory](../../evidence/evaluator/custom-flight-06/trajectory.png)
 
-![Actual forward camera during the airborne abort test](../evidence/validation/custom-abort-07-camera/flight-camera.png)
+![Actual forward camera during the airborne abort test](../../evidence/validation/custom-abort-07-camera/flight-camera.png)
 
 The trajectory is evaluator-only. The camera is a real rendered sensor frame, not a synthetic demonstration or a pose-control input.

@@ -1,7 +1,7 @@
 # Phase 3 navigation acceptance on 14 December 2026
 
 All seven independent cases passed across separate simulator runs. See
-[numeric results](navigation-results.json) and [operator guide](OPERATIONS.md).
+[numeric results](../experiments/results/navigation-results.json) and [operator guide](../getting-started/OPERATIONS.md).
 The straight, bend and junction flights reached all 26 goals. The slow wall
 test added 41 occupied cells after braking and rejected the blocked goal.
 The unreachable goal, motion estimate loss and transform loss each passed.

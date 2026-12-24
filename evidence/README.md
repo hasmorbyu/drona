@@ -1,8 +1,10 @@
-# Phase 1 evidence
+# Simulation evidence archive
 
-Raw records include successful checks and rejected attempts. Directory existence
-or a process start never means a gate passed. Final verdicts belong in
-`docs/TESTING.md` and the Phase1 report, not inferred from filenames.
+Raw records include successful checks and rejected attempts. Use the
+[verification plan](../docs/experiments/TESTING.md) and
+[phase reports](../docs/README.md) for verdicts and acceptance gates.
+
+## Phase 1 archive
 
 - `environment/`: actual package/host audit, source pins, initial system/vendor ABI
   failure, coherent native rebuild, owned launch metadata and PX4 logs. `stock-flight-*`
@@ -30,3 +32,16 @@ Host wall timestamps use its UTC clock; filenames may show Nov18 UTC while the
 owner's local date is Nov19 (Asia/Kolkata). Simulation timestamps are recorded
 separately. Source checkpoints and final hashes establish provenance; visual
 samples alone cannot establish physics or sensor fidelity.
+
+## Phase 2 archive
+
+The [Phase 2 report](../docs/phases/PHASE2_REPORT.md) describes the five-world
+acceptance runs and retained failures. Archived runtime floor textures with
+identical bytes use relative symbolic links to five shared copies in
+`phase2/shared-floor-textures/`. The original resource paths and SHA-256
+values are preserved. Keep the shared copies fixed as part of the archive.
+
+New local runs generate their own resource snapshots. The ignore rules for
+`evidence/phase[2-6]/` and `evidence/evaluator/phase[2-6]/` keep those outputs
+out of Git by default. Published results and the rescue trial ledger are
+indexed in the [engineering documentation](../docs/README.md).

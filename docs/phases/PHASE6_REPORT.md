@@ -3,7 +3,7 @@
 ## What the results establish
 
 Version 4 of Frontier and V7 each observed every free cell in the four
-[development layouts](full-maze-pairs.json) and three [holdout layouts](holdout-results.json).
+[development layouts](../experiments/results/full-maze-pairs.json) and three [holdout layouts](../experiments/results/holdout-results.json).
 Each run started with a blank grid. The evaluator simulated a full-circle
 range scan and checked the fraction of free cells seen from the planned
 paths. These are virtual observations. They exclude SLAM drift, aircraft
@@ -37,11 +37,11 @@ python3 tests/profile_pairs.py "evidence/evaluator/phase6/profile-$(date +%s)"
 
 The script saves each pair incrementally and returns nonzero for incomplete
 coverage. The three seeds are now public regression cases. Choose new seeds
-before another blind evaluation. See [operations](OPERATIONS.md) for flights.
+before another blind evaluation. See [operations](../getting-started/OPERATIONS.md) for flights.
 
 ## Release limits
 
-The live [camera trials](camera-results.json) include the successful V7
+The live [camera trials](../experiments/results/camera-results.json) include the successful V7
 panel and empty Frontier trials, a false duplicate in an earlier version,
 a prearm refusal and two Frontier runs without a safe observation goal.
 A colored panel in one corridor cannot establish person detection or
@@ -57,7 +57,7 @@ watchdog. The scripted client exercised the HTTP controls. Visual review
 and full mission validation remain open. A separate abort trial reported
 landing and disarm. The disconnect test also encountered stale transforms.
 The generated suite has 15 distinct topologies. Only M01 has paired live
-integration results here. See [operator instructions](OPERATIONS.md).
+integration results here. See [operator instructions](../getting-started/OPERATIONS.md).
 
 Independent Gazebo trajectories give the maximum horizontal distance from
 the launch point in metres. A crossing requires an airborne sample within
@@ -159,7 +159,7 @@ source freshness or tag threshold was reduced. The failing maps differ.
   0.4684 m. A nearby point alone does not establish a safe path from the
   current position.
 
-The paired results are in [the recorded matrix](rescue-suite15.json).
+The paired results are in [the recorded matrix](../experiments/results/rescue-suite15.json).
 Raw data remain under evidence/phase6/suite15-rescue_m01-{frontier,v7}
 and evidence/evaluator/phase3 with matching run names. The next diagnostic
 is to compare synchronized scan endpoints, poses and wall-cell votes at
@@ -171,8 +171,8 @@ automated checks are separate from flight acceptance.
 
 | Policy | Maximum displacement | Correct cell | Entered and returned | Evaluator |
 |---|---:|---|---|---|
-| [Frontier](rescue-suite20f.json) | 2.740 m | (8, 0) | Yes | Pass |
-| [V7](rescue-suite21v.json) | 4.020 m | (8, 0) | Yes | Pass |
+| [Frontier](../experiments/results/rescue-suite20f.json) | 2.740 m | (8, 0) | Yes | Pass |
+| [V7](../experiments/results/rescue-suite21v.json) | 4.020 m | (8, 0) | Yes | Pass |
 
 Both used the GCS start and live SLAM in rescue-v3. Suite19f and suite20v
 failed before these respective passes. V7 gained a branch-local hover
@@ -182,7 +182,7 @@ trial proves full maze coverage or physical flight readiness. Phase 6 is open.
 
 ## M02–M04 initial live flights
 
-[Independent results](rescue-s22.json) show two M02 passes. Frontier
+[Independent results](../experiments/results/rescue-s22.json) show two M02 passes. Frontier
 travelled up to 2.741 m and V7 up to 2.621 m from launch. Both observed
 cell (8, 0) and returned. This brings the tally to 4 of 30.
 
@@ -199,7 +199,7 @@ scan freshness limit by 16 ms. Neither run passed.
 
 ## Live rescue checkpoint after M07 diagnostics
 
-[M05 Frontier](rescue-s26m5f.json) returned with cell (11, -1), independently
+[M05 Frontier](../experiments/results/rescue-s26m5f.json) returned with cell (11, -1), independently
 confirmed. This is the fifth accepted map and policy combination across
 revisions. M06 Frontier physically returned but lacked a prior valid plan
 for one braking command on a new map revision, so the evaluator rejected it.
@@ -226,7 +226,7 @@ scoring still requires every expected cell. M12 has six simulated survivors.
 
 ### M06 paired live acceptance
 
-[The s30 scores](rescue-s30-m06.json) confirm both policies returned
+[The s30 scores](../experiments/results/rescue-s30-m06.json) confirm both policies returned
 with cell (5, 0). Maximum displacement was 1.134 m on Frontier and
 2.016 m on V7. A rolling steering point looks up to 14 cm ahead and
 checks a lateral shift of at most 24 mm. Both legs must pass the swept
@@ -236,7 +236,7 @@ remain relevant to repeatability.
 
 ## All 30 combinations attempted
 
-See the [live scorecard](RESCUE_SCORECARD.md) and [trial ledger](rescue-trials.json).
+See the [live scorecard](../RESCUE_SCORECARD.md) and [trial ledger](../rescue-trials.json).
 After s30, both policies had accepted runs on M01, M02, M05, M06, M08
 and M15. The remaining 18 combinations still required verification.
 The software changed between trials. This is not a single-version benchmark.

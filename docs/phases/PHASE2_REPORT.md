@@ -138,7 +138,7 @@ under `evidence/evaluator/phase2/offline-05-current-mapping-yaw/`.
 for all eight current runs, cleanup of processes/ports/lock, immutable references,
 original Phase1 assets, package bytes, unchanged HEAD and empty Git index.
 The lead verified these actual artifacts. Earlier independent agent code/safety
-reviews and contributions are documented in docs/PLAN.md. An additional optional
+reviews and contributions are documented in docs/roadmap/PLAN.md. An additional optional
 post-acceptance contact diagnostic/closing review did not produce an artifact
 before closure and is not counted as a passed test or independent acceptance.
 The unique cause of the old contact discrepancy remains an inference; current

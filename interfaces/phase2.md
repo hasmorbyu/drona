@@ -46,7 +46,7 @@ quality derives from real geometric inliers. Public angle/quality/time fields ar
 unchanged. No true pose, known geometry, altitude or velocity enters the
 measurement. This simulation-sensor engineering extension is tested by actual image-library
 fixtures and common-stack five-world flights; final offline yaw/release status
-is in docs/PHASE2_REPORT.md. It does not describe PMW3901 proprietary internals.
+is in docs/phases/PHASE2_REPORT.md. It does not describe PMW3901 proprietary internals.
 Private C++ layout changes require rebuilding both the flow library and its
 dependent Gazebo plugin under the shared launch/build lock. Never rebuild while
 a simulator is active.

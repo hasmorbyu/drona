@@ -59,7 +59,7 @@ evidence/evaluator/phase2/. `tests/phase2_metrics.py` may read world geometry an
 those files solely for evaluation; operational processes never consume them.
 
 The current common-stack five-world and fault tests pass. Final release status,
-metrics, degradation, restart and offline evidence are in docs/PHASE2_REPORT.md. Images/fixtures or launched processes
+metrics, degradation, restart and offline evidence are in docs/phases/PHASE2_REPORT.md. Images/fixtures or launched processes
 alone do not prove complete mapping or GPS-denied flight.
 
 The adapter deliberately latches unexpected EKF resets rather than publishing an

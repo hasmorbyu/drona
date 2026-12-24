@@ -72,7 +72,7 @@ Final latest corridor all-five-stream sensor check passes with source hashes and
 
 ## Phase 1 final gate
 
-PASS within the development scope documented in `docs/PHASE1_REPORT.md`. `make check` passes39 tests plus Python/shell syntax checks. Stock06 and custom05/06 have matching PX4 and independent physical flight evidence; controlled SIGINT abort07 physically lands and verifies disarm. Latest corridor sensor check and final offline chamber check pass all five streams. Combined offline02 additionally observes12 status/598 odometry/298 local-position DDS messages and actual QGC29 heartbeat/29 status/1014 parameter records. Network evidence proves only loopback/no external route; no flight is claimed inside that read-only offline probe.
+PASS within the development scope documented in `docs/phases/PHASE1_REPORT.md`. `make check` passes39 tests plus Python/shell syntax checks. Stock06 and custom05/06 have matching PX4 and independent physical flight evidence; controlled SIGINT abort07 physically lands and verifies disarm. Latest corridor sensor check and final offline chamber check pass all five streams. Combined offline02 additionally observes12 status/598 odometry/298 local-position DDS messages and actual QGC29 heartbeat/29 status/1014 parameter records. Network evidence proves only loopback/no external route; no flight is claimed inside that read-only offline probe.
 
 Offline01 retains overall FAIL for missing permanent QGC recording, even though actual sensors and DDS state passed. The corrected collector snapshots only the temporary recording opened by the owned QGC process; offline02 then verifies fresh vehicle receipt without arming. File-path inspection rejects a live-link URI; offline harness rejects the host network. Full process and port cleanup was checked. Package inventory and immutable references remain byte-identical.
 
@@ -159,7 +159,7 @@ checks. Current model SDFormat check reports Valid in
 `final-current-model-sdf-check.log`. These fixtures/parsing checks do not prove flight.
 Actual Phase1 GNSS/sensors/complete-physics regression passes in
 `evidence/phase2/phase1-regression-01/result.json`, after the shared library rebuild.
-Offline/current final release status remains in docs/PHASE2_REPORT.md.
+Offline/current final release status remains in docs/phases/PHASE2_REPORT.md.
 
 ### Phase 2 final offline and preservation gate
 `offline-05-current-mapping-yaw` passes runtime plus every frozen accuracy and
