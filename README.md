@@ -1,132 +1,114 @@
-# DRONA indoor search and rescue simulator
+<p align="center">
+  <img src="docs/assets/branding/drona.svg" alt="DRONA · Simulation-first UAV autonomy" width="960">
+</p>
 
-DRONA is a development testbench for navigating an unfamiliar building
-without GPS. It runs a simulated guarded quadrotor in Gazebo with PX4
-software in the loop (SITL). The normal controller sees sensor observations.
-A separate evaluator compares the result against simulated motion.
+<h1 align="center">DRONA</h1>
 
-Start with the [operator guide and capabilities](docs/getting-started/OPERATIONS.md),
-[verification plan](docs/experiments/TESTING.md) and [navigation report](docs/phases/PHASE3_REPORT.md).
-Real aircraft operation is outside the verified scope.
+<p align="center">Indoor search and rescue simulation with PX4, ROS 2, Gazebo and SLAM Toolbox.</p>
 
-## Run rescue tests on the provisioned workstation
+<p align="center">
+  <a href="#overview">Overview</a> · <a href="#architecture">Architecture</a> · <a href="#quick-start">Quick Start</a> · <a href="#experiments">Experiments</a> · <a href="#roadmap">Roadmap</a> · <a href="#contributing">Contributing</a>
+</p>
 
-Open a terminal in this checkout and choose one command.
+## Overview
 
-| Test | Command |
-|---|---|
-| All 15 maps with both policies | `./rescue` |
-| Selected maps with both policies | `./rescue 3 7 12` |
-| Just V7 on M03 | `./rescue 3 --policy v7` |
-| Five random maps with both policies | `./rescue --random 5` |
-| Repeat a map selection | `./rescue --random 5 --seed 42` |
-| Pairs without any accepted local flight | `./rescue --remaining` |
-| Three new mazes with virtual scans | `./rescue --new 3 --seed 42` |
+DRONA tests a guarded quadrotor operating without GNSS in unfamiliar indoor spaces. It builds an occupancy map from LiDAR and estimated motion, explores with Frontier or V7, tags simulated survivors by grid cell and attempts to return to launch. A separate GNSS-assisted profile verifies the baseline flight and sensor stack.
 
-Gazebo opens alongside a DRONA GCS window with live camera, map,
-vehicle position and confirmed cells. Flights start automatically once
-sensors are ready. Abort stops the batch. Use `./rescue --headless` for
-unattended runs. Desktop mode requires PyQt6 and a graphical session.
-The launcher uses Bubblewrap for loopback-only networking on Ubuntu,
-falling back to unshare where Bubblewrap is absent. Run as your usual
-desktop user. The launcher runs one flight at a time with independent
-checks. Keep the computer awake. Each flight takes several minutes. Add
-`--list` to preview a flight selection. Seeds repeat map selection. Flight
-timing and outcomes can vary. The launcher prints each result and exits
-with a nonzero status if any flight failed. Interrupted flights without a
-verdict stop the queue. Evidence stays under `evidence/evaluator/phase6`.
-Run `python3 tests/rescue_scorecard.py` for cumulative results across builds.
-Use the full suite for verification on a single build.
+![Synchronized Gazebo and RViz capture of DRONA mapping the M06 ring](docs/assets/demonstrations/ring-flight.gif)
 
-The `--new` option runs both navigation algorithms on newly generated
-layouts with simulated range scans and a 12-goal limit. Read coverage
-and stopping reasons in `evidence/replays`. This mode omits flight dynamics,
-camera rescue and landing. Only the fixed rescue maps count toward 30.
+*M06 ring mapping demo. Synchronized Gazebo and RViz captures from a scripted flight that passed independent flight and map checks. [Capture and data sources](docs/experiments/readme-evidence.md)*
 
-## Phase 1 reference commands
+| Mapping | Shared navigation | Live rescue |
+| --- | --- | --- |
+| **5/5** worlds passed the frozen Phase 2 flight and mapping checks. [Mapping evidence](evidence/evaluator/phase2/phase2-acceptance-01-suite.json) | **7/7** navigation cases passed across separate runs. [Navigation verdicts](docs/experiments/results/navigation-results.json) | **15/30** map–policy pairs have at least one independently accepted live SITL run across revisions. [Rescue scorecard](docs/RESCUE_SCORECARD.md) |
 
-## Local provisioning
+## Architecture
 
-The audited host is Ubuntu26.04.1 / ROS2Lyrical. Native PX4 is an experimentally
-validated path only to the extent recorded in evidence, not an upstream Ubuntu
-support claim. Both system and ROS-vendor Gazebo are installed; use the coherent
-vendor environment from infra tooling. Never copy these plugins into Harmonic.
-No sudo or host package changes are used by these commands.
+![DRONA architecture showing simulated sensors, PX4, SLAM, shared navigation and the independent evaluator](docs/assets/diagrams/system.svg)
 
-```sh
-source /opt/ros/lyrical/setup.bash
-bash infra/provision_native.sh
-bash infra/provision_dds.sh
-python3 infra/provision_qgc.py
-python3 -m unittest discover -s tests -v
-```
+| Communications | Mission execution |
+| --- | --- |
+| [![Gazebo, PX4, XRCE-DDS, ROS 2 and MAVLink communications](docs/assets/diagrams/communications.svg)](docs/assets/diagrams/communications.svg) | [![Preflight, takeoff, search, return, landing and failure transitions](docs/assets/diagrams/mission.svg)](docs/assets/diagrams/mission.svg) |
 
-Dependencies are downloaded on provisioning. Flight runs must work locally after
-provisioning; an internet-disconnected full-stack run still needs acceptance evidence.
-Source/package pins and raw build results are in evidence/environment/ and evidence/lead/.
+Frontier and V7 share SLAM, A*, guidance and safety checks. The independent evaluator scores against Gazebo world geometry and true pose. The desktop ground station displays the camera, occupancy map, estimated position and confirmed cells.
 
-## Development operation
+[Architecture](docs/architecture/ARCHITECTURE.md) · [ROS 2 and PX4 interfaces](interfaces/phase2.md) · [Navigation contracts](interfaces/phase3.md) · [Both policies](docs/architecture/ALGORITHMS.md) · [Mission implementation](navigation/return_pilot.py)
 
-```sh
-python3 infra/run_sim.py --world test_chamber --headless --duration 180 \
-  --evidence evidence/operator/chamber-01
-```
+## Quick Start
 
-Run the launcher from a sourced Lyrical shell. It records the actual unique
-`GZ_PARTITION` in the run's launch.json. In a second terminal, copy that partition
-exactly and launch the observations allowlist:
+Use the provisioned Ubuntu 26.04 workstation profile with ROS 2 Lyrical, Gazebo Jetty and pinned PX4 v1.17 SITL. Desktop viewing requires a graphical session. The rescue desktop also requires PyQt6. The launcher isolates the network with Bubblewrap or unshare.
 
-```sh
-export GZ_PARTITION=drona_phase1_REPLACE_FROM_LAUNCH_JSON
-export GZ_IP=127.0.0.1 ROS_DOMAIN_ID=71 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
-export FASTDDS_DEFAULT_PROFILES_FILE="$PWD/interfaces/fastdds-local.xml"
-ros2 run ros_gz_bridge parameter_bridge --ros-args \
-  -p config_file:="$PWD/interfaces/ros_gz_bridge.yaml" -p use_sim_time:=true
-```
+1. Clone and provision from Bash. See the [toolchain setup and pins](infra/README.md) and [mapping prerequisites](mapping/README.md) for host requirements.
 
-For `straight_corridor`, render a matching configuration with
-`python3 interfaces/bridge_config.py --world straight_corridor --output .cache/corridor-bridge.yaml`.
-For stock testing use launcher `--world stock`; custom sensor allowlist does not
-apply to stock models. Apply the FastDDS profile to both sensor bridge and consumers.
+   ```bash
+   git clone https://github.com/hasmorbyu/drona.git
+   cd drona
+   source /opt/ros/lyrical/setup.bash
+   bash infra/provision_native.sh
+   bash infra/provision_dds.sh
+   bash infra/provision_phase2_flow.sh
+   make check
+   ```
 
-Read-only observation tests:
+2. Check and launch the M06 mapping demo. Gazebo and RViz open after readiness checks and hover. Ctrl+C requests landing before shutdown.
 
-```sh
-ROS_DOMAIN_ID=71 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
-  FASTDDS_DEFAULT_PROFILES_FILE="$PWD/interfaces/fastdds-local.xml" \
-  python3 tests/sensor_health.py --duration 8 --output evidence/operator/sensors.json
+   ```bash
+   python3 infra/demo_phase2.py --world m06_ring --check
+   python3 infra/demo_phase2.py --world m06_ring
+   ```
 
-# Start DDS agent AFTER launcher preflight, in its own terminal:
-ROS_DOMAIN_ID=71 .cache/dds/agent-build/MicroXRCEAgent udp4 -p 8888
-# Then in a sourced ROS terminal (no DDS agent library paths exported):
-source .cache/ros_ws/install/local_setup.bash
-ROS_DOMAIN_ID=71 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
-  python3 interfaces/observe_px4.py --duration 8 --output evidence/operator/px4.json
+3. Preview and run a rescue flight. `--headless` skips the desktop views.
 
-# Stock QGC with simulator-specific USB/serial autoconnect disabled:
-python3 infra/qgc_sim.py --duration 90 --log evidence/operator/qgc.log
-```
+   ```bash
+   python3 simulation/rescue_suite.py evidence/arenas/rescue-v3  # First setup only
+   ./rescue 1 --policy frontier --list
+   # 1 flights M01/frontier
+   ./rescue 1 --policy frontier
+   ```
 
-Read infra/README.md before using the explicit SITL flight probe. The probe is
-operator-authorised development testing, not mission navigation. It must never
-be used on physical hardware. Evaluator pose collection is separate from flight
-logic and must stay under evidence/evaluator/; no simulator state enters ROS
-observation topics.
+   Check the printed run label under `evidence/evaluator/phase6/<label>/matrix.json` and look for `"passed": true`. [Rescue launcher options](docs/getting-started/OPERATIONS.md#paired-rescue-trials-in-gazebo) · [Startup diagnosis](docs/getting-started/OPERATIONS.md#verify-without-a-desktop) · [Quick Start check results](docs/experiments/results/readme-smoke.json)
 
-Ctrl-C stops each owned foreground tool; the launcher cleans only its process
-groups. Stop observation bridge, QGC and DDS agent before the next launch, since
-preflight rejects occupied ports. No global pkill or cleanup of unrelated programs.
-Sensor files/generated models alone never constitute runtime readiness.
+## Experiments
 
-A complete no-external-network observation smoke can be run in an unprivileged
-network namespace after provisioning and stopping other DRONA launches:
+### Five mapping worlds
 
-```sh
-unshare --user --map-current-user --net --keep-caps bash -c \
-  'ip link set lo up; exec python3 infra/offline_probe.py --output evidence/operator/offline-new'
-```
+<table>
+  <tr>
+    <td width="33%" align="center"><a href="simulation/phase2/worlds/m01_straight.sdf"><img src="docs/assets/worlds/m01-straight.webp" alt="M01 straight corridor in Gazebo"></a><br><b>M01 · Straight</b></td>
+    <td width="33%" align="center"><a href="simulation/phase2/worlds/m02_l_bend.sdf"><img src="docs/assets/worlds/m02-l-bend.webp" alt="M02 L bend in Gazebo"></a><br><b>M02 · L bend</b></td>
+    <td width="33%" align="center"><a href="simulation/phase2/worlds/m03_t_junction.sdf"><img src="docs/assets/worlds/m03-t-junction.webp" alt="M03 T junction in Gazebo"></a><br><b>M03 · T junction</b></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="simulation/phase2/worlds/m06_ring.sdf"><img src="docs/assets/worlds/m06-ring.webp" alt="M06 ring in Gazebo"></a><br><b>M06 · Ring</b></td>
+    <td align="center"><a href="simulation/phase2/worlds/m08_symmetric.sdf"><img src="docs/assets/worlds/m08-symmetric.webp" alt="M08 symmetric corridors in Gazebo"></a><br><b>M08 · Symmetric</b></td>
+    <td align="center"><a href="docs/experiments/SCENARIOS.md">Scenario catalogue</a><br><a href="docs/experiments/TESTING.md">Verification plan</a></td>
+  </tr>
+</table>
 
-The probe refuses any namespace with an external interface or route, starts the
-native components together, checks actual sensor/PX4 observations, and cleans
-its owned processes. It never arms. This isolates the test network without
-changing the host network. Use `make check` for static/syntax verification.
+### Recorded flight and mapping
+
+| Target and flown trajectory | SLAM occupancy over time |
+| --- | --- |
+| [![M06 scripted waypoints and measured Gazebo flight trajectory](docs/assets/graphs/m06-trajectory.svg)](docs/assets/graphs/m06-trajectory.svg) | ![Recorded M04 Frontier occupancy grid progression from SLAM Toolbox](docs/assets/demonstrations/slam-progress.gif) |
+
+![M06 altitude telemetry and per-world Phase 2 localisation error](docs/assets/graphs/mapping-metrics.svg)
+
+The five-world set measured **0.058–0.142 m** horizontal odometry RMSE and **0.046–0.062 m** wall-distance p95. Its M06 run logged **9 SLAM loop closures**. The charts use the [frozen Phase 2 evaluator reports](evidence/evaluator/phase2/phase2-acceptance-01-suite.json).
+
+The fixed rescue suite covers 15 arenas and two policies. The cumulative score counts pairs with an accepted run. The seven full virtual layouts have separate [development](docs/experiments/results/full-maze-pairs.json) and [holdout](docs/experiments/results/holdout-results.json) records based on virtual LiDAR scans.
+
+[Trial ledger](docs/rescue-trials.json) · [Rescue evaluation report](docs/phases/PHASE6_REPORT.md) · [Visual and metric provenance](docs/experiments/readme-evidence.md)
+
+## Roadmap
+
+![DRONA phase roadmap from verified GNSS SITL through ongoing rescue evaluation and hardware work](docs/assets/diagrams/roadmap.svg)
+
+Next validation work covers single-revision repeats on all rescue pairs, the remaining failsafe trials and physical hardware profiling and flight. Recorded failures include stale state, blocked return plans and incomplete survivor coverage.
+
+[Phase plan](docs/roadmap/PLAN.md) · [Decision register](docs/roadmap/DECISIONS.md) · [Mapping failures](docs/phases/PHASE2_REPORT.md#failures-retained-and-engineering-decisions) · [Navigation failures](docs/phases/PHASE3_REPORT.md#historical-development-record)
+
+## Contributing
+
+[Engineering docs](docs/README.md) · [Contribution guide](CONTRIBUTING.md) · [Report an issue](https://github.com/hasmorbyu/drona/issues/new)
+
+The repository has no declared top-level license. Contact the maintainer about reuse or redistribution.

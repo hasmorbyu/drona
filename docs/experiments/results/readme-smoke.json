@@ -1,0 +1,65 @@
+{
+  "date_ist": "2026-12-30",
+  "scope": "README command verification on a provisioned Linux workstation",
+  "make_check": {
+    "tests_passed": 327,
+    "syntax_checks_passed": true
+  },
+  "m01_frontier_headless": {
+    "command": "./rescue 1 --policy frontier --headless",
+    "run": "s1798617945021695270m1f-rescue_m01-frontier",
+    "passed": true,
+    "navigation": true,
+    "returned": true,
+    "expected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "detected_cells": [
+      [
+        8,
+        0
+      ]
+    ]
+  },
+  "m06_mapping_demo": {
+    "run": "readme-v2-m06-capture",
+    "runtime_pass": true,
+    "runtime_errors": [],
+    "graph_observed": true,
+    "graph_nodes": 70,
+    "graph_edges": 74,
+    "independent_accuracy_pass": true,
+    "accuracy_checks": {
+      "runtime": true,
+      "no_forbidden_aiding": true,
+      "evaluator_summary_valid": true,
+      "odometry_pair_coverage": true,
+      "truth_maximum_gap": true,
+      "flight_takeoff_through_landing_covered": true,
+      "all_actual_targets_observed": true,
+      "trajectory.relative_2s_position_p95_m": true,
+      "trajectory.horizontal_rmse_m": true,
+      "trajectory.horizontal_max_m": true,
+      "trajectory.final_horizontal_error_m": true,
+      "trajectory.heading_p95_rad": true,
+      "trajectory.maneuver_endpoint_max_error_m": true,
+      "map.occupied_wall_distance_p95_m": true,
+      "map.robot_position_p95_m": true,
+      "map.robot_position_max_m": true,
+      "trajectory.xy_covariance_95percent_consistency_fraction": true,
+      "map.occupied_iou_on_known_cells": true,
+      "map.truth_wall_observed_fraction_in_map_extent": true,
+      "map.known_cells": true
+    },
+    "thresholds_sha256": "b7c473da9ad809126e2848db84fdca250d81bb97ca4fc35790df072ff39fd5e3",
+    "source_revision": "99a2945c9565eb53e4196be780d34aef97416890",
+    "vehicle_landed_and_disarmed": true,
+    "maneuver_endpoints_verified": 10,
+    "horizontal_odometry_rmse_m": 0.13278103805776295,
+    "occupied_wall_distance_p95_m": 0.053139239268682914,
+    "loop_closure_events": 10
+  }
+}

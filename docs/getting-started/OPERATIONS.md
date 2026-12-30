@@ -138,6 +138,26 @@ start and abort, energy-aware mission integration and full rescue are open.
 
 ## Paired rescue trials in Gazebo
 
+From the repository root, `./rescue` runs the fixed suite serially. Complete
+the first-time arena generation in the [Quick Start](../../README.md#quick-start).
+Select maps and policies with the following commands.
+
+| Selection | Command |
+| --- | --- |
+| All 15 maps with both policies | `./rescue` |
+| Selected maps with both policies | `./rescue 3 7 12` |
+| One policy on M03 | `./rescue 3 --policy v7` |
+| Five repeatable random maps | `./rescue --random 5 --seed 42` |
+| Pairs without an accepted local flight | `./rescue --remaining` |
+| Three fresh layouts scored with virtual scans | `./rescue --new 3 --seed 42` |
+
+Add `--list` to preview a fixed-flight selection or `--headless` to skip the
+desktop views. For a live run, the desktop GCS shows the camera, map,
+estimated position and confirmed cells. Abort stops the batch. The launcher
+prints a verdict for each flight and stops on an interruption without a
+verdict. The `--new` mode writes a separate replay report under
+`evidence/replays/` and excludes flight dynamics, camera tagging and landing.
+
 The optional `--gcs` mode adds Start and Abort to the monitor. The operator
 must keep polling for the whole flight. Five seconds without a heartbeat
 triggers cleanup and landing. The automated operator exercises the HTTP
