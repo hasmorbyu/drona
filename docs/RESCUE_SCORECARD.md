@@ -8,7 +8,7 @@ Local flight logs are under `evidence/phase6/<run>`. Independent reports are und
 
 | Map | Frontier | V7 |
 |---|---|---|
-| M01 | Passed (`suite20f`) | Passed (`suite21v`) |
+| M01 | Passed (`s1798706484793209803m1f`) | Passed (`s1798021255217050171m1v`) |
 | M02 | Passed (`s22m2f`) | Passed (`s22m2v`) |
 | M03 | bounded navigation hold: NO_SAFE_PATH (`s1798008682343807607m3f`) | Passed (`s1798008028004902191m3v`) |
 | M04 | Passed (`s1798008682343807607m4f`) | bounded navigation hold: NO_SAFE_PATH (`s1798008682343807607m4v`) |

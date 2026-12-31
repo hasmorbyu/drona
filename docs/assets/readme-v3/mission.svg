@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="255.6pt" viewBox="0 0 720 255.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.7+dfsg1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 255.6
+L 720 255.6
+L 720 0
+L 0 0
+z
+" style="fill: #fafaf7"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 91.44 97.128
+Q 144 97.128 194.882949 97.128
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke: #08776d; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 190.482949 94.928
+L 194.882949 97.128
+L 190.482949 99.328
+z
+" clip-path="url(#p5c02185b5e)" style="fill: #08776d; stroke: #08776d; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 235.44 97.128
+Q 288 97.128 338.882949 97.128
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke: #08776d; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 334.482949 94.928
+L 338.882949 97.128
+L 334.482949 99.328
+z
+" clip-path="url(#p5c02185b5e)" style="fill: #08776d; stroke: #08776d; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 379.44 97.128
+Q 432 97.128 482.882949 97.128
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke: #08776d; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 478.482949 94.928
+L 482.882949 97.128
+L 478.482949 99.328
+z
+" clip-path="url(#p5c02185b5e)" style="fill: #08776d; stroke: #08776d; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 523.44 97.128
+Q 576 97.128 626.882949 97.128
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke: #08776d; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 622.482949 94.928
+L 626.882949 97.128
+L 622.482949 99.328
+z
+" clip-path="url(#p5c02185b5e)" style="fill: #08776d; stroke: #08776d; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 360 184.032
+Q 360 190.422 360 195.134949
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke: #b45327; stroke-width: 1.5; stroke-linecap: round"/>
+    <path d="M 362.2 190.734949
+L 360 195.134949
+L 357.8 190.734949
+z
+" clip-path="url(#p5c02185b5e)" style="fill: #b45327; stroke: #b45327; stroke-width: 1.5; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 151.2 196.812
+L 568.8 196.812
+L 568.8 224.928
+L 151.2 224.928
+z
+" clip-path="url(#p5c02185b5e)" style="fill: #f3e4da; stroke: #f3e4da; stroke-linejoin: miter"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 28.8 56.232
+L 691.2 56.232
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke: #cfd8d2; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 216 163.584
+L 216 184.032
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b45327"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 360 163.584
+L 360 184.032
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b45327"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 504 163.584
+L 504 184.032
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b45327"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 216 184.032
+L 504 184.032
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #b45327"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 28.8 232.596
+L 691.2 232.596
+" clip-path="url(#p5c02185b5e)" style="fill: none; stroke: #cfd8d2; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #142a2c" x="28.8" y="25.616594" transform="rotate(-0 28.8 25.616594)">Rescue mission lifecycle</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526666" x="28.8" y="43.655375" transform="rotate(-0 28.8 43.655375)">Operational sequence with a separate safety response path.</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m7d478ffae6" d="M 0 5.59017
+C 1.48253 5.59017 2.90454 5.001154 3.952847 3.952847
+C 5.001154 2.90454 5.59017 1.48253 5.59017 0
+C 5.59017 -1.48253 5.001154 -2.90454 3.952847 -3.952847
+C 2.90454 -5.001154 1.48253 -5.59017 0 -5.59017
+C -1.48253 -5.59017 -2.90454 -5.001154 -3.952847 -3.952847
+C -5.001154 -2.90454 -5.59017 -1.48253 -5.59017 0
+C -5.59017 1.48253 -5.001154 2.90454 -3.952847 3.952847
+C -2.90454 5.001154 -1.48253 5.59017 0 5.59017
+z
+" style="stroke: #fafaf7; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#p5c02185b5e)">
+     <use xlink:href="#m7d478ffae6" x="72" y="97.128" style="fill: #08776d; stroke: #fafaf7; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #142a2c" x="72" y="131.336406" transform="rotate(-0 72 131.336406)">Preflight</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #526666" x="72" y="156.119375" transform="rotate(-0 72 156.119375)">Health checks</text>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p5c02185b5e)">
+     <use xlink:href="#m7d478ffae6" x="216" y="97.128" style="fill: #08776d; stroke: #fafaf7; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #142a2c" x="216" y="131.387187" transform="rotate(-0 216 131.387187)">Takeoff</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #526666" x="216" y="156.119375" transform="rotate(-0 216 156.119375)">Arm + hover</text>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p5c02185b5e)">
+     <use xlink:href="#m7d478ffae6" x="360" y="97.128" style="fill: #08776d; stroke: #fafaf7; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #142a2c" x="360" y="131.387187" transform="rotate(-0 360 131.387187)">Explore</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #526666" x="360" y="156.119375" transform="rotate(-0 360 156.119375)">Map + tag</text>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#p5c02185b5e)">
+     <use xlink:href="#m7d478ffae6" x="504" y="97.128" style="fill: #08776d; stroke: #fafaf7; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #142a2c" x="504" y="131.387187" transform="rotate(-0 504 131.387187)">Return</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #526666" x="504" y="156.119375" transform="rotate(-0 504 156.119375)">Known free space</text>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#p5c02185b5e)">
+     <use xlink:href="#m7d478ffae6" x="648" y="97.128" style="fill: #08776d; stroke: #fafaf7; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #142a2c" x="648" y="131.387187" transform="rotate(-0 648 131.387187)">Land</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #526666" x="648" y="156.119375" transform="rotate(-0 648 156.119375)">Disarm + score</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b45327" x="360" y="213.684562" transform="rotate(-0 360 213.684562)">Health fault / operator abort → hold or land as applicable</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #526666" x="28.8" y="246.636625" transform="rotate(-0 28.8 246.636625)">Conceptual lifecycle. See mission implementation for exact transitions and failure conditions.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5c02185b5e">
+   <rect x="0" y="0" width="720" height="255.6"/>
+  </clipPath>
+ </defs>
+</svg>

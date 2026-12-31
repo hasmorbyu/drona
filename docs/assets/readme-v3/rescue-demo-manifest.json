@@ -1,0 +1,96 @@
+{
+  "run": "s1798706484793209803m1f-rescue_m01-frontier",
+  "source_revision": "ef8c252da766513d881d55b7a7f870966cb81924",
+  "world": "rescue_m01",
+  "policy": "frontier",
+  "command": "./rescue 1 --policy frontier",
+  "capture_environment": {
+    "QT_QPA_PLATFORM": "xcb"
+  },
+  "captured_at_ist": "2026-12-31T14:11:55.668084+05:30",
+  "capture": {
+    "paired_frames": 46,
+    "sample_interval_s_approx": 2,
+    "first_sample_s_from_launcher": 30.9,
+    "frame_display_ms": 145,
+    "last_frame_display_ms": 1100,
+    "sources_relative_local": ".cache/readme-v3/live-frames",
+    "frame_hash_sequence_sha256": "038ca116d2cdfb857e2333f579755da05666721701b948145531b0083dde2ed7",
+    "frame_hash_sequence_order": "Chronological pairs, Gazebo before GCS. SHA-256 over concatenated binary SHA-256 digests of original PNGs."
+  },
+  "evaluator": {
+    "accepted": true,
+    "independent_checks": {
+      "evaluator_identity": true,
+      "full_flight_truth": true,
+      "truth_gap": true,
+      "odometry_pair_fraction": true,
+      "physical_takeoff_and_ground_return": true,
+      "landing_disarm_verified": true,
+      "gps_denied_profile": true,
+      "all_plans_independently_valid": true,
+      "physical_guard_margin": true,
+      "physical_speed_bounded": true,
+      "runtime_passed": true,
+      "all_goals_physically_reached": true,
+      "successful_plan_observed": true,
+      "command_records_present": true,
+      "finite_commands": true,
+      "command_clock_ordered": true,
+      "ned_enu_conversion": true,
+      "commands_have_valid_plan": true,
+      "source_freshness": true,
+      "command_speed_bounded": true,
+      "command_acceleration_bounded": true,
+      "yaw_rate_bounded": true,
+      "command_gap_bounded": true,
+      "no_emergency_command_step_in_normal_flight": true,
+      "no_forbidden_aiding": true,
+      "single_policy": true,
+      "nonstationary_exploration": true,
+      "camera_updates": true,
+      "entry_return": true
+    },
+    "expected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "detected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "returned": true,
+    "landed_disarmed": true,
+    "landing_endpoint_world_xy_m": [
+      -1.7819483011439514,
+      0.000850728210871825
+    ]
+  },
+  "trajectory": {
+    "frame": "Gazebo world XY in metres",
+    "sample_gap_break_s": 0.2,
+    "return_goal_sim_s": 76.31400000000001,
+    "cell_transform_world_from_map_yaw_rad": 0.04474412683310859,
+    "cell_transform_world_from_map_translation_m": [
+      -1.805058177793643,
+      0.0004025673568100864
+    ]
+  },
+  "local_sources": {
+    "evidence/evaluator/phase6/s1798706484793209803m1f/matrix.json": "47ff52a196cb24b5c0d3d49bc64a74897bc9e7a36f5515601689d30aa4341701",
+    "evidence/evaluator/phase3/s1798706484793209803m1f-rescue_m01-frontier/return.json": "dc129b04e302d5ab3f3ee3f009bcca86eabc19fb9820963d0c913db4ac90dda0",
+    "evidence/evaluator/phase3/s1798706484793209803m1f-rescue_m01-frontier/trajectory.jsonl": "e93116c6ecc547942f0ea19a70ac55feebb13612a43717278c6aa3f0b39296af",
+    "evidence/phase6/s1798706484793209803m1f-rescue_m01-frontier/flight/mavlink.jsonl": "41b0ef7521c173247e861ac73f3984bf2603989e00b20206cae776e14d6bb4c0",
+    "evidence/phase6/s1798706484793209803m1f-rescue_m01-frontier/runtime/rescue_m01.sdf": "71ee804460ed76bdb0b502c1381a8f5a3b599487071a4ac92737255697f22c3a",
+    "evidence/evaluator/phase3/s1798706484793209803m1f-rescue_m01-frontier/summary.json": "d6ad554416839b2a0d728a9aeb9d8ed1cd4e89da7cd753401ea2c3f2b9c4353e",
+    "evidence/phase6/s1798706484793209803m1f-rescue_m01-frontier/source_sha256.json": "6ed18310b19840dde4fda51bad137b83c4427c45d3be947dd63bc854e2e4517e"
+  },
+  "released_artifacts_sha256": {
+    "rescue-trajectory.svg": "35188f699bfda9db7de9af95181ba564303bdeb3a75577a71a671d8ad03f2ee5",
+    "rescue-demo.gif": "70ef4cb9d48a1e602ea8fbed6071ee1c635bad52cbbe31671b67fad15a981746"
+  }
+}

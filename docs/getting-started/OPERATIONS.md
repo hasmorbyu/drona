@@ -7,7 +7,7 @@ flow, the DDS agent and ROS messages under `.cache`. An ordinary Git clone
 requires the provisioning steps in the README and mapping guide first.
 
 ```bash
-cd /home/hasmorbyu/Projects/drona
+# Run from the DRONA repository root.
 source /opt/ros/lyrical/setup.bash
 make check
 python3 infra/demo_phase3.py --check
@@ -175,7 +175,7 @@ On the provisioned host, generate the v3 suite once, then run both policies
 serially with a fresh label. Use just `1` instead of `{1..15}` for M01.
 
 ```bash
-cd /home/hasmorbyu/Projects/drona
+# Run from the DRONA repository root.
 python3 simulation/rescue_suite.py evidence/arenas/rescue-v3
 unshare --user --map-root-user --net bash -c '
   ip link set lo up && source /opt/ros/lyrical/setup.bash || exit 1

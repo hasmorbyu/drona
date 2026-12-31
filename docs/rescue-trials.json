@@ -2440,5 +2440,213 @@
     "returned": false,
     "max_displacement_m": 6.933,
     "sources_sha256": "6ed18310b19840dde4fda51bad137b83c4427c45d3be947dd63bc854e2e4517e"
+  },
+  {
+    "world": "rescue_m01",
+    "policy": "frontier",
+    "run": "s1798020785336557434m1f-rescue_m01-frontier",
+    "operator": 0,
+    "passed": true,
+    "navigation": true,
+    "errors": [],
+    "failures": [],
+    "final": {
+      "wall_elapsed": 92.44074701299996,
+      "wall_monotonic_s": 465.560958447,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 61
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 1.178,
+    "expected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "detected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "sources_sha256": "6ed18310b19840dde4fda51bad137b83c4427c45d3be947dd63bc854e2e4517e"
+  },
+  {
+    "world": "rescue_m01",
+    "policy": "frontier",
+    "run": "s1798021255217050171m1f-rescue_m01-frontier",
+    "operator": 0,
+    "passed": false,
+    "navigation": true,
+    "errors": [],
+    "failures": [],
+    "final": {
+      "wall_elapsed": 103.58743534400003,
+      "wall_monotonic_s": 949.601402169,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 63
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 1.155,
+    "expected_cells": [
+      [
+        8,
+        -1
+      ]
+    ],
+    "detected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "sources_sha256": "6ed18310b19840dde4fda51bad137b83c4427c45d3be947dd63bc854e2e4517e"
+  },
+  {
+    "world": "rescue_m01",
+    "policy": "v7",
+    "run": "s1798021255217050171m1v-rescue_m01-v7",
+    "operator": 0,
+    "passed": true,
+    "navigation": true,
+    "errors": [],
+    "failures": [],
+    "final": {
+      "wall_elapsed": 93.51143737099994,
+      "wall_monotonic_s": 1071.272995837,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 60
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 1.08,
+    "expected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "detected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "sources_sha256": "6ed18310b19840dde4fda51bad137b83c4427c45d3be947dd63bc854e2e4517e"
+  },
+  {
+    "world": "rescue_m14",
+    "policy": "frontier",
+    "run": "s1798021552903542159m14f-rescue_m14-frontier",
+    "operator": 0,
+    "passed": false,
+    "navigation": false,
+    "errors": [
+      "Development flight failed; inspect preserved flight telemetry"
+    ],
+    "failures": [
+      "landing_disarm_verified",
+      "runtime_passed",
+      "all_goals_physically_reached",
+      "command_clock_ordered",
+      "commands_have_valid_plan",
+      "entry_return"
+    ],
+    "final": {
+      "wall_elapsed": 167.46002947800002,
+      "wall_monotonic_s": 1310.457195782,
+      "phase": "land",
+      "result": "FAIL",
+      "reason": "bounded navigation goal timeout: frontier-v4-3",
+      "landing_disarm_verified": true,
+      "battery_percent": 60
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": false,
+    "max_displacement_m": 3.961,
+    "sources_sha256": "6ed18310b19840dde4fda51bad137b83c4427c45d3be947dd63bc854e2e4517e"
+  },
+  {
+    "world": "rescue_m01",
+    "policy": "frontier",
+    "run": "s1798617945021695270m1f-rescue_m01-frontier",
+    "operator": 0,
+    "passed": true,
+    "navigation": true,
+    "errors": [],
+    "failures": [],
+    "final": {
+      "wall_elapsed": 102.67084792900096,
+      "wall_monotonic_s": 10036.64672839,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 54
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 1.367,
+    "expected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "detected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "sources_sha256": "6ed18310b19840dde4fda51bad137b83c4427c45d3be947dd63bc854e2e4517e"
+  },
+  {
+    "world": "rescue_m01",
+    "policy": "frontier",
+    "run": "s1798706484793209803m1f-rescue_m01-frontier",
+    "operator": 0,
+    "passed": true,
+    "navigation": true,
+    "errors": [],
+    "failures": [],
+    "final": {
+      "wall_elapsed": 98.792927047,
+      "wall_monotonic_s": 318.375705721,
+      "phase": "land",
+      "result": "PASS_CAMERA_RETURN_COMPONENT",
+      "qualification": "Independent physics/path evaluation required",
+      "battery_percent": 64
+    },
+    "expected": 1,
+    "entered": true,
+    "returned": true,
+    "max_displacement_m": 1.228,
+    "expected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "detected_cells": [
+      [
+        8,
+        0
+      ]
+    ],
+    "sources_sha256": "6ed18310b19840dde4fda51bad137b83c4427c45d3be947dd63bc854e2e4517e"
   }
 ]

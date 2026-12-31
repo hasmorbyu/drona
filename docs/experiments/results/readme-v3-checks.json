@@ -1,0 +1,26 @@
+{
+  "date_ist": "2026-12-31",
+  "source_revision": "ef8c252da766513d881d55b7a7f870966cb81924",
+  "environment": "Previously provisioned Ubuntu 26.04.1 x86-64, ROS 2 Lyrical, Gazebo Jetty vendor, pinned PX4 v1.17 SITL",
+  "clean_host_install_verified": false,
+  "checks": [
+    {
+      "command": "make check",
+      "exit_code": 0,
+      "tests_passed": 327
+    },
+    {
+      "command": "python3 infra/demo_phase2.py --world m06_ring --check",
+      "exit_code": 0,
+      "scope": "Prerequisites only"
+    },
+    {
+      "command": "./rescue 1 --policy frontier",
+      "run": "s1798706484793209803m1f-rescue_m01-frontier",
+      "exit_code": 0,
+      "independently_accepted": true,
+      "returned": true,
+      "landed_disarmed": true
+    }
+  ]
+}

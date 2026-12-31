@@ -1,114 +1,150 @@
 <p align="center">
-  <img src="docs/assets/branding/drona.svg" alt="DRONA · Simulation-first UAV autonomy" width="960">
+  <img src="docs/assets/readme-v3/banner.svg" alt="DRONA — autonomous indoor search and rescue, a simulation-first UAV navigation project" width="960">
 </p>
-
 <h1 align="center">DRONA</h1>
-
-<p align="center">Indoor search and rescue simulation with PX4, ROS 2, Gazebo and SLAM Toolbox.</p>
-
+<p align="center">A drone that maps unfamiliar indoor spaces, searches for simulated survivors and attempts to return to launch without GPS.</p>
 <p align="center">
   <a href="#overview">Overview</a> · <a href="#architecture">Architecture</a> · <a href="#quick-start">Quick Start</a> · <a href="#experiments">Experiments</a> · <a href="#roadmap">Roadmap</a> · <a href="#contributing">Contributing</a>
 </p>
 
 ## Overview
 
-DRONA tests a guarded quadrotor operating without GNSS in unfamiliar indoor spaces. It builds an occupancy map from LiDAR and estimated motion, explores with Frontier or V7, tags simulated survivors by grid cell and attempts to return to launch. A separate GNSS-assisted profile verifies the baseline flight and sensor stack.
+When GPS is unavailable inside a building, a drone must estimate where it is, learn the layout as it moves and decide where to search. DRONA is a simulation-first testbed for that problem, built with PX4, ROS 2, Gazebo and SLAM Toolbox.
 
-![Synchronized Gazebo and RViz capture of DRONA mapping the M06 ring](docs/assets/demonstrations/ring-flight.gif)
+![Synchronized Gazebo and ground-station views of the accepted M01 Frontier rescue, showing the map, confirmed cell and landing](docs/assets/readme-v3/rescue-demo.gif)
 
-*M06 ring mapping demo. Synchronized Gazebo and RViz captures from a scripted flight that passed independent flight and map checks. [Capture and data sources](docs/experiments/readme-evidence.md)*
+*M01 Frontier rescue in SITL. The independent evaluator accepted the confirmed cell [8, 0], return to entry, and landing and disarm. Playback is time-compressed. [Recording and verdict](docs/assets/readme-v3/rescue-demo-manifest.json) · [Provenance](docs/experiments/readme-evidence.md).*
 
-| Mapping | Shared navigation | Live rescue |
-| --- | --- | --- |
-| **5/5** worlds passed the frozen Phase 2 flight and mapping checks. [Mapping evidence](evidence/evaluator/phase2/phase2-acceptance-01-suite.json) | **7/7** navigation cases passed across separate runs. [Navigation verdicts](docs/experiments/results/navigation-results.json) | **15/30** map–policy pairs have at least one independently accepted live SITL run across revisions. [Rescue scorecard](docs/RESCUE_SCORECARD.md) |
+The system builds a 2D occupancy map from LiDAR and estimated motion, chooses unexplored areas using Frontier or V7, localizes simulated survivor targets by grid cell and uses known free space to plan its return. The ground station shows the camera, map and estimated position and supports operator abort.
+
+**Current validation snapshot**
+
+![5 of 5 scripted mapping worlds, 7 of 7 selected navigation cases, 15 of 30 cumulative rescue pairs and 327 automated test passes recorded December 30, 2026](docs/assets/readme-v3/evidence-summary.svg)
+
+[Mapping acceptance](evidence/evaluator/phase2/phase2-acceptance-01-suite.json) · [Navigation results](docs/experiments/results/navigation-results.json) · [Rescue scorecard](docs/RESCUE_SCORECARD.md) · [Test record](docs/experiments/results/readme-smoke.json)
+
+DRONA is validated in simulation only. Survivor targets are simulated visual proxies. Real-world rescue, physical flight and complete repeatability of the rescue suite remain unverified.
 
 ## Architecture
 
-![DRONA architecture showing simulated sensors, PX4, SLAM, shared navigation and the independent evaluator](docs/assets/diagrams/system.svg)
+![Sensors feed PX4 and SLAM, which supply the navigation and mission controller. Ground truth goes only to the independent evaluator.](docs/assets/readme-v3/architecture.svg)
 
-| Communications | Mission execution |
-| --- | --- |
-| [![Gazebo, PX4, XRCE-DDS, ROS 2 and MAVLink communications](docs/assets/diagrams/communications.svg)](docs/assets/diagrams/communications.svg) | [![Preflight, takeoff, search, return, landing and failure transitions](docs/assets/diagrams/mission.svg)](docs/assets/diagrams/mission.svg) |
+The aircraft estimates its pose with PX4/EKF2. SLAM Toolbox combines that motion estimate with LiDAR scans to build the occupancy map. Navigation uses the map to plan and execute bounded commands. An independent evaluator measures outcomes using simulator truth, which is isolated from operational navigation.
 
-Frontier and V7 share SLAM, A*, guidance and safety checks. The independent evaluator scores against Gazebo world geometry and true pose. The desktop ground station displays the camera, occupancy map, estimated position and confirmed cells.
+<details>
+<summary><strong>Communication interfaces and mission lifecycle</strong></summary>
 
-[Architecture](docs/architecture/ARCHITECTURE.md) · [ROS 2 and PX4 interfaces](interfaces/phase2.md) · [Navigation contracts](interfaces/phase3.md) · [Both policies](docs/architecture/ALGORITHMS.md) · [Mission implementation](navigation/return_pilot.py)
+![Message flow from Gazebo through ROS 2, PX4 through XRCE-DDS, and command transport through MAVLink](docs/assets/readme-v3/communications.svg)
+
+![Mission progression from preflight to takeoff, exploration, return and landing, with a separate fault-response path](docs/assets/readme-v3/mission.svg)
+
+[Full system architecture](docs/architecture/ARCHITECTURE.md) · [ROS 2/PX4 contracts](interfaces/phase2.md) · [Navigation contracts](interfaces/phase3.md) · [Exploration algorithms](docs/architecture/ALGORITHMS.md) · [Mission implementation](navigation/return_pilot.py)
+
+</details>
 
 ## Quick Start
 
-Use the provisioned Ubuntu 26.04 workstation profile with ROS 2 Lyrical, Gazebo Jetty and pinned PX4 v1.17 SITL. Desktop viewing requires a graphical session. The rescue desktop also requires PyQt6. The launcher isolates the network with Bubblewrap or unshare.
+Start with the [first-run guide](docs/getting-started/FIRST_RUN.md) if you are new to the stack. The documented environment is an already provisioned Ubuntu 26.04 workstation with ROS 2 Lyrical, Gazebo Jetty and pinned PX4 v1.17 SITL. Desktop views require a graphical session and the rescue ground station requires PyQt6.
 
-1. Clone and provision from Bash. See the [toolchain setup and pins](infra/README.md) and [mapping prerequisites](mapping/README.md) for host requirements.
+The [first-run prerequisites](docs/getting-started/FIRST_RUN.md#before-launching) list the host dependencies and what each build step supplies. Clean-host installation remains unverified. On a prepared workstation, clone and build from Bash.
 
-   ```bash
-   git clone https://github.com/hasmorbyu/drona.git
-   cd drona
-   source /opt/ros/lyrical/setup.bash
-   bash infra/provision_native.sh
-   bash infra/provision_dds.sh
-   bash infra/provision_phase2_flow.sh
-   make check
-   ```
+```bash
+git clone https://github.com/hasmorbyu/drona.git
+cd drona
+source /opt/ros/lyrical/setup.bash
+bash infra/provision_native.sh
+bash infra/provision_dds.sh
+bash infra/provision_phase2_flow.sh
+make check
+```
 
-2. Check and launch the M06 mapping demo. Gazebo and RViz open after readiness checks and hover. Ctrl+C requests landing before shutdown.
+**Run the mapping demo**
 
-   ```bash
-   python3 infra/demo_phase2.py --world m06_ring --check
-   python3 infra/demo_phase2.py --world m06_ring
-   ```
+```bash
+python3 infra/demo_phase2.py --world m06_ring --check
+python3 infra/demo_phase2.py --world m06_ring
+```
 
-3. Preview and run a rescue flight. `--headless` skips the desktop views.
+Gazebo and RViz open after readiness checks and hover. Ctrl+C requests landing before shutdown.
 
-   ```bash
-   python3 simulation/rescue_suite.py evidence/arenas/rescue-v3  # First setup only
-   ./rescue 1 --policy frontier --list
-   # 1 flights M01/frontier
-   ./rescue 1 --policy frontier
-   ```
+**Run one rescue mission**
 
-   Check the printed run label under `evidence/evaluator/phase6/<label>/matrix.json` and look for `"passed": true`. [Rescue launcher options](docs/getting-started/OPERATIONS.md#paired-rescue-trials-in-gazebo) · [Startup diagnosis](docs/getting-started/OPERATIONS.md#verify-without-a-desktop) · [Quick Start check results](docs/experiments/results/readme-smoke.json)
+```bash
+python3 simulation/rescue_suite.py evidence/arenas/rescue-v3  # first setup only
+./rescue 1 --policy frontier --list
+./rescue 1 --policy frontier
+```
+
+Use `--headless` to skip desktop views. Read the evaluator matrix at `evidence/evaluator/phase6/<label>/matrix.json` for the printed run label and check for `"passed": true`. A single successful flight is not a repeatability guarantee.
+
+[Operator guide](docs/getting-started/OPERATIONS.md) · [Startup and troubleshooting](infra/README.md) · [V3 verification results](docs/experiments/results/readme-v3-checks.json)
 
 ## Experiments
 
-### Five mapping worlds
+**GPS-denied mapping**
 
-<table>
-  <tr>
-    <td width="33%" align="center"><a href="simulation/phase2/worlds/m01_straight.sdf"><img src="docs/assets/worlds/m01-straight.webp" alt="M01 straight corridor in Gazebo"></a><br><b>M01 · Straight</b></td>
-    <td width="33%" align="center"><a href="simulation/phase2/worlds/m02_l_bend.sdf"><img src="docs/assets/worlds/m02-l-bend.webp" alt="M02 L bend in Gazebo"></a><br><b>M02 · L bend</b></td>
-    <td width="33%" align="center"><a href="simulation/phase2/worlds/m03_t_junction.sdf"><img src="docs/assets/worlds/m03-t-junction.webp" alt="M03 T junction in Gazebo"></a><br><b>M03 · T junction</b></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="simulation/phase2/worlds/m06_ring.sdf"><img src="docs/assets/worlds/m06-ring.webp" alt="M06 ring in Gazebo"></a><br><b>M06 · Ring</b></td>
-    <td align="center"><a href="simulation/phase2/worlds/m08_symmetric.sdf"><img src="docs/assets/worlds/m08-symmetric.webp" alt="M08 symmetric corridors in Gazebo"></a><br><b>M08 · Symmetric</b></td>
-    <td align="center"><a href="docs/experiments/SCENARIOS.md">Scenario catalogue</a><br><a href="docs/experiments/TESTING.md">Verification plan</a></td>
-  </tr>
-</table>
+![Actual overhead Gazebo captures of the five scripted mapping worlds — straight, L bend, T junction, ring and symmetric layouts](docs/assets/readme-v3/mapping-worlds.webp)
 
-### Recorded flight and mapping
+![Measured and target M06 flight trajectory and world-height telemetry over time](docs/assets/readme-v3/m06-flight.svg)
 
-| Target and flown trajectory | SLAM occupancy over time |
-| --- | --- |
-| [![M06 scripted waypoints and measured Gazebo flight trajectory](docs/assets/graphs/m06-trajectory.svg)](docs/assets/graphs/m06-trajectory.svg) | ![Recorded M04 Frontier occupancy grid progression from SLAM Toolbox](docs/assets/demonstrations/slam-progress.gif) |
+[Watch the M06 Gazebo and RViz recording](docs/assets/demonstrations/ring-flight.gif).
 
-![M06 altitude telemetry and per-world Phase 2 localisation error](docs/assets/graphs/mapping-metrics.svg)
+![Recorded M04 Frontier occupancy-grid progression from SLAM Toolbox](docs/assets/demonstrations/slam-progress.gif)
 
-The five-world set measured **0.058–0.142 m** horizontal odometry RMSE and **0.046–0.062 m** wall-distance p95. Its M06 run logged **9 SLAM loop closures**. The charts use the [frozen Phase 2 evaluator reports](evidence/evaluator/phase2/phase2-acceptance-01-suite.json).
+*Recorded mapping evidence from the accepted M04 Frontier run. See [visual provenance](docs/experiments/readme-evidence.md).*
 
-The fixed rescue suite covers 15 arenas and two policies. The cumulative score counts pairs with an accepted run. The seven full virtual layouts have separate [development](docs/experiments/results/full-maze-pairs.json) and [holdout](docs/experiments/results/holdout-results.json) records based on virtual LiDAR scans.
+![Horizontal odometry RMSE and occupied-wall p95 distance per mapping world](docs/assets/readme-v3/mapping-accuracy.svg)
 
-[Trial ledger](docs/rescue-trials.json) · [Rescue evaluation report](docs/phases/PHASE6_REPORT.md) · [Visual and metric provenance](docs/experiments/readme-evidence.md)
+The frozen Phase 2 scripted suite passed all five worlds. Horizontal odometry RMSE ranged from 5.8–14.2 cm and occupied-wall distance p95 from 4.6–6.2 cm. These are simulation measurements from the recorded suite, not hardware performance.
+
+[Raw acceptance report](evidence/evaluator/phase2/phase2-acceptance-01-suite.json) · [Scenario catalogue](docs/experiments/SCENARIOS.md) · [Mapping report](docs/phases/PHASE2_REPORT.md)
+
+**Autonomous rescue and exploration**
+
+![Cumulative acceptance matrix for Frontier and V7 across 15 rescue arenas, showing 15 of 30 accepted pairs](docs/assets/readme-v3/rescue-matrix.svg)
+
+Each accepted cell represents at least one independently accepted SITL flight across revisions. The matrix does not measure success rate per attempt or compare repeatability under a fixed revision.
+
+![Independent M01 Gazebo flight trajectory with launch, return, landing and the confirmed target cell in metres](docs/assets/readme-v3/rescue-trajectory.svg)
+
+*Measured flight from the same M01 Frontier run. The confirmed cell is shown in Gazebo world coordinates using the evaluator’s initial alignment. [Trial ledger](docs/rescue-trials.json) · [Trace provenance](docs/experiments/readme-evidence.md).*
+
+<details>
+<summary><strong>Compare the two exploration policies</strong></summary>
+
+![Planned-path distances for Frontier and V7 on three held-out virtual LiDAR layouts](docs/assets/readme-v3/policy-distance.svg)
+
+Both policies reached 100% observed free-cell coverage on these three holdout layouts. Frontier used shorter planned paths in the recorded runs. The experiment uses virtual LiDAR and excludes flight dynamics and SLAM drift. It cannot establish which policy is more reliable in live rescue.
+
+[Holdout results](docs/experiments/results/holdout-results.json) · [Development layouts](docs/experiments/results/full-maze-pairs.json) · [Exploration algorithms](docs/architecture/ALGORITHMS.md)
+
+</details>
+
+[Rescue evaluation report](docs/phases/PHASE6_REPORT.md) · [Complete scorecard](docs/RESCUE_SCORECARD.md) · [Machine-readable results](docs/experiments/results/) · [Verification plan](docs/experiments/TESTING.md)
 
 ## Roadmap
 
-![DRONA phase roadmap from verified GNSS SITL through ongoing rescue evaluation and hardware work](docs/assets/diagrams/roadmap.svg)
+![Milestones from verified GNSS-assisted flight and mapping to incomplete paired rescue evaluation and future hardware validation](docs/assets/readme-v3/roadmap.svg)
 
-Next validation work covers single-revision repeats on all rescue pairs, the remaining failsafe trials and physical hardware profiling and flight. Recorded failures include stale state, blocked return plans and incomplete survivor coverage.
+The next validation priority is to repeat the rescue suite on a single revision, complete outstanding failsafe trials and progress toward hardware validation.
 
-[Phase plan](docs/roadmap/PLAN.md) · [Decision register](docs/roadmap/DECISIONS.md) · [Mapping failures](docs/phases/PHASE2_REPORT.md#failures-retained-and-engineering-decisions) · [Navigation failures](docs/phases/PHASE3_REPORT.md#historical-development-record)
+**What has failed?** Recorded issues include stale navigation state, blocked return plans and incomplete survivor coverage. Retained failures are part of the engineering history and guide the remaining validation work.
+
+[Mapping failures](docs/phases/PHASE2_REPORT.md#failures-retained-and-engineering-decisions) · [Navigation development record](docs/phases/PHASE3_REPORT.md#historical-development-record) · [Rescue trial ledger](docs/rescue-trials.json) · [Full phase plan](docs/roadmap/PLAN.md)
 
 ## Contributing
 
-[Engineering docs](docs/README.md) · [Contribution guide](CONTRIBUTING.md) · [Report an issue](https://github.com/hasmorbyu/drona/issues/new)
+Choose a starting point based on what you want to do.
 
-The repository has no declared top-level license. Contact the maintainer about reuse or redistribution.
+- **New to robotics?** [First-run guide](docs/getting-started/FIRST_RUN.md) explains what you will see in the simulator and how to get started.
+- **Want to explore the code?** [Engineering documentation](docs/README.md) connects architecture, interfaces, testing, experiments and phase reports.
+- **Want to contribute?** Read the [contribution guide](CONTRIBUTING.md) or [report an issue](https://github.com/hasmorbyu/drona/issues/new).
+
+<details>
+<summary><strong>For maintainers and reviewers</strong></summary>
+
+[Verification plan](docs/experiments/TESTING.md) · [Evidence archive](evidence/README.md) · [Decision register](docs/roadmap/DECISIONS.md) · [README asset provenance](docs/experiments/readme-evidence.md)
+
+The repository currently has no declared top-level license. Ask the maintainer about permissions before reuse or redistribution.
+
+</details>

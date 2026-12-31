@@ -1,5 +1,9 @@
 # DRONA Phased Implementation Plan — v1.0
 
+For the latest recorded simulation outcomes, see the [rescue scorecard](../RESCUE_SCORECARD.md)
+and [phase reports](../README.md#follow-the-development-history). The authorisation
+labels in the dated sections below describe the scope at those checkpoints.
+
 ## 12 December continuation
 
 The owner authorised continuous development through Phase 6. Phases 1 and 2

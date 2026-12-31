@@ -1,7 +1,8 @@
 # Phase 2 localisation and mapping
 
-Phase 2 is authorised; no Phase 3 planner or exploration is implemented.
-No Git commits/pushes/GitHub writes without explicit owner permission.
+This guide covers the Phase 2 mapping profile. For later navigation and rescue
+results, see the [Phase 3 report](../docs/phases/PHASE3_REPORT.md) and
+[rescue scorecard](../docs/RESCUE_SCORECARD.md).
 
 Runtime (from a Lyrical shell, provisioned Phase 1 dependencies):
 
